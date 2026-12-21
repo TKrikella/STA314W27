@@ -1,0 +1,338 @@
+---
+title: "Beyond Ordinary Linear Regression"
+author: "Teaching Team of STA314"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.align = "center", fig.width = 7,
+                      fig.height = 4, out.width = "80%")
+```
+
+# Learning objectives
+
+By the end of this tutorial, you should be able to:
+
+- Fit ridge and lasso regression models using `glmnet`.
+- Fit nonlinear regression models using polynomial and spline basis expansions.
+- Explain how regularization and basis expansions control model flexibility.
+- Select tuning parameters and compare competing models using cross-validation.
+- Combine regularization with nonlinear feature transformations.
+
+# 1. Data exploration
+
+In this tutorial, we will investigate how to predict the fuel efficiency of a vehicle, measured in miles per gallon (`mpg`), using the `Auto` dataset from `ISLR2`. Our goal is to determine whether we can improve upon ordinary least squares (OLS) by changing the way we estimate the coefficients, changing the features in our model, or both.
+
+```{r install-packages, eval=FALSE}
+install.packages(c("ISLR2", "glmnet", "mgcv"))
+```
+
+```{r packages-data}
+library(ISLR2)
+library(glmnet)
+library(splines)
+
+set.seed(314)
+data("Auto")
+
+dat <- Auto[, c("mpg", "cylinders", "displacement",
+                "horsepower", "weight", "acceleration", "year")]
+head(dat)
+dim(dat)
+```
+
+For simplicity, we exclude `name` and `origin` and focus on the numerical predictors.
+
+```{r explore, fig.height=6}
+pairs(dat)
+round(cor(dat), 2)
+```
+
+```{r horsepower}
+plot(mpg ~ horsepower, data = dat, pch = 16, col = "grey60",
+     xlab = "Horsepower", ylab = "Miles per gallon")
+```
+
+**Discuss:** Which predictors appear to be highly correlated? Does a linear relationship between horsepower and fuel efficiency seem reasonable? Which methods discussed in class might help address these observations?
+
+# 2. Establishing a baseline model 
+
+We begin by fitting an ordinary multiple linear regression model using all six predictors.
+
+```{r baseline}
+fit_lm <- lm(mpg ~ ., data = dat)
+summary(fit_lm)
+mean(residuals(fit_lm)^2)
+```
+
+Training MSE is not a reliable estimate of test MSE. We will instead use 10-fold cross-validation to compare our models. To make the comparison fair, we use the same fold assignments for every candidate model.
+
+```{r folds}
+set.seed(314)
+K <- 10
+fold_id <- sample(rep(1:K, length.out = nrow(dat)))
+table(fold_id)
+```
+
+The following function is provided for you. It fits a model using $K-1$ folds, predicts the observations in the remaining fold, and repeats this process until every observation has been held out once. It then averages the squared prediction errors across all observations.
+
+```{r cv-function}
+cv_lm <- function(formula, data, fold_id) {
+  squared_errors <- numeric(nrow(data))
+
+  for (k in sort(unique(fold_id))) {
+    train <- data[fold_id != k, ]
+    valid <- data[fold_id == k, ]
+
+    fit <- lm(formula, data = train)
+    pred <- predict(fit, newdata = valid)
+
+    squared_errors[fold_id == k] <- (valid$mpg - pred)^2
+  }
+
+  mean(squared_errors)
+}
+```
+
+```{r baseline-cv}
+mse_lm <- cv_lm(mpg ~ ., dat, fold_id)
+mse_lm
+```
+
+# 3. Improving the model through regularization
+
+The first approach is to modify how we estimate the coefficients without changing the predictors. Recall that ridge and lasso regression minimize the following objectives (using the unscaled RSS convention from lecture):
+
+$$
+\text{Ridge:}\quad \text{RSS}+\lambda\sum_{j=1}^p\beta_j^2,
+$$
+
+$$
+\text{Lasso:}\quad \text{RSS}+\lambda\sum_{j=1}^p|\beta_j|.
+$$
+
+Larger values of $\lambda$ impose stronger shrinkage. The intercept is not penalized. Note that `glmnet` uses a scaled loss convention, so its numerical values of $\lambda$ need not match those in the lecture objective.
+
+## Preparing the design matrix
+
+`glmnet()` requires a numeric predictor matrix and a response vector. We remove the intercept column because `glmnet()` includes an intercept automatically. It also standardizes the predictors by default.
+
+```{r design-matrix}
+x <- model.matrix(mpg ~ ., data = dat)[, -1]
+y <- dat$mpg
+head(x)
+```
+
+## Ridge regression
+
+Set `alpha = 0` for ridge regression. The function `cv.glmnet()` fits models over a sequence of values of $\lambda$ and uses cross-validation to select the tuning parameter.
+
+```{r ridge}
+cv_ridge <- cv.glmnet(x, y, alpha = 0,
+                     foldid = fold_id, type.measure = "mse",
+                     grouped = FALSE)
+plot(cv_ridge)
+cv_ridge$lambda.min
+cv_ridge$lambda.1se
+coef(cv_ridge, s = "lambda.min")
+mse_ridge <- min(cv_ridge$cvm)
+```
+
+`lambda.min` minimizes the estimated CV error. `lambda.1se` is the largest value of $\lambda$ whose estimated CV error is within one standard error of the minimum. For consistency, we use `lambda.min` throughout this tutorial.
+
+## Lasso regression
+
+We modify the ridge regression code to fit a lasso model.
+
+```{r lasso-solution}
+cv_lasso <- cv.glmnet(x, y, alpha = 1,
+                     foldid = fold_id, type.measure = "mse",
+                     grouped = FALSE)
+plot(cv_lasso)
+cv_lasso$lambda.min
+coef(cv_lasso, s = "lambda.min")
+mse_lasso <- min(cv_lasso$cvm)
+
+lasso_coef <- as.matrix(coef(cv_lasso, s = "lambda.min"))
+rownames(lasso_coef)[lasso_coef[, 1] == 0]
+```
+
+```{r linear-comparison}
+data.frame(Model = c("OLS", "Ridge", "Lasso"),
+           CV_MSE = c(mse_lm, mse_ridge, mse_lasso))
+```
+
+**Discuss:** Has regularization improved predictive performance? Can regularization alone capture a nonlinear relationship between horsepower and fuel efficiency?
+
+# 4. Improving the model through nonlinear transformations
+
+The second approach is to change the features included in our model while continuing to estimate the coefficients using least squares. We will allow the effect of horsepower to be nonlinear while keeping the other predictors linear.
+
+## Polynomial regression
+
+A polynomial regression model of degree $d$ replaces horsepower ($x$) with the features $x,x^2,\ldots,x^d$. Its contribution to the predicted response is
+
+$$
+f(x)=\beta_1x+\beta_2x^2+\cdots+\beta_dx^d.
+$$
+
+Although $f(x)$ is nonlinear in $x$ when higher-order terms are present, it is still linear in the coefficients.
+
+```{r polynomial-fit}
+fit_poly <- lm(mpg ~ poly(horsepower, degree = 3, raw = TRUE) +
+                 cylinders + displacement + weight + acceleration + year,
+               data = dat)
+summary(fit_poly)
+```
+
+How should we choose the degree? We reuse our cross-validation function to compare degrees 1 through 5.
+
+```{r polynomial-cv}
+degrees <- 1:5
+poly_mse <- sapply(degrees, function(d) {
+  form <- mpg ~ poly(horsepower, degree = d, raw = TRUE) +
+    cylinders + displacement + weight + acceleration + year
+  cv_lm(form, dat, fold_id)
+})
+
+data.frame(Degree = degrees, CV_MSE = poly_mse)
+plot(degrees, poly_mse, type = "b", pch = 19,
+     xlab = "Polynomial degree", ylab = "CV MSE")
+
+best_degree <- degrees[which.min(poly_mse)]
+mse_poly <- min(poly_mse)
+best_degree
+```
+
+**Discuss:** Does increasing the polynomial degree always improve prediction? How does this relate to the bias--variance trade-off?
+
+## Regression splines
+
+Instead of fitting a single polynomial across the entire range of horsepower, we can fit piecewise polynomials joined at knots. The function `bs()` constructs a cubic regression spline basis by default. We can control its complexity through the number of basis degrees of freedom (`df`).
+
+```{r cubic-spline}
+fit_spline <- lm(mpg ~ bs(horsepower, df = 5) +
+                   cylinders + displacement + weight + acceleration + year,
+                 data = dat)
+```
+
+A natural cubic spline imposes additional boundary constraints so that the function is linear beyond the boundary knots. It can be fitted using `ns()`.
+
+```{r natural-spline}
+fit_ns <- lm(mpg ~ ns(horsepower, df = 5) +
+               cylinders + displacement + weight + acceleration + year,
+             data = dat)
+```
+
+**Exercise:** Modify the polynomial cross-validation code to select the degrees of freedom for a natural spline. Consider values from 2 through 8.
+
+```{r spline-cv-solution}
+dfs <- 2:8
+spline_mse <- sapply(dfs, function(d) {
+  form <- mpg ~ ns(horsepower, df = d) +
+    cylinders + displacement + weight + acceleration + year
+  cv_lm(form, dat, fold_id)
+})
+
+data.frame(df = dfs, CV_MSE = spline_mse)
+plot(dfs, spline_mse, type = "b", pch = 19,
+     xlab = "Spline degrees of freedom", ylab = "CV MSE")
+
+best_df <- dfs[which.min(spline_mse)]
+mse_spline <- min(spline_mse)
+best_df
+```
+
+Notice that we construct the spline basis within each training fold by using the formula interface. When we call `predict()`, the same knots and basis definitions from the fitted model are used for the validation observations.
+
+# 5. Combining nonlinear transformations and regularization 
+
+So far, we have considered two approaches:
+
+- **Regularization:** change how the coefficients are estimated.
+- **Basis expansion:** change the features included in the design matrix.
+
+These approaches are not mutually exclusive! Since polynomial regression is linear in the coefficients, we can apply ridge or lasso regression to the transformed predictors.
+
+Consider a fifth-degree polynomial for horsepower. We fix the degree at five here to investigate how regularization can control a flexible feature expansion.
+
+```{r expanded-matrix}
+x_poly <- model.matrix(
+  mpg ~ poly(horsepower, degree = 5, raw = TRUE) +
+    cylinders + displacement + weight + acceleration + year,
+  data = dat
+)[, -1]
+head(x_poly)
+dim(x_poly)
+```
+
+Since these are fixed raw powers, they do not require estimating a basis using the full dataset. `glmnet` handles predictor standardization within the fitting process.
+
+## Polynomial ridge regression
+
+```{r polynomial-ridge}
+cv_poly_ridge <- cv.glmnet(x_poly, y, alpha = 0,
+                          foldid = fold_id, type.measure = "mse",
+                          grouped = FALSE)
+plot(cv_poly_ridge)
+coef(cv_poly_ridge, s = "lambda.min")
+mse_poly_ridge <- min(cv_poly_ridge$cvm)
+```
+
+**Exercise:** Repeat the analysis using lasso regression. What happens to the coefficients associated with the polynomial terms?
+
+```{r polynomial-lasso-solution}
+cv_poly_lasso <- cv.glmnet(x_poly, y, alpha = 1,
+                          foldid = fold_id, type.measure = "mse",
+                          grouped = FALSE)
+coef(cv_poly_lasso, s = "lambda.min")
+mse_poly_lasso <- min(cv_poly_lasso$cvm)
+```
+
+In practice, we could tune both the degree and the regularization parameter. Note that lasso may remove individual polynomial terms without necessarily removing every higher-order term, and its results depend on the basis used.
+
+# 6. Comparing all models 
+
+We have now considered seven competing modelling approaches:
+
+| Model | Features | Tuning parameter |
+|:--|:--|:--|
+| OLS | Original predictors | None |
+| Ridge | Original predictors | $\lambda$ |
+| Lasso | Original predictors | $\lambda$ |
+| Polynomial | Polynomial expansion | Degree |
+| Natural spline | Spline expansion | df |
+| Polynomial + ridge | Degree-5 polynomial expansion | $\lambda$ |
+| Polynomial + lasso | Degree-5 polynomial expansion | $\lambda$ |
+
+```{r final-comparison}
+results <- data.frame(
+  Model = c("OLS", "Ridge", "Lasso", "Polynomial", "Natural spline",
+            "Polynomial + Ridge", "Polynomial + Lasso"),
+  CV_MSE = c(mse_lm, mse_ridge, mse_lasso, mse_poly, mse_spline,
+             mse_poly_ridge, mse_poly_lasso)
+)
+results <- results[order(results$CV_MSE), ]
+results
+```
+
+```{r comparison-plot}
+old_par <- par(mar = c(5, 10, 3, 2))
+barplot(rev(results$CV_MSE), names.arg = rev(results$Model),
+        horiz = TRUE, las = 1, col = "steelblue",
+        xlab = "10-fold CV MSE")
+par(old_par)
+```
+
+## Final discussion
+
+Work with a partner to answer the following questions.
+
+1. Which model would you recommend if the primary objective were predictive accuracy?
+2. Did regularization or nonlinear feature transformations result in a larger improvement over OLS?
+3. Suppose two models have similar CV errors but one is substantially simpler. Which would you recommend and why?
+4. Is polynomial ridge regression a linear model? Explain what is meant by linear in the coefficients.
+5. How could we allow multiple predictors to have nonlinear effects?
+
+Remember that these CV errors are used for model selection. The minimum CV error after tuning and comparing several models can be optimistic. For an independent estimate of the selected model's predictive performance, we would ideally reserve a test set before model selection (or use nested cross-validation).

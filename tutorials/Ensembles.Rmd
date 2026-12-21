@@ -1,0 +1,258 @@
+---
+title: "Tutorial: Ensemble Methods"
+author: "Teaching Team of STA314"
+output: pdf_document
+---
+
+## Learning Outcomes
+
+By the end of this tutorial, you should be able to:
+
+- Implement bagging, random forests and gradient boosting in R.
+- Explain how bagging and random forests reduce variance and how boosting improves a model sequentially.
+- Interpret out-of-bag error and variable importance measures.
+- Investigate the effects of the number of trees, `mtry`, learning rate and tree depth.
+- Use validation data to tune boosting and compare ensemble methods with a single regression tree on held-out test data.
+
+## Setup and baseline 
+
+We return to the `Boston` regression problem from the decision tree tutorial. We retain the same outer training/test split so the results are comparable. For boosting, we additionally create a validation subset from the training set. The test set is reserved for the final comparison.
+
+```{r setup, message=FALSE}
+library(ISLR2)
+library(rpart)
+library(randomForest)
+library(gbm)
+boston <- ISLR2::Boston
+boston <- boston[, c("crim", "zn", "indus", "chas", "nox", "rm",
+                     "age", "dis", "rad", "tax", "ptratio", "lstat", "medv")]
+set.seed(2)
+idx <- sample(nrow(boston), floor(nrow(boston)/2))
+train <- boston[idx, ]
+test <- boston[-idx, ]
+p <- ncol(train) - 1
+mse <- function(y, pred) mean((y - pred)^2)
+set.seed(314)
+tree <- rpart(medv ~ ., data = train, method = "anova",
+              control = rpart.control(cp = 0, minsplit = 5, xval = 10))
+cp <- tree$cptable[which.min(tree$cptable[, "xerror"]), "CP"]
+tree <- prune(tree, cp = cp)
+```
+
+**Recall:** How is a prediction made in a regression tree? Why can a single tree have high variance?
+
+## 1. Bagging 
+
+Bagging generates bootstrap samples, fits a tree to each sample, and averages their predictions for regression. Each bootstrap sample draws $n$ observations with replacement from the $n$ training observations.
+
+```{r}
+set.seed(314)
+n <- nrow(train)
+boot <- sample(n, n, replace = TRUE)
+head(boot)
+length(unique(boot)) / n
+length(setdiff(seq_len(n), boot)) / n
+```
+
+**Questions:** Why are there repeated indices? Approximately what proportion of training observations is omitted from a bootstrap sample? What could we use those observations for?
+
+We illustrate bagging manually using 20 trees. We grow trees without pruning to illustrate averaging high-variance learners.
+
+```{r}
+set.seed(314)
+B <- 20
+boot_trees <- lapply(seq_len(B), function(b) {
+  ids <- sample(n, n, replace = TRUE)
+  rpart(medv ~ ., data = train[ids, ], method = "anova",
+        control = rpart.control(cp = 0, minsplit = 5, xval = 0))
+})
+# Predictions for one training observation, for illustration only.
+individual <- sapply(boot_trees, predict, newdata = train[1, ])
+round(individual, 2)
+mean(individual)
+```
+
+**Question:** Why do different trees give different predictions for the same observation? How is the bagged prediction obtained?
+
+For equal-variance trees with pairwise correlation $\rho$, the variance of their average is
+
+$$\rho\sigma^2 + \frac{1-\rho}{B}\sigma^2.$$
+
+**Question:** What happens as $B$ increases? What if the trees are perfectly correlated?
+
+In practice we use `randomForest()` with `mtry = p` to fit bagged trees. Its tree-growing implementation differs from `rpart`, so results need not match our manual illustration.
+
+```{r}
+set.seed(314)
+bag <- randomForest(medv ~ ., data = train, mtry = p, ntree = 300,
+                    nodesize = 5)
+bag
+```
+
+## 2. Random forests 
+
+Random forests also use bootstrap samples, but at each split they consider only a random subset of `mtry` predictors. This encourages diversity between trees and can reduce their correlation.
+
+```{r}
+set.seed(314)
+rf <- randomForest(medv ~ ., data = train, mtry = floor(p/3),
+                   ntree = 300, nodesize = 5, importance = TRUE)
+rf
+```
+
+**Questions:** How many predictors are considered at each split? Is the subset chosen once per tree or at each split? Why might a very strong predictor cause bagged trees to be similar? Could an extremely small `mtry` make individual trees less accurate?
+
+### Investigate the number of trees
+
+Each training observation can be predicted using only the trees for which it was out-of-bag (OOB). The resulting OOB MSE estimates predictive error without using the test set.
+
+```{r, fig.width=7, fig.height=4}
+plot(seq_along(bag$mse), bag$mse, type = "l", col = "steelblue",
+     ylim = range(bag$mse, rf$mse, na.rm = TRUE),
+     xlab = "Number of trees", ylab = "OOB MSE")
+lines(seq_along(rf$mse), rf$mse, col = "firebrick")
+legend("topright", c("Bagging", "Random forest"),
+       col = c("steelblue", "firebrick"), lty = 1, bty = "n")
+```
+
+**Questions:** Does OOB error decrease monotonically? Does increasing the number of trees indefinitely necessarily keep improving performance? How does this differ from adding boosting iterations?
+
+### Investigate `mtry`
+
+```{r}
+mtry_grid <- c(1, 2, 4, 6, p)
+forest_grid <- lapply(mtry_grid, function(m) {
+  set.seed(314)
+  randomForest(medv ~ ., data = train, mtry = m,
+               ntree = 300, nodesize = 5)
+})
+oob <- sapply(forest_grid, function(fit) tail(fit$mse, 1))
+data.frame(mtry = mtry_grid, OOB_MSE = oob)
+best_m <- mtry_grid[which.min(oob)]
+set.seed(314)
+rf_final <- randomForest(medv ~ ., data = train, mtry = best_m,
+                         ntree = 300, nodesize = 5, importance = TRUE)
+```
+
+**Question:** Which value of `mtry` is selected? Does it agree with the idea that smaller values always improve performance? Why is the minimum OOB error used for tuning not an independent final assessment?
+
+## 3. Variable importance 
+
+```{r, fig.width=8, fig.height=5}
+varImpPlot(rf_final, type = 1, main = "Permutation importance")
+```
+
+Permutation importance measures how predictive error changes when a predictor is permuted in OOB observations (the default `randomForest` display scales the measure by its estimated standard error). A large positive importance indicates that disrupting the variable tends to worsen predictions.
+
+```{r, fig.width=8, fig.height=5}
+varImpPlot(rf_final, type = 2, main = "Node impurity importance")
+```
+
+For regression, node impurity importance summarizes reductions in residual sum of squares attributable to splits on a predictor, averaged across trees.
+
+**Questions:** Which predictors are ranked most highly by each measure? Are the rankings identical? Does importance reveal the direction of a relationship or imply causation? How might correlated predictors complicate interpretation?
+
+## 4. Gradient boosting 
+
+Unlike bagging and random forests, boosting constructs trees sequentially. For squared-error loss, start with a constant prediction (the mean response in `gbm`) and fit each new tree to the current residuals:
+
+$$r_i^{(b)}=y_i-\hat f_{b-1}(\mathbf{x}_i), \qquad
+\hat f_b(\mathbf{x})=\hat f_{b-1}(\mathbf{x})+\lambda h_b(\mathbf{x}).$$
+
+Here $\lambda$ is the learning rate (shrinkage), and $h_b$ is the new tree.
+
+```{r}
+# Demonstrate one boosting update on the training data.
+f0 <- mean(train$medv)
+residuals0 <- train$medv - f0
+res_data <- train
+res_data$medv <- residuals0
+h1 <- rpart(medv ~ ., data = res_data, method = "anova",
+            control = rpart.control(maxdepth = 1, cp = 0, xval = 0))
+f1 <- f0 + 0.1 * predict(h1, train)
+c(Initial_MSE = mse(train$medv, f0), Updated_MSE = mse(train$medv, f1))
+```
+
+**Question:** What is the response used to fit the next tree? Why are we adding a scaled prediction instead of averaging trees?
+
+### Learning rate and number of trees
+
+Create a validation set from the training data. Compare learning rates using the same fitting and validation subsets. Use the validation set, not the test set, to select hyperparameters.
+
+```{r}
+set.seed(314)
+fit_idx <- sample(nrow(train), floor(.75*nrow(train)))
+fit_data <- train[fit_idx, ]
+valid <- train[-fit_idx, ]
+fit_boost <- function(data, rate, depth = 2, B = 2000) {
+  gbm(medv ~ ., data = data, distribution = "gaussian",
+      n.trees = B, shrinkage = rate, interaction.depth = depth,
+      n.minobsinnode = 5, bag.fraction = 1, verbose = FALSE)
+}
+rates <- c(.01, .1)
+boosts <- lapply(rates, function(rate) fit_boost(fit_data, rate))
+checkpoints <- seq(10, 2000, by = 10)
+validation_path <- function(fit) {
+  pred <- predict(fit, newdata = valid, n.trees = checkpoints)
+  colMeans((pred - valid$medv)^2)
+}
+errors <- sapply(boosts, validation_path)
+```
+
+```{r, fig.width=8, fig.height=4.5}
+par(mfrow = c(1, 2))
+for (j in seq_along(rates)) {
+  tr <- boosts[[j]]$train.error[checkpoints]
+  plot(checkpoints, tr, type = "l", col = "steelblue",
+       ylim = range(tr, errors[, j]), xlab = "Number of trees",
+       ylab = "MSE", main = paste("Learning rate =", rates[j]))
+  lines(checkpoints, errors[, j], col = "firebrick")
+  abline(v = checkpoints[which.min(errors[, j])], lty = 2)
+  legend("topright", c("Training", "Validation"),
+         col = c("steelblue", "firebrick"), lty = 1, bty = "n")
+}
+par(mfrow = c(1, 1))
+```
+
+**Questions:** Which learning rate decreases training error faster? Does validation error always decrease? Why might a smaller learning rate require more trees? What would happen if we increased tree depth?
+
+```{r}
+choice <- which(errors == min(errors), arr.ind = TRUE)[1, ]
+best_B <- checkpoints[choice[1]]
+best_rate <- rates[choice[2]]
+c(Trees = best_B, Rate = best_rate)
+# Refit the selected configuration on all outer training data.
+boost_final <- fit_boost(train, best_rate, B = best_B)
+```
+
+## 5. Final comparison 
+
+All final models have been fitted on the same outer training set. Evaluate them on the held-out test set.
+
+```{r}
+preds <- list(Tree = predict(tree, test),
+              Bagging = predict(bag, test),
+              Random_Forest = predict(rf_final, test),
+              Boosting = predict(boost_final, test, n.trees = best_B))
+data.frame(Model = names(preds),
+           Test_MSE = sapply(preds, function(pr) mse(test$medv, pr)))
+```
+
+```{r, fig.width=7, fig.height=6}
+par(mfrow = c(2, 2))
+lims <- range(test$medv, unlist(preds))
+for (name in names(preds)) {
+  plot(preds[[name]], test$medv, pch = 16, cex = .6,
+       xlim = lims, ylim = lims, xlab = "Predicted", ylab = "Observed",
+       main = name)
+  abline(0, 1, col = "firebrick", lty = 2)
+}
+par(mfrow = c(1, 1))
+```
+
+**Discussion:**
+
+1. Which model had the lowest test MSE on this particular split? Do these results guarantee the same ranking on a new dataset?
+2. How do the prediction plots differ? What would perfect predictions look like?
+3. If interpretability is the main objective, which model might you prefer? What if prediction is the main objective?
+4. Summarize the differences between bagging, random forests and boosting in terms of how trees are generated and combined.

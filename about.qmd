@@ -1,0 +1,27 @@
+---
+title: "Slides"
+page-layout: full
+---
+
+## Tentative Course Schedule
+
+Below is a **tentative** schedule of topics for the term. You can find the lecture slides in html format and the annotated slides (where applicable) as pdfs. When annotating the html slides in class, you can save them by printing to pdf in your browser. Note that you need to scroll through all of the lecture slides in the html document for the images to populate when printing to pdf. 
+
+::: {.table-responsive}
+| Week | Topics | Lecture Slides | Tutorial | Assessments | Suggested Reading \[ISL\] |
+|:----------:|:-----------|:----------:|:-----------|:-----------|:-----------|
+| January 11-15 | Introduction to Statistical Learning; Supervised Learning; Model Assessment | | \- | — | Ch. 2|
+| January 18-22 | Linear Regression; Model Assessment and Selection |  | \- | \- | Ch. 3, 5 |
+| January 25-29 | Shrinkage/Regularization; Gradient Descent |  |  |  | Ch. 6 | 
+| February 1-5 | Moving Beyond Linearity; Bayes Classifier |  |  | \-  | Ch. 7 |
+| February 8-12 | kNN and Logistic Regression |  |  |  | Ch. 4 |
+| February 15-19  | **Reading Week** | \- | \- | \- | \- |
+| February 22-26 | Discriminant Analysis and Support Vector Machines |  | \- | \- | Ch. 4 |
+| March 1-5 | **Midterm during class time** |  |  | Midterm, March 5th | Ch. 8 |
+| March 8-12 | Decision trees; Bootstrapping |  |  |  | Ch. 8 |
+| March 15-19 | Tree Based Methods:Bagging, Random Forests, and Boosting; Clustering |  |  | \- | Ch. 9, Ch. 12 |
+| March 22-26 | **Good Friday, no class** | |  | | Ch. 12 |
+| March 29-April 2 | PCA and Matrix Factorization |  |  | \- | Ch. 10 |
+| April 5-April 9 | Neural Networks |  |  |  |  |
+| April 12 | *Makeup class*: Introduction to LLMs; Course Review |  |  |  |  |
+:::

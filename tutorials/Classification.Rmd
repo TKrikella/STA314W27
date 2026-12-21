@@ -1,0 +1,387 @@
+---
+title: "Tutorial: Comparing Classification Models"
+author: "Teaching Team of STA314"
+output: pdf_document
+---
+
+## Learning Outcomes
+
+By the end of this tutorial, you should be able to:
+
+- Implement logistic regression, LDA, QDA, and support vector machines (SVMs) in R.
+- Explain how complete separation affects logistic regression and how regularization helps.
+- Visualize and compare linear and nonlinear decision boundaries.
+- Investigate the effects of the cost and gamma parameters on SVMs.
+- Use cross-validation to select hyperparameters and compare classifiers.
+- Evaluate classification performance on held-out test data and justify model choice based on the characteristics of the data.
+
+## Setup
+
+Run the following command only if the packages are missing.
+
+```{r install, eval=FALSE}
+install.packages(c("MASS", "glmnet", "e1071", "caret"))
+```
+
+```{r setup, message=FALSE}
+library(MASS)
+library(glmnet)
+library(e1071)
+library(caret)
+```
+
+## 1. Generate and explore the data 
+
+We will consider two binary classification problems, each with 400 observations and two predictors. In both cases, the classes are equally represented.
+
+### Dataset 1: Linearly separable classes
+
+The two classes are generated from Gaussian distributions with different means but the same covariance matrix.
+
+```{r data1}
+set.seed(314)
+n <- 400
+y <- factor(rep(c("A", "B"), each = n / 2))
+x <- matrix(rnorm(n * 2, sd = 0.6), ncol = 2)
+x[y == "A", ] <- x[y == "A", ] - 2
+x[y == "B", ] <- x[y == "B", ] + 2
+
+dat1 <- data.frame(x1 = x[, 1], x2 = x[, 2], y = y)
+
+# Check whether a particular linear boundary separates the classes.
+max(rowSums(dat1[dat1$y == "A", c("x1", "x2")])) <
+  min(rowSums(dat1[dat1$y == "B", c("x1", "x2")]))
+```
+
+### Dataset 2: Nonlinear class boundary
+
+Class A is generated from a mixture of two Gaussian distributions, while class B is generated from a single Gaussian distribution centered at the origin.
+
+```{r data2}
+set.seed(315)
+x <- matrix(rnorm(n * 2), ncol = 2)
+x[1:100, ] <- x[1:100, ] + 2
+x[101:200, ] <- x[101:200, ] - 2
+
+dat2 <- data.frame(x1 = x[, 1], x2 = x[, 2], y = y)
+```
+
+```{r explore, fig.width=8, fig.height=4}
+cols <- c("steelblue", "firebrick")
+par(mfrow = c(1, 2))
+plot(x2 ~ x1, data = dat1, col = cols[dat1$y], pch = 19,
+     main = "Dataset 1")
+legend("topleft", legend = levels(y), col = cols, pch = 19)
+plot(x2 ~ x1, data = dat2, col = cols[dat2$y], pch = 19,
+     main = "Dataset 2")
+par(mfrow = c(1, 1))
+```
+
+**Discussion:** Which dataset could be classified using a linear decision boundary? Which models do you expect to perform well on each dataset? Are the Gaussian assumptions of LDA and QDA reasonable for both datasets?
+
+### Training and test sets
+
+We use 75% of each dataset for training and reserve the remaining 25% for final evaluation. We use stratified sampling to preserve the class proportions.
+
+```{r split}
+set.seed(314)
+idx1 <- createDataPartition(dat1$y, p = 0.75, list = FALSE)
+idx2 <- createDataPartition(dat2$y, p = 0.75, list = FALSE)
+train1 <- dat1[idx1, ]
+test1 <- dat1[-idx1, ]
+train2 <- dat2[idx2, ]
+test2 <- dat2[-idx2, ]
+```
+
+## 2. Dataset 1: Linear separation 
+
+### Logistic regression and complete separation
+
+Logistic regression models the posterior probability of class B directly. With the original predictors and a probability cutoff of 0.5, its decision boundary is linear.
+
+```{r separation}
+# Warnings about convergence or fitted probabilities may appear.
+fit_logit1 <- glm(y ~ x1 + x2, data = train1, family = binomial())
+coef(fit_logit1)
+range(fitted(fit_logit1))
+```
+
+Under complete separation, the unpenalized logistic regression likelihood has no finite maximizer. The numerical fitting algorithm may return very large finite coefficients or warnings.
+
+We can instead fit ridge-regularized logistic regression. Here, `alpha = 0` specifies the ridge penalty and `lambda = 0.1` is a fixed positive penalty for illustration. We will tune it later.
+
+```{r ridge1}
+X1 <- as.matrix(train1[, c("x1", "x2")])
+fit_ridge1 <- glmnet(X1, train1$y, family = "binomial",
+                     alpha = 0, lambda = 0.1)
+coef(fit_ridge1)
+```
+
+**Discussion:** Why does complete separation cause problems for ordinary logistic regression? Does ridge regularization change the shape of the decision boundary?
+
+### LDA and QDA
+
+LDA assumes Gaussian class-conditional distributions with a shared covariance matrix. QDA allows different covariance matrices for each class, resulting in a quadratic decision boundary.
+
+```{r da1}
+fit_lda1 <- lda(y ~ ., data = train1)
+fit_qda1 <- qda(y ~ ., data = train1)
+fit_lda1
+```
+
+**Which of these models makes assumptions that match the data-generating process?**
+
+### Support vector classifier
+
+The cost parameter controls the penalty for margin violations. A larger cost penalizes violations more strongly.
+
+```{r svm1}
+fit_linear1 <- svm(y ~ ., data = train1, kernel = "linear",
+                   cost = 1)
+fit_linear_small <- svm(y ~ ., data = train1, kernel = "linear",
+                        cost = 0.01)
+length(fit_linear1$index)
+length(fit_linear_small$index)
+```
+
+## 3. Visualizing decision boundaries 
+
+The following helper functions allow us to obtain class predictions from the different R packages and visualize them on a grid. The background shows the predicted class, while the points show the observed classes. You do not need to memorize these helper functions.
+
+```{r helpers}
+predict_class <- function(model, newdata) {
+  if (inherits(model, "glm")) {
+    p <- predict(model, newdata = newdata, type = "response")
+    pred <- ifelse(p > 0.5, "B", "A")
+  } else if (inherits(model, "glmnet")) {
+    pred <- predict(model,
+                    newx = as.matrix(newdata[, c("x1", "x2")]),
+                    type = "class")
+  } else if (inherits(model, "lda") || inherits(model, "qda")) {
+    pred <- predict(model, newdata = newdata)$class
+  } else {
+    pred <- predict(model, newdata = newdata)
+  }
+  factor(as.vector(pred), levels = c("A", "B"))
+}
+
+plot_regions <- function(model, data, title) {
+  x1 <- seq(min(data$x1) - 0.5, max(data$x1) + 0.5, length.out = 100)
+  x2 <- seq(min(data$x2) - 0.5, max(data$x2) + 0.5, length.out = 100)
+  grid <- expand.grid(x1 = x1, x2 = x2)
+  pred <- predict_class(model, grid)
+  z <- matrix(as.integer(pred), nrow = length(x1))
+  image(x1, x2, z, col = c("lightblue", "mistyrose"),
+        breaks = c(0.5, 1.5, 2.5), xlab = "x1", ylab = "x2",
+        main = title)
+  if (length(unique(pred)) > 1) {
+    contour(x1, x2, z, levels = 1.5, add = TRUE,
+            drawlabels = FALSE)
+  }
+  points(data$x1, data$x2, col = cols[data$y], pch = 19, cex = 0.5)
+}
+```
+
+```{r linear-plots, fig.width=8, fig.height=7}
+par(mfrow = c(2, 2))
+plot_regions(fit_ridge1, train1, "Ridge logistic regression")
+plot_regions(fit_lda1, train1, "LDA")
+plot_regions(fit_qda1, train1, "QDA")
+plot_regions(fit_linear1, train1, "Linear SVM")
+par(mfrow = c(1, 1))
+```
+
+To examine the SVM margin and support vectors, we use the `svm()` plotting method. Crosses indicate support vectors.
+
+```{r cost-plots, fig.width=8, fig.height=4}
+par(mfrow = c(1, 2))
+plot(fit_linear_small, train1, main = "Cost = 0.01")
+plot(fit_linear1, train1, main = "Cost = 1")
+par(mfrow = c(1, 1))
+```
+
+**Discussion:** How does decreasing the cost affect the number of support vectors? Is a nonlinear boundary necessary for Dataset 1? Does perfect training classification guarantee perfect classification of new observations? (The colored regions show the decision boundary, not the margin boundaries.)
+
+## 4. Dataset 2: Nonlinear classification 
+
+We now fit the same classifiers to the second dataset and introduce a radial kernel SVM. The radial kernel allows a nonlinear decision boundary in the original predictor space.
+
+```{r fits2}
+fit_logit2 <- glm(y ~ ., data = train2, family = binomial())
+fit_ridge2 <- glmnet(as.matrix(train2[, c("x1", "x2")]), train2$y,
+                     family = "binomial", alpha = 0, lambda = 0.1)
+fit_lda2 <- lda(y ~ ., data = train2)
+fit_qda2 <- qda(y ~ ., data = train2)
+fit_linear2 <- svm(y ~ ., data = train2, kernel = "linear", cost = 1)
+fit_radial2 <- svm(y ~ ., data = train2, kernel = "radial",
+                   cost = 1, gamma = 1)
+```
+
+```{r nonlinear-plots, fig.width=8, fig.height=9}
+par(mfrow = c(3, 2))
+plot_regions(fit_logit2, train2, "Logistic regression")
+plot_regions(fit_ridge2, train2, "Ridge logistic regression")
+plot_regions(fit_lda2, train2, "LDA")
+plot_regions(fit_qda2, train2, "QDA")
+plot_regions(fit_linear2, train2, "Linear SVM")
+plot_regions(fit_radial2, train2, "Radial SVM")
+par(mfrow = c(1, 1))
+```
+
+**Discussion:** Which models can capture the nonlinear structure? Why might QDA perform reasonably well even though class A is not Gaussian?
+
+### The effect of gamma
+
+For the radial kernel, larger gamma values lead to more localized influence of training observations, which can produce a more flexible decision boundary. We hold cost fixed to isolate the effect of gamma.
+
+```{r gamma, fig.width=8, fig.height=4}
+fit_gamma_low <- svm(y ~ ., data = train2, kernel = "radial",
+                     cost = 10, gamma = 0.1)
+fit_gamma_high <- svm(y ~ ., data = train2, kernel = "radial",
+                      cost = 10, gamma = 10)
+par(mfrow = c(1, 2))
+plot_regions(fit_gamma_low, train2, "Gamma = 0.1")
+plot_regions(fit_gamma_high, train2, "Gamma = 10")
+par(mfrow = c(1, 1))
+```
+
+**Does increasing gamma necessarily improve predictive performance? How could we choose gamma and cost without using the test set?**
+
+## 5. Hyperparameter tuning and model comparison
+
+We use 5-fold cross-validation on each training dataset. All candidate models within a dataset use the same folds. We tune ridge logistic regression, linear SVM and radial SVM; ordinary logistic regression, LDA and QDA have no hyperparameters to tune here.
+
+We use `createFolds()` to construct the folds and a reusable fitting loop to evaluate each candidate. This allows us to use the same R functions introduced earlier and tune both cost and gamma directly. The selected models are then refitted on the entire training set.
+
+```{r cv-helper}
+# Candidate models and hyperparameter combinations
+candidates <- rbind(
+  data.frame(model = c("Logistic", "LDA", "QDA"),
+             lambda = NA_real_, cost = NA_real_, gamma = NA_real_),
+  data.frame(model = "Ridge", lambda = c(0.001, 0.01, 0.1, 1),
+             cost = NA_real_, gamma = NA_real_),
+  data.frame(model = "Linear SVM", lambda = NA_real_,
+             cost = c(0.01, 0.1, 1, 10), gamma = NA_real_),
+  data.frame(model = "Radial SVM", lambda = NA_real_,
+             expand.grid(cost = c(0.1, 1, 10),
+                         gamma = c(0.1, 1, 10)))
+)
+
+fit_model <- function(spec, data) {
+  switch(as.character(spec$model),
+    "Logistic" = glm(y ~ ., data = data, family = binomial()),
+    "Ridge" = glmnet(as.matrix(data[, c("x1", "x2")]), data$y,
+                     family = "binomial", alpha = 0, lambda = spec$lambda),
+    "LDA" = lda(y ~ ., data = data),
+    "QDA" = qda(y ~ ., data = data),
+    "Linear SVM" = svm(y ~ ., data = data, kernel = "linear",
+                       cost = spec$cost),
+    "Radial SVM" = svm(y ~ ., data = data, kernel = "radial",
+                       cost = spec$cost, gamma = spec$gamma))
+}
+
+compare_cv <- function(data) {
+  set.seed(314)
+  folds <- createFolds(data$y, k = 5)
+  results <- candidates
+  results$CV_accuracy <- NA_real_
+  for (j in seq_len(nrow(results))) {
+    correct <- numeric(0)
+    for (idx in folds) {
+      fit <- fit_model(results[j, ], data[-idx, ])
+      pred <- predict_class(fit, data[idx, ])
+      correct <- c(correct, pred == data$y[idx])
+    }
+    results$CV_accuracy[j] <- mean(correct)
+  }
+  results
+}
+```
+
+Warnings from ordinary logistic regression on Dataset 1 are expected because of complete separation. Its numerical predictions are included for illustration, not as evidence that a finite maximum likelihood estimate exists.
+
+```{r cv-run, warning=FALSE}
+cv1 <- compare_cv(train1)
+cv2 <- compare_cv(train2)
+
+# Inspect the radial SVM tuning results for Dataset 2.
+radial_cv2 <- subset(cv2, model == "Radial SVM")
+radial_cv2[order(-radial_cv2$CV_accuracy), ]
+```
+
+**Which combination of cost and gamma achieves the highest cross-validation accuracy?**
+
+```{r choose}
+# Select the best hyperparameter combination within each model family.
+# which.max() selects the first candidate if there is a tie.
+select_best <- function(results) {
+  do.call(rbind, lapply(split(results, results$model), function(d) {
+    d[which.max(d$CV_accuracy), , drop = FALSE]
+  }))
+}
+
+best1 <- select_best(cv1)
+best2 <- select_best(cv2)
+best1
+best2
+```
+
+**Which classifier would you select for each dataset based on cross-validation? If several classifiers have similar accuracy, what else might influence your choice?**
+
+## 6. Final test evaluation 
+
+After selecting hyperparameters, we refit each classifier using the entire training set and evaluate its performance on the held-out test set. We do not use test accuracy to tune hyperparameters or revise our model choice.
+
+```{r evaluate, warning=FALSE}
+evaluate <- function(best, train, test) {
+  fits <- lapply(seq_len(nrow(best)), function(i) {
+    fit_model(best[i, ], train)
+  })
+  names(fits) <- best$model
+  train_acc <- sapply(fits, function(fit) {
+    mean(predict_class(fit, train) == train$y)
+  })
+  test_acc <- sapply(fits, function(fit) {
+    mean(predict_class(fit, test) == test$y)
+  })
+  list(fits = fits,
+       results = data.frame(Model = best$model,
+                            Training = round(unname(train_acc), 3),
+                            CV = round(best$CV_accuracy, 3),
+                            Test = round(unname(test_acc), 3)))
+}
+
+out1 <- evaluate(best1, train1, test1)
+out2 <- evaluate(best2, train2, test2)
+knitr::kable(out1$results, caption = "Dataset 1: Classification accuracy")
+knitr::kable(out2$results, caption = "Dataset 2: Classification accuracy")
+```
+
+We can also examine the confusion matrix for the model selected by cross-validation on Dataset 2.
+
+```{r confusion}
+selected <- best2$model[which.max(best2$CV_accuracy)]
+selected
+pred <- predict_class(out2$fits[[selected]], test2)
+table(Predicted = pred, Truth = test2$y)
+```
+
+**How many observations were correctly classified? Which class was more difficult to predict?**
+
+## 7. Wrap-up 
+
+| Model | Decision boundary (original predictors) |
+|:--|:--|
+| Logistic regression | Linear |
+| Ridge logistic regression | Linear |
+| LDA | Linear |
+| QDA | Quadratic |
+| Linear SVM | Linear |
+| Radial SVM | Nonlinear |
+
+Discuss the following questions:
+
+1. How does model performance differ between the two datasets? Do the results agree with your initial expectations?
+2. Why is a more flexible classifier not necessarily preferable for Dataset 1?
+3. Why do linear classifiers struggle on Dataset 2? Can a model predict well even when its distributional assumptions are violated?
+4. Why do we use cross-validation rather than the test set to select hyperparameters?

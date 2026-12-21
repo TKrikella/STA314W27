@@ -1,0 +1,25 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - about.qmd
+    - lectures/**/*.qmd
+
+website:
+  title: "STA314"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: Slides
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    toc: true
+
+editor: visual

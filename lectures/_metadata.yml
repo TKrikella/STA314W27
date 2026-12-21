@@ -1,0 +1,28 @@
+author: "Tatiana Krikella"
+
+format:
+  live-revealjs:
+    css: ../styles.css
+    html-math-method: mathjax
+    scrollable: false
+    slide-number: "c/t"
+    smaller: true
+    menu:
+      side: right
+      width: wide
+
+webr:
+  packages:
+    - dplyr
+    - infer
+    - ggplot2
+
+persist: true
+
+editor: visual
+
+execute:
+  echo: true
+  warning: false
+
+engine: knitr

@@ -1,0 +1,224 @@
+---
+title: "Tutorial: Decision Trees and Pruning"
+author: "Teaching Team of STA314"
+output: pdf_document
+---
+
+## Learning Outcomes
+
+By the end of this tutorial, you should be able to:
+
+- Fit and interpret classification and regression trees in R.
+- Explain how splitting rules partition the predictor space and determine predictions.
+- Investigate how tree complexity affects training and test performance.
+- Use cross-validation and cost-complexity pruning to select an appropriate tree size.
+- Compare pruned and unpruned trees in terms of predictive performance and interpretability.
+
+## Setup
+
+```{r setup, message=FALSE}
+library(ISLR2)
+library(rpart)
+library(rpart.plot)
+```
+
+## 1. Classification trees 
+
+The `Carseats` dataset contains information about sales of child car seats at different stores. We wish to predict whether sales exceed 8 (thousand units). Remove `Sales` from the predictors because it defines our response. The `rpart()` function can handle categorical predictors directly.
+
+```{r}
+dat <- ISLR2::Carseats
+dat$High <- factor(ifelse(dat$Sales > 8, "Yes", "No"),
+                   levels = c("No", "Yes"))
+dat$Sales <- NULL
+head(dat)
+table(dat$High)
+set.seed(1)
+idx <- sample(nrow(dat), nrow(dat)/2)
+train <- dat[idx, ]
+test <- dat[-idx, ]
+```
+
+**Discussion:** Why would including `Sales` as a predictor be inappropriate? What is the majority-class baseline?
+
+### Fit and interpret a small tree
+
+```{r}
+small <- rpart(High ~ ., data = train, method = "class",
+               parms = list(split = "gini"),
+               control = rpart.control(maxdepth = 2, cp = 0,
+                                       minsplit = 2, xval = 0))
+small
+```
+
+```{r, fig.width=8, fig.height=5}
+rpart.plot(small, type = 2, extra = 104, fallen.leaves = TRUE)
+```
+
+At each node, the plot displays the predicted class, fitted class probabilities (in factor-level order), and percentage of training observations reaching the node. The predicted class is the majority class under the default equal misclassification costs.
+
+**Work with a partner:**
+
+1. Which predictor is used at the root? What are the two splitting rules?
+2. Choose a terminal node. Describe the stores reaching it using all splitting rules on its path.
+3. Interpret the probabilities and percentage in that node. Are these probabilities necessarily calibrated on new data?
+4. Use the first test observation below to follow the tree manually. Predict its class and probability of high sales before running the prediction code.
+
+```{r}
+test[1, ]
+predict(small, test[1, ], type = "class")
+predict(small, test[1, ], type = "prob")
+```
+
+### How is a split chosen?
+
+The Gini impurity of a node is $G=1-\sum_{k=1}^K \hat p_k^2$. A split is assessed using the sample-size-weighted impurity of its children.
+
+```{r}
+gini <- function(y) 1 - sum(prop.table(table(y))^2)
+gini(train$High)
+# Compare two illustrative candidate splits on Price.
+for (cut in c(100, 120)) {
+  left <- train$Price < cut
+  weighted <- mean(left)*gini(train$High[left]) +
+    mean(!left)*gini(train$High[!left])
+  print(c(cut = cut, impurity = weighted,
+          reduction = gini(train$High) - weighted))
+}
+```
+
+**Question:** Which of these two candidate splits is preferable? Does this mean it is the best split among all predictors and thresholds?
+
+## 2. Tree complexity and pruning
+
+Grow a larger tree using a small minimum node size and no positive complexity penalty. The tree is still subject to the other stopping rules in `rpart`.
+
+```{r}
+set.seed(314)
+big <- rpart(High ~ ., data = train, method = "class",
+             control = rpart.control(cp = 0, minsplit = 2,
+                                     minbucket = 1, xval = 10))
+leaves <- function(fit) sum(fit$frame$var == "<leaf>")
+accuracy <- function(fit, data) {
+  mean(predict(fit, data, type = "class") == data$High)
+}
+data.frame(Model = c("Small", "Large"),
+           Leaves = c(leaves(small), leaves(big)),
+           Training = c(accuracy(small, train), accuracy(big, train)))
+```
+
+**Question:** Why might the larger tree have higher training accuracy? Does this guarantee better test accuracy?
+
+### Cost-complexity pruning
+
+Recall that cost-complexity pruning selects a subtree by trading off fit and complexity:
+
+$$R_\alpha(T)=R(T)+\alpha |T|.$$
+
+Here $|T|$ is the number of terminal nodes. For regression, the risk is based on squared error; for classification, `rpart` uses misclassification loss for its pruning risk under the default settings, even though Gini impurity is used to grow the tree. The `cp` parameter is a relative (root-risk-scaled) complexity parameter, rather than the unscaled $\alpha$.
+
+```{r}
+printcp(big)
+plotcp(big)
+```
+
+The table reports `CP`, number of splits (`nsplit`), relative training error (`rel error`), relative cross-validation error (`xerror`) and its estimated standard error (`xstd`). Relative errors are scaled by root-node risk; they are not directly accuracies or error rates. For a binary tree, the number of leaves equals the number of splits plus one.
+
+**Questions:** Which row has the smallest cross-validation error? What happens to training error as the number of splits increases? Does cross-validation error necessarily behave in the same way?
+
+```{r}
+cp_table <- big$cptable
+best <- which.min(cp_table[, "xerror"])
+best_cp <- cp_table[best, "CP"]
+# One-standard-error rule: choose the simplest eligible tree.
+limit <- cp_table[best, "xerror"] + cp_table[best, "xstd"]
+eligible <- which(cp_table[, "xerror"] <= limit)
+simple <- eligible[which.min(cp_table[eligible, "nsplit"])]
+pruned <- prune(big, cp = best_cp)
+pruned_1se <- prune(big, cp = cp_table[simple, "CP"])
+best_cp
+```
+
+```{r, fig.width=9, fig.height=5}
+rpart.plot(pruned, type = 2, extra = 104)
+```
+
+```{r}
+models <- list(Small = small, Large = big, Pruned = pruned,
+               OneSE = pruned_1se)
+data.frame(Model = names(models),
+           Leaves = sapply(models, leaves),
+           Train = sapply(models, accuracy, data = train),
+           Test = sapply(models, accuracy, data = test))
+table(Actual = test$High,
+      Predicted = predict(pruned, test, type = "class"))
+```
+
+**Questions:** How many test observations were misclassified? Did pruning improve test accuracy in this split? Which tree would you recommend based on cross-validation and interpretability? Why should we not use the test set to choose `cp`?
+
+## 3. Regression trees 
+
+Use `Boston` to predict median home value (`medv`, in thousands of dollars). In a regression tree, predictions are the mean response among training observations in a terminal node; splits minimize within-node residual sum of squares.
+
+```{r}
+boston <- ISLR2::Boston
+boston <- boston[, c("crim", "zn", "indus", "chas", "nox", "rm",
+                     "age", "dis", "rad", "tax", "ptratio", "lstat", "medv")]
+set.seed(2)
+idx <- sample(nrow(boston), floor(nrow(boston)/2))
+btrain <- boston[idx, ]
+btest <- boston[-idx, ]
+reg <- rpart(medv ~ ., data = btrain, method = "anova",
+             control = rpart.control(maxdepth = 3, cp = 0, xval = 0))
+```
+
+```{r, fig.width=9, fig.height=5}
+rpart.plot(reg, type = 2, extra = 101)
+```
+
+**Questions:** Interpret the first split. What is the predicted home value for the first test observation? What does a terminal-node value represent? Are the splits evidence of causal effects?
+
+```{r}
+btest[1, ]
+predict(reg, btest[1, ])
+```
+
+### Visualizing the predictor space
+
+Fit a small tree using two predictors, `rm` (average rooms per dwelling) and `lstat` (percentage lower-status population, using the dataset's historical terminology).
+
+```{r, fig.width=7, fig.height=5}
+reg2 <- rpart(medv ~ rm + lstat, data = btrain, method = "anova",
+              control = rpart.control(maxdepth = 3, cp = 0, xval = 0))
+a <- seq(min(btrain$rm), max(btrain$rm), length.out = 100)
+b <- seq(min(btrain$lstat), max(btrain$lstat), length.out = 100)
+grid <- expand.grid(rm = a, lstat = b)
+z <- matrix(predict(reg2, grid), nrow = length(a))
+image(a, b, z, xlab = "rm", ylab = "lstat", col = hcl.colors(20, "YlGnBu"))
+points(btrain$rm, btrain$lstat, pch = 16, cex = .4)
+```
+
+**Question:** Why are the regions rectangular? Why is the prediction constant within each region? Can adjacent leaves have similar predictions?
+
+### Prune a regression tree
+
+```{r}
+set.seed(314)
+reg_big <- rpart(medv ~ ., data = btrain, method = "anova",
+                 control = rpart.control(cp = 0, minsplit = 5, xval = 10))
+printcp(reg_big)
+cp_reg <- reg_big$cptable[which.min(reg_big$cptable[, "xerror"]), "CP"]
+reg_pruned <- prune(reg_big, cp = cp_reg)
+mse <- function(fit, data) mean((data$medv - predict(fit, data))^2)
+mods <- list(Small = reg, Large = reg_big, Pruned = reg_pruned)
+data.frame(Model = names(mods), Leaves = sapply(mods, leaves),
+           Train_MSE = sapply(mods, mse, data = btrain),
+           Test_MSE = sapply(mods, mse, data = btest))
+```
+
+## 4. Wrap-up 
+
+1. Explain the difference between a classification tree's splitting criterion and its test performance metric.
+2. What is the effect of increasing the complexity penalty on tree size and the bias-variance trade-off?
+3. Why might a small tree be preferred even when a larger tree has slightly better cross-validation performance?
+4. What limitations of an individual tree might motivate combining many trees in the next tutorial?
