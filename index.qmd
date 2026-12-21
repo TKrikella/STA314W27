@@ -23,11 +23,11 @@ I hope this course leaves you with a strong foundation in statistical methods fo
 
 -   The [Syllabus](STA314-Syllabus.pdf) is available.
 
--   Announcements will be through [Quercus](https://q.utoronto.ca/courses/462956) and here, on the course website.
+-   Announcements will be through [Quercus](https://q.utoronto.ca/courses/462997) and here, on the course website.
 
 ## Office Hours 
 
-All office hours are conducted through Zoom. See [Quercus](https://q.utoronto.ca/courses/462956) for the Zoom links. 
+All office hours are conducted through Zoom. See [Quercus](https://q.utoronto.ca/courses/462997) for the Zoom links. 
 
 ::: {.table-responsive}
 | Monday | Tuesday | Wednesday | Thursday | Friday |
@@ -44,7 +44,7 @@ Just a few important points:
 
 - all date information, location information, and most of the course material will be posted on this course website
 
-- non-public material will be posted on [Quercus](https://q.utoronto.ca/courses/462956)
+- non-public material will be posted on [Quercus](https://q.utoronto.ca/courses/462997)
 
 - to email me, email sta314\@course.utoronto.ca
 
