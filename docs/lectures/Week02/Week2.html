@@ -54,6 +54,7 @@
     }
     .reveal .slide:not(.center) {
       height: 100%;
+      overflow-y: auto;
     }
     .reveal .slide.scrollable {
       overflow-y: auto;
@@ -150,61 +151,32 @@ Tatiana Krikella
 </div>
 
 </section>
-<section id="review-from-last-week" class="slide level2">
-<h2>Review from Last Week</h2>
-<p><span style="color: maroon;">Machine learning is the science of learning patterns from data.</span></p>
+<section id="review-from-last-week-true-or-false" class="slide level2">
+<h2>Review from Last Week: True or False</h2>
 <div class="fragment">
-<p>We introduced three types of machine learning problems:</p>
-<ul>
-<li><strong>Supervised Learning</strong></li>
-<li><strong>Unsupervised Learning</strong></li>
-<li>Reinforcement Learning</li>
-</ul>
+<p>In an unsupervised learning problem, we have the data but not the labels.</p>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </div>
 <div class="fragment">
-<p>The main focus of this course is supervised learning, where we are given</p>
-<ul>
-<li><span style="color: maroon;">Training Set</span> <span class="math inline">\({(x_1, y_1), ..., (x_n, y_n)}\)</span> consisting of <span class="math inline">\(n\)</span> samples of
-<ul>
-<li><span style="color: maroon;">features</span> <span class="math inline">\(x_1, ..., x_n \in X\)</span> and corresponding</li>
-<li><span style="color: maroon;">outcome</span> <span class="math inline">\(y_1, ..., y_n \in Y\)</span></li>
-</ul></li>
-</ul>
-<p>and the goal is to to estimate (or learn) the function <span class="math inline">\(f: X \rightarrow Y\)</span> based on <span class="math inline">\(D^{train}\)</span>.</p>
+<p>I fit a model to predict the number of reels someone watches in a day using 30 variables. This is an example of a supervised learning problem.</p>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
+</div>
+<div class="fragment">
+<p>If a model has a low training MSE, it will also have a low test MSE.</p>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </div>
 </section>
-<section id="review-from-last-week-1" class="slide level2">
-<h2>Review from Last Week</h2>
-<p>We discussed two approaches of estimating <span class="math inline">\(f\)</span> based on <span class="math inline">\(D^{train}\)</span>:</p>
-<ul>
-<li><span style="color: maroon;"><strong>Parametric method</strong></span> (assume a distribution)
-<ul>
-<li><em>Example</em>: assuming a linear model</li>
-</ul></li>
-<li><span style="color: maroon;"><strong>Non-parametric method</strong></span> (data-driven)
-<ul>
-<li><em>Example</em>: k-nearest neighbours</li>
-</ul></li>
-</ul>
+<section id="review-from-last-week-true-or-false-1" class="slide level2">
+<h2>Review from Last Week: True or False</h2>
+<p>If we want a model with low bias and variance, we simply need a highly complex model.</p>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 <div class="fragment">
-<p>When choosing a model, <span class="math inline">\(\hat{f}\)</span>, we need to keep in mind the <strong>bias-variance tradeoff</strong></p>
-<ul>
-<li>the balance between a model being too simple (high bias) and too complex (high variance)</li>
-</ul>
+<p>Consider a linear model that has five predictors, and another that has the same five but then an additional predictor (six total). Model 2 will have a lower training MSE.</p>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </div>
-</section>
-<section id="review-from-last-week-2" class="slide level2">
-<h2>Review from Last Week</h2>
-<p>When deciding on the best model, we can use a metric such as the <strong>test MSE</strong> (regression problems) or the <strong>test error rate</strong> (classification problems)</p>
-<ul>
-<li>it is important to evaluate model performance using the test data, since the training MSE (or error rate) will always prefer a more complex model</li>
-</ul>
 <div class="fragment">
-<p>In summary, different <span class="math inline">\(\hat{f}\)</span> are simply different algorithms/methods/predictors</p>
-<ul>
-<li>we will spend this course going over many different ways to estimate <span class="math inline">\(f\)</span></li>
-<li>there is no one best method</li>
-</ul>
+<p>Consider the same scenario as above. Model 2 will have a lower training MSE.</p>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </div>
 </section>
 <section id="learning-outcomes-for-this-week" class="slide level2">
@@ -223,20 +195,16 @@ Tatiana Krikella
 <h1>Linear Regression: A Review</h1>
 
 </section>
-<section id="motivating-example" class="slide level2">
+<section id="motivating-example" class="slide level2 scrollable">
 <h2>Motivating Example</h2>
 <p>Chronic obstructive pulmonary disease (COPD) is a long-term lung condition that makes it progressively harder to breathe.</p>
 <p>Despite the decreasing rates in cigarette smoking, COPD continues to be a problem.</p>
 <div class="fragment">
 <p>We wish to:</p>
-<ul>
-<li><ol type="1">
-<li>better understand the features that are associated with COPD, and</li>
-</ol></li>
-<li><ol start="2" type="1">
-<li>predict COPD in new patients.</li>
-</ol></li>
-</ul>
+<ol type="1">
+<li><p>Better understand the features that are associated with COPD, and</p></li>
+<li><p>Predict COPD in new patients.</p></li>
+</ol>
 </div>
 <div class="fragment">
 <p>Since we care about the interpretability of the model, a natural choice is a linear model to estimate <span class="math inline">\(f\)</span>!</p>
@@ -248,7 +216,7 @@ Tatiana Krikella
 </section>
 <section id="linear-regression" class="slide level2">
 <h2>Linear Regression</h2>
-<p>Although simple, and may seem a bit dull compared to other more sophisticated techniques, linear regression remains to be a very useful and widely used statistical learning method.</p>
+<p>Although simple, and may seem a bit dull compared to other more sophisticated techniques, <span class="maroon"><strong>linear regression</strong></span> remains to be a very useful and widely used statistical learning method.</p>
 <p><br></p>
 <p>It is the foundation of a lot of new approaches as well.</p>
 </section>
@@ -729,7 +697,7 @@ CV_{(n)}
 <p>However, LOOCV can be <strong>computationally expensive</strong>, since the model generally needs to be fit <span class="math inline">\(n\)</span> times.</p>
 </div>
 </section>
-<section id="k-fold-cross-validation" class="slide level2">
+<section id="k-fold-cross-validation" class="slide level2 scrollable">
 <h2><span class="math inline">\(k\)</span>-Fold Cross-Validation</h2>
 <p>Instead of leaving out one observation at a time, randomly divide the data into <span class="math inline">\(k\)</span> approximately equal-sized groups called <strong>folds</strong>.</p>
 <div class="fragment">
@@ -812,7 +780,7 @@ CV_{(n)}
 \]</span></p>
 </div>
 </section>
-<section id="cross-validation-can-be-tricky" class="slide level2">
+<section id="cross-validation-can-be-tricky" class="slide level2 scrollable">
 <h2>Cross-Validation Can Be Tricky!</h2>
 <p><span style="color: maroon;">Key idea</span>: <strong>Independence between the fitted model and the validation set is essential.</strong></p>
 <p>The validation observations should <strong>not be used to fit the model</strong>.</p>
@@ -1212,7 +1180,7 @@ Y = \beta_0 + X_1\beta_1 + \cdots + X_p\beta_p + \epsilon.
 <p>By removing irrelevant features – that is, by setting some coefficient estimates to zero – we can obtain a more <strong>parsimonious</strong> and interpretable model.</p>
 </div>
 </section>
-<section id="what-are-the-alternatives" class="slide level2">
+<section id="what-are-the-alternatives" class="slide level2 scrollable">
 <h2>What Are the Alternatives?</h2>
 <ol type="1">
 <li><p><span style="color: maroon;"><strong>Subset Selection</strong></span>: Identify a subset of the <span class="math inline">\(p\)</span> predictors that we believe are related to the response, and fit a model using OLS on the selected predictors.</p>
@@ -1255,7 +1223,7 @@ Y = \beta_0 + X_1\beta_1 + \cdots + X_p\beta_p + \epsilon.
 <p>If we want to fit a linear regression model, what are <strong>all possible subsets</strong> of predictors?</p>
 <textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </section>
-<section id="best-subset-selection-1" class="slide level2">
+<section id="best-subset-selection-1" class="slide level2 scrollable">
 <h2>Best Subset Selection</h2>
 <div class="algorithm-box">
 <p><strong>Algorithm: Best Subset Selection</strong></p>
@@ -1312,8 +1280,9 @@ Y = \beta_0 + X_1\beta_1 + \cdots + X_p\beta_p + \epsilon.
 \mathbf{X}=(X_1,X_2,X_3).
 \]</span></p>
 <p>What sequence of models would we consider using <strong>forward stepwise selection</strong>?</p>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </section>
-<section id="forward-stepwise-selection-1" class="slide level2">
+<section id="forward-stepwise-selection-1" class="slide level2 scrollable">
 <h2>Forward Stepwise Selection</h2>
 <div class="algorithm-box">
 <p><strong>Algorithm: Forward Stepwise Selection</strong></p>
@@ -1360,8 +1329,9 @@ Y = \beta_0 + X_1\beta_1 + \cdots + X_p\beta_p + \epsilon.
 \mathbf{X}=(X_1,X_2,X_3).
 \]</span></p>
 <p>What sequence of models would we consider using <strong>backward stepwise selection</strong>?</p>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </section>
-<section id="backward-stepwise-selection-1" class="slide level2">
+<section id="backward-stepwise-selection-1" class="slide level2 scrollable">
 <h2>Backward Stepwise Selection</h2>
 <div class="algorithm-box">
 <p><strong>Algorithm: Backward Stepwise Selection</strong></p>
@@ -1414,7 +1384,7 @@ Y = \beta_0 + X_1\beta_1 + \cdots + X_p\beta_p + \epsilon.
 </ul></li>
 </ul>
 <p><strong>Next Week</strong>: Shrinkage + Regularization</p>
-<p><strong>Announcements</strong>: Tutorials will begin on September 21st, check ACORN for location</p>
+<p><strong>Announcements</strong>: Tutorial on Monday will be a coding in R refresher and applying linear regression in R</p>
 
 
 <script type="ojs-module-contents">

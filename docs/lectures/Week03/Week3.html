@@ -54,6 +54,7 @@
     }
     .reveal .slide:not(.center) {
       height: 100%;
+      overflow-y: auto;
     }
     .reveal .slide.scrollable {
       overflow-y: auto;
@@ -596,7 +597,7 @@ y_j+\lambda/2, &amp; y_j&lt;-\lambda/2.
 <p>Ridge adds bias but reduces variance. The best <span class="math inline">\(\lambda\)</span> balances these two effects.</p>
 </div>
 </section>
-<section id="selecting-lambda-by-cross-validation" class="slide level2">
+<section id="selecting-lambda-by-cross-validation" class="slide level2 scrollable">
 <h2>Selecting <span class="math inline">\(\lambda\)</span> by Cross-Validation</h2>
 <div class="algorithm-box">
 <p><strong>Algorithm: Choosing the regularization parameter,</strong> <span class="math inline">\(\lambda\)</span></p>

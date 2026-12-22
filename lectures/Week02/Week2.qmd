@@ -5,71 +5,80 @@ subtitle: "Week 2"
 format: 
   live-revealjs:
     footer: '<div style="font-size: 15px; display: flex; justify-content: space-between; width: 92%; margin-left: 4em;"><span style="flex: 1; text-align: left;">STA314: Statistical Methods for Machine Learning I</span><span style="flex: 1; text-align: center;">Linear Regression, and Model Assessment/Selection</span><span style="flex: 1;"></span></div>'
-
 ---
-
 
 {{< include /_extensions/r-wasm/live/_knitr.qmd >}}
 
-## Review from Last Week
+## Review from Last Week: True or False
 
-[Machine learning is the science of learning patterns from data.]{style="color: maroon;"}
+:::{.fragment} 
 
-::: fragment
-We introduced three types of machine learning problems:
+In an unsupervised learning problem, we have the data but not the labels. 
 
-- **Supervised Learning**
-- **Unsupervised Learning**
-- Reinforcement Learning
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 :::
 
-::: fragment
-The main focus of this course is supervised learning, where we are given
+:::{.fragment} 
 
-- [Training Set]{style="color: maroon;"} ${(x_1, y_1), ..., (x_n, y_n)}$ consisting of $n$ samples of
-  - [features]{style="color: maroon;"} $x_1, ..., x_n \in X$ and corresponding
-  - [outcome]{style="color: maroon;"} $y_1, ..., y_n \in Y$
+I fit a model to predict the number of reels someone watches in a day using 30 variables. This is an example of a supervised learning problem.
 
-and the goal is to to estimate (or learn) the function $f: X \rightarrow Y$ based on $D^{train}$.
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 :::
 
-## Review from Last Week
+:::{.fragment} 
 
-We discussed two approaches of estimating $f$ based on $D^{train}$:
+If a model has a low training MSE, it will also have a low test MSE.
 
-- [**Parametric method**]{style="color: maroon;"} (assume a distribution)
-  - *Example*: assuming a linear model
-- [**Non-parametric method**]{style="color: maroon;"} (data-driven)
-  - *Example*: k-nearest neighbours
-
-::: fragment
-When choosing a model, $\hat{f}$, we need to keep in mind the **bias-variance tradeoff**
-
-- the balance between a model being too simple (high bias) and too complex (high variance)
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 :::
 
-## Review from Last Week
+## Review from Last Week: True or False
 
-When deciding on the best model, we can use a metric such as the **test MSE** (regression problems) or the **test error rate** (classification problems)
 
-- it is important to evaluate model performance using the test data, since the training MSE (or error rate) will always prefer a more complex model
+If we want a model with low bias and variance, we simply need a highly complex model.
 
-::: fragment
-In summary, different $\hat{f}$ are simply different algorithms/methods/predictors
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 
-- we will spend this course going over many different ways to estimate $f$
-- there is no one best method
+:::{.fragment} 
+
+Consider a linear model that has five predictors, and another that has the same five but then an additional predictor (six total). Model 2 will have a lower training MSE.
+
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 :::
 
+:::{.fragment} 
+
+Consider the same scenario as above. Model 2 will have a lower training MSE.
+
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
+:::
 ## Learning Outcomes for This Week
 
 By the end of this week, you will be able to...
 
-- Explain and apply ordinary least squares (OLS) for fitting a linear regression model and interpret the resulting coefficient estimates.
-- Explain the need for model assessment and selection, including the distinction between training error and expected test error.
-- Apply validation-set, leave-one-out, and $k$-fold cross-validation to estimate test error and compare competing models.
-- Compare common model-selection criteria, including Mallows' $C_p$, adjusted $R^2$, AIC, and BIC.
-- Describe and compare subset-selection methods, including best subset, forward stepwise, and backward stepwise selection, and discuss their computational trade-offs.
++ Explain and apply ordinary least squares (OLS) for fitting a linear regression model and interpret the resulting coefficient estimates.
++ Explain the need for model assessment and selection, including the distinction between training error and expected test error.
++ Apply validation-set, leave-one-out, and $k$-fold cross-validation to estimate test error and compare competing models.
++ Compare common model-selection criteria, including Mallows' $C_p$, adjusted $R^2$, AIC, and BIC.
++ Describe and compare subset-selection methods, including best subset, forward stepwise, and backward stepwise selection, and discuss their computational trade-offs.
 
 # Linear Regression: A Review
 
@@ -82,13 +91,13 @@ Despite the decreasing rates in cigarette smoking, COPD continues to be a proble
 ::: fragment
 We wish to:
 
-- 
 
-  (1) better understand the features that are associated with COPD, and
 
-- 
+  (1) Better understand the features that are associated with COPD, and
 
-  (2) predict COPD in new patients.
+
+
+  (2) Predict COPD in new patients.
 :::
 
 :::: fragment
@@ -103,7 +112,7 @@ Kamis, A., Gadia, N., Luo, Z., Ng, S. X., & Thumbar, M. (2024). Obtaining the Mo
 
 ## Linear Regression
 
-Although simple, and may seem a bit dull compared to other more sophisticated techniques, linear regression remains to be a very useful and widely used statistical learning method.
+Although simple, and may seem a bit dull compared to other more sophisticated techniques, [**linear regression**]{.maroon} remains to be a very useful and widely used statistical learning method.
 
 <br>
 
@@ -1369,6 +1378,11 @@ $$
 
 What sequence of models would we consider using **forward stepwise selection**?
 
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
+
 ## Forward Stepwise Selection
 
 ::: algorithm-box
@@ -1429,6 +1443,11 @@ $$
 
 What sequence of models would we consider using **backward stepwise selection**?
 
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
+
 ## Backward Stepwise Selection
 
 ::: algorithm-box
@@ -1486,4 +1505,4 @@ It is therefore not guaranteed to identify the globally best subset of predictor
 
 **Next Week**: Shrinkage + Regularization
 
-**Announcements**: Tutorials will begin on September 21st, check ACORN for location
+**Announcements**: Tutorial on Monday will be a coding in R refresher and applying linear regression in R

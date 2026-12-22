@@ -4,7 +4,7 @@ format:
   live-revealjs:
     css: ../styles.css
     html-math-method: mathjax
-    scrollable: false
+    scrollable: true
     slide-number: "c/t"
     smaller: true
     menu:

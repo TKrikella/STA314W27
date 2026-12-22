@@ -2573,14 +2573,14 @@
     "href": "lectures/Week02/Week2.html#review-from-last-week",
     "title": "Linear Regression, and Model Assessment/Selection",
     "section": "Review from Last Week",
-    "text": "Review from Last Week\nMachine learning is the science of learning patterns from data.\n\nWe introduced three types of machine learning problems:\n\nSupervised Learning\nUnsupervised Learning\nReinforcement Learning\n\n\n\nThe main focus of this course is supervised learning, where we are given\n\nTraining Set \\({(x_1, y_1), ..., (x_n, y_n)}\\) consisting of \\(n\\) samples of\n\nfeatures \\(x_1, ..., x_n \\in X\\) and corresponding\noutcome \\(y_1, ..., y_n \\in Y\\)\n\n\nand the goal is to to estimate (or learn) the function \\(f: X \\rightarrow Y\\) based on \\(D^{train}\\)."
+    "text": "Review from Last Week\nTrue or False\n\nIn an unsupervised learning problem, we have the data but not the labels.\n\n\n\nI fit a model to predict the number of reels someone watches in a day using 30 variables. This is an example of a supervised learning problem.\n\n\n\nIf a model has a low training MSE, it will also have a low test MSE."
   },
   {
     "objectID": "lectures/Week02/Week2.html#review-from-last-week-1",
     "href": "lectures/Week02/Week2.html#review-from-last-week-1",
     "title": "Linear Regression, and Model Assessment/Selection",
     "section": "Review from Last Week",
-    "text": "Review from Last Week\nWe discussed two approaches of estimating \\(f\\) based on \\(D^{train}\\):\n\nParametric method (assume a distribution)\n\nExample: assuming a linear model\n\nNon-parametric method (data-driven)\n\nExample: k-nearest neighbours\n\n\n\nWhen choosing a model, \\(\\hat{f}\\), we need to keep in mind the bias-variance tradeoff\n\nthe balance between a model being too simple (high bias) and too complex (high variance)"
+    "text": "Review from Last Week\n\nIf we want a model with low bias and low variance, we simply need to increase the complexity of our fitted model, \\(\\hat{f}\\).\n\n\n\nConsider a linear model that has five predictors, and another that has the same five but then an additional predictor (six total). Model 2 will have a lower training MSE.\n\n\n\nConsider a linear model that has five predictors, and another that has the same five but then an additional predictor (six total). Model 2 will have a lower training MSE."
   },
   {
     "objectID": "lectures/Week02/Week2.html#review-from-last-week-2",
@@ -2601,7 +2601,7 @@
     "href": "lectures/Week02/Week2.html#motivating-example",
     "title": "Linear Regression, and Model Assessment/Selection",
     "section": "Motivating Example",
-    "text": "Motivating Example\nChronic obstructive pulmonary disease (COPD) is a long-term lung condition that makes it progressively harder to breathe.\nDespite the decreasing rates in cigarette smoking, COPD continues to be a problem.\n\nWe wish to:\n\n\nbetter understand the features that are associated with COPD, and\n\n\npredict COPD in new patients.\n\n\n\n\nSince we care about the interpretability of the model, a natural choice is a linear model to estimate \\(f\\)!\n\n\nKamis, A., Gadia, N., Luo, Z., Ng, S. X., & Thumbar, M. (2024). Obtaining the Most Accurate, Explainable Model for Predicting Chronic Obstructive Pulmonary Disease: Triangulation of Multiple Linear Regression and Machine Learning Methods. JMIR AI, 3, e58455."
+    "text": "Motivating Example\nChronic obstructive pulmonary disease (COPD) is a long-term lung condition that makes it progressively harder to breathe.\nDespite the decreasing rates in cigarette smoking, COPD continues to be a problem.\n\nWe wish to:\n\nBetter understand the features that are associated with COPD, and\nPredict COPD in new patients.\n\n\n\nSince we care about the interpretability of the model, a natural choice is a linear model to estimate \\(f\\)!\n\n\nKamis, A., Gadia, N., Luo, Z., Ng, S. X., & Thumbar, M. (2024). Obtaining the Most Accurate, Explainable Model for Predicting Chronic Obstructive Pulmonary Disease: Triangulation of Multiple Linear Regression and Machine Learning Methods. JMIR AI, 3, e58455."
   },
   {
     "objectID": "lectures/Week02/Week2.html#linear-regression",
@@ -3056,7 +3056,7 @@
     "href": "lectures/Week02/Week2.html#summary-of-this-week",
     "title": "Linear Regression, and Model Assessment/Selection",
     "section": "Summary of This Week",
-    "text": "Summary of This Week\n\nLinear regression is a parametric approach to statistical learning and we can fit the model using ordinary least squares (OLS).\nData-splitting methods can help us estimate test error\n\none single split is unstable\n\ncan use these methods to compare both parametric and non-parametric models\n\nComplexity-adjusted criteria are tools to help us compare parametric models:\n\ndifferent criteria optimize different version of the fit-complexity trade-off\n\nWe introduced subset selection for choosing which predictors to include in the model\n\nbest subset selection is computationally expensive, so forward/backward selection, although greedy, are much more realistic\n\n\nNext Week: Shrinkage + Regularization\nAnnouncements: Tutorials will begin on September 21st, check ACORN for location"
+    "text": "Summary of This Week\n\nLinear regression is a parametric approach to statistical learning and we can fit the model using ordinary least squares (OLS).\nData-splitting methods can help us estimate test error\n\none single split is unstable\n\ncan use these methods to compare both parametric and non-parametric models\n\nComplexity-adjusted criteria are tools to help us compare parametric models:\n\ndifferent criteria optimize different version of the fit-complexity trade-off\n\nWe introduced subset selection for choosing which predictors to include in the model\n\nbest subset selection is computationally expensive, so forward/backward selection, although greedy, are much more realistic\n\n\nNext Week: Shrinkage + Regularization\nAnnouncements: Tutorial on Monday will be a coding in R refresher and applying linear regression in R"
   },
   {
     "objectID": "lectures/Week04/Week4.html#learning-outcomes",
@@ -4534,5 +4534,19 @@
     "title": "Course Introduction",
     "section": "Learning Outcomes",
     "text": "Learning Outcomes\n\nDistinguish between supervised and unsupervised learning and identify the objectives and types of problems associated with each.\n\n\nExplain how common machine learning methods work, including their mathematical formulations, underlying assumptions, and approaches to learning from data.\nCompare machine learning methods by examining their underlying assumptions, strengths, limitations, and trade-offs.\nExplain the bias–variance trade-off and use it to reason about how model complexity, regularization, and hyperparameter selection influence overfitting and generalization.\nImplement machine learning methods and apply them to datasets using statistical software.\nEvaluate and compare the performance of machine learning models using validation techniques and performance metrics suited to the objectives of the analysis.\nRecommend and justify suitable machine learning methods based on the objectives of the analysis, data characteristics,and the strengths and limitations of competing methods."
+  },
+  {
+    "objectID": "lectures/Week02/Week2.html#review-from-last-week-true-or-false",
+    "href": "lectures/Week02/Week2.html#review-from-last-week-true-or-false",
+    "title": "Linear Regression, and Model Assessment/Selection",
+    "section": "Review from Last Week: True or False",
+    "text": "Review from Last Week: True or False\n\nIn an unsupervised learning problem, we have the data but not the labels.\n\n\n\nI fit a model to predict the number of reels someone watches in a day using 30 variables. This is an example of a supervised learning problem.\n\n\n\nIf a model has a low training MSE, it will also have a low test MSE."
+  },
+  {
+    "objectID": "lectures/Week02/Week2.html#review-from-last-week-true-or-false-1",
+    "href": "lectures/Week02/Week2.html#review-from-last-week-true-or-false-1",
+    "title": "Linear Regression, and Model Assessment/Selection",
+    "section": "Review from Last Week: True or False",
+    "text": "Review from Last Week: True or False\nIf we want a model with low bias and variance, we simply need a highly complex model.\n\n\nConsider a linear model that has five predictors, and another that has the same five but then an additional predictor (six total). Model 2 will have a lower training MSE.\n\n\n\nConsider the same scenario as above. Model 2 will have a lower training MSE."
   }
 ]
