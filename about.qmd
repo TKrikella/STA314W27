@@ -12,16 +12,16 @@ Below is a **tentative** schedule of topics for the term. You can find the lectu
 |:----------:|:-----------|:----------:|:-----------|:-----------|:-----------|
 | January 11-15 | Introduction to Statistical Learning; Supervised Learning; Model Assessment | [HTML Slides](lectures/Week01/Week1.html) | \- | — | Ch. 2|
 | January 18-22 | Linear Regression; Model Assessment and Selection |  | Linear Algebra/Probability Review | \- | Ch. 3, 5 |
-| January 25-29 | Shrinkage/Regularization; Gradient Descent |  | Linear Regression |  | Ch. 6 | 
-| February 1-5 | Moving Beyond Linearity; Bayes Classifier |  |  | Tutorial Quiz 1, February 1  | Ch. 7, 4 |
+| January 25-29 | Shrinkage/Regularization; Gradient Descent |  | Linear Regression | \- | Ch. 6 | 
+| February 1-5 | Moving Beyond Linearity; Introduction to Classification |  |  | Tutorial Quiz 1, February 1  | Ch. 7, 4 |
 | February 8-12 | kNN and Logistic Regression |  | Shrinkage |  | Ch. 4 |
 | February 15-19  | **Reading Week** | \- | \- | \- | \- |
 | February 22-26 | Discriminant Analysis and Support Vector Machines |  | \- | Tutorial Quiz 2, February 22| Ch. 4, 9 |
 | March 1-5 | **Midterm during class time** |  | Midterm Test Review | Midterm, March 5th | Ch. 8 |
-| March 8-12 | Decision trees; Bootstrapping |  | Classification |  | Ch. 8, 5 |
+| March 8-12 | Decision trees; Bootstrapping |  | Classification | \- | Ch. 8, 5 |
 | March 15-19 | Ensemble Methods; Clustering |  | Decision Trees | \- | Ch. 8, 12 |
-| March 22-26 | **Good Friday, no class** | |  | Tutorial Quiz 3, March 22 | |
+| March 22-26 | **Good Friday, no class** | \- | \- | Tutorial Quiz 3, March 22 | \- |
 | March 29-April 2 | PCA and Matrix Factorization |  | Ensemble Methods | \- | Ch. 12 |
-| April 5-April 9 | Neural Networks |  | Final Exam Review |  | Ch. 10 |
-| April 12 | *Makeup class*: Introduction to LLMs; Course Review |  |  |  | - |
+| April 5-April 9 | Neural Networks |  | Final Exam Review | \- | Ch. 10 |
+| April 12 | *Makeup class*: Introduction to LLMs; Course Review |  | **no tutorial** | \- | \- |
 :::

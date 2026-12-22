@@ -1747,7 +1747,7 @@
     "href": "lectures/Week03/Week3.html#review-from-last-week",
     "title": "Shrinkage",
     "section": "Review from Last Week",
-    "text": "Review from Last Week\nTo assess models and aid with model selection, we can use the following approaches:\nData Splitting\n\none-time split (unstable)\nmultiple splits (much better, but can be computationally expensive depending on the problem)\n\n\\(k\\)-Fold cross validation!\n\n\nTraining Error Adjustment\n\nwe discussed four different criterion\nwe need distributional information so we are limited to only using parametric methods"
+    "text": "Review from Last Week"
   },
   {
     "objectID": "lectures/Week03/Week3.html#review-from-last-week-1",
@@ -1759,261 +1759,261 @@
   {
     "objectID": "lectures/Week03/Week3.html#learning-outcomes",
     "href": "lectures/Week03/Week3.html#learning-outcomes",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Learning Outcomes",
     "text": "Learning Outcomes\nBy the end of this week, you should be able to:\n\nExplain how shrinkage trades a small increase in bias for a reduction in variance.\nFormulate ridge and lasso regression as penalized least-squares problems.\nCompare the effects of the \\(\\ell_1\\) and \\(\\ell_2\\) penalties on coefficient estimates.\nExplain why the lasso can perform variable selection while ridge regression cannot.\nUse cross-validation to select a regularization parameter."
   },
   {
     "objectID": "lectures/Week03/Week3.html#shrinkage-methods-1",
     "href": "lectures/Week03/Week3.html#shrinkage-methods-1",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Shrinkage Methods",
     "text": "Shrinkage Methods\nWe can fit a model containing all \\(p\\) predictors while constraining or regularizing the coefficient estimates by shrinking the coefficient estimates towards zero.\n\nShrinkage can substantially reduce the variance of the fitted model.\n\n\nThe two best known techniques for shrinking the regression coefficients towards zero are the ridge regression and the lasso"
   },
   {
     "objectID": "lectures/Week03/Week3.html#ridge-regression",
     "href": "lectures/Week03/Week3.html#ridge-regression",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Ridge Regression",
     "text": "Ridge Regression\nRecall that the OLS fitting procedure estimates \\(\\beta_0,\\ldots,\\beta_p\\) using the values that minimize\n\\[\n\\frac{1}{n}\\sum_{i=1}^{n}\n\\left(y_i-\\beta_0-\\sum_{j=1}^{p}\\beta_jx_{ij}\\right)^2.\n\\]\n\nRidge regression instead estimates \\(\\beta_0,\\ldots,\\beta_p\\) using that values that minimize\n\\[\n\\frac{1}{n}\\sum_{i=1}^{n}\n\\left(y_i-\\beta_0-\\sum_{j=1}^{p}\\beta_jx_{ij}\\right)^2\n+\\lambda\\sum_{j=1}^{p}\\beta_j^2,\n\\]\nwhere \\(\\lambda\\geq 0\\) is a tuning (regularization) parameter, to be determined later."
   },
   {
     "objectID": "lectures/Week03/Week3.html#comments",
     "href": "lectures/Week03/Week3.html#comments",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Comments",
     "text": "Comments\n\\[\n\\widehat{\\boldsymbol\\beta}^{\\,R}_{\\lambda}\n=\\underset{\\beta_0,\\ldots,\\beta_p}{\\operatorname{argmin}}\n\\left\\{\n\\underbrace{\\frac{1}{n}\\sum_{i=1}^{n}\n\\left(y_i-\\beta_0-\\sum_{j=1}^{p}\\beta_jx_{ij}\\right)^2}_{\\text{RSS}}\n+\n\\underbrace{\\lambda\\sum_{j=1}^{p}\\beta_j^2}_{\\text{shrinkage penalty}}\n\\right\\}.\n\\]\n\nWe usually denote the ridge regression estimator by \\(\\widehat{\\boldsymbol\\beta}^{\\,R}_{\\lambda}\\) because different \\(\\lambda\\)s produce different coefficient estimates\nWe usually do not penalize the intercept \\(\\beta_0\\).\nRidge accepts a slightly larger RSS in exchange for smaller coefficient magnitudes.\n\n\n\\(\\lambda\\) controls the balance between fitting the training data and shrinking the coefficients."
   },
   {
     "objectID": "lectures/Week03/Week3.html#what-does-lambda-do",
     "href": "lectures/Week03/Week3.html#what-does-lambda-do",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "What Does \\(\\lambda\\) Do?",
     "text": "What Does \\(\\lambda\\) Do?\n\\[\n\\widehat{\\boldsymbol\\beta}^{\\,R}_{\\lambda}\n=\\underset{\\beta_0,\\ldots,\\beta_p}{\\operatorname{argmin}}\n\\left\\{\n\\underbrace{\\frac{1}{n}\\sum_{i=1}^{n}\n\\left(y_i-\\beta_0-\\sum_{j=1}^{p}\\beta_jx_{ij}\\right)^2}_{\\text{RSS}}\n+\n\\underbrace{\\lambda\\sum_{j=1}^{p}\\beta_j^2}_{\\text{shrinkage penalty}}\n\\right\\}.\n\\]\nWhat happens when \\(\\lambda=0\\)?\n\nWhat happens as \\(\\lambda\\) increases?"
   },
   {
     "objectID": "lectures/Week03/Week3.html#comments-1",
     "href": "lectures/Week03/Week3.html#comments-1",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Comments",
     "text": "Comments\nSelecting a good value for \\(\\lambda\\) is critical\nCross-validation could be used to select \\(\\lambda\\)\n\n\nIn practice, we recommend the standardized predictors for ridge regression since the penalty depends on the scale of each predictor.\nWe can use the formula\n\\[\\tilde{x}_{ij} = \\frac{x_{ij}}{\\sqrt{\\frac{1}{n}\\sum_{i=1}^n (x_{ij}-\\bar{x}_j)^2}}\\]\nAll standardized predictors have standard deviation equal to one."
   },
   {
     "objectID": "lectures/Week03/Week3.html#credit-card-data-example",
     "href": "lectures/Week03/Week3.html#credit-card-data-example",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Credit Card Data Example",
     "text": "Credit Card Data Example\n\n*Left Panel: each curve corresponds to the ridge regression coefficient estimate for one of the 10 variables, plotted as a function of \\(\\lambda\\)\nRight Panel: same ridge coefficient estimates, but we now display \\(||\\widehat{\\beta}_{\\lambda}^R||_2/||\\widehat{\\beta}||_2\\), where \\(\\widehat{\\beta}\\) denotes the OLS estimator."
   },
   {
     "objectID": "lectures/Week03/Week3.html#credit-card-data-example-1",
     "href": "lectures/Week03/Week3.html#credit-card-data-example-1",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Credit Card Data Example",
     "text": "Credit Card Data Example\n\nSquared bias (black), variance (green), and the test MSE (purple) for the ridge regression. The dashed lines indicate the smallest possible MSE.\n\nRidge regression improves over OLS in terms of MSE"
   },
   {
     "objectID": "lectures/Week03/Week3.html#advantages-of-ridge-regression",
     "href": "lectures/Week03/Week3.html#advantages-of-ridge-regression",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Advantages of Ridge Regression",
     "text": "Advantages of Ridge Regression\nRidge can predict better than OLS when OLS estimates have high variance.\n\nIt reduces variance by accepting some bias.\n\n\nFor a fixed value of \\(\\lambda\\), ridge regression is computationally efficient.\n\nIt is much faster than best subset selection when \\(p\\) is large."
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-limitation-of-ridge-regression",
     "href": "lectures/Week03/Week3.html#a-limitation-of-ridge-regression",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Limitation of Ridge Regression",
     "text": "A Limitation of Ridge Regression\nCan ridge regression perform variable selection by setting unimportant coefficients exactly equal to zero?\n\n\nNo. Ridge shrinks coefficients towards zero, but typically retains all \\(p\\) predictors with nonzero coefficients.\n\n\n\nRidge can improve prediction, but it does not automatically produce a sparse, easily interpreted model."
   },
   {
     "objectID": "lectures/Week03/Week3.html#the-lasso",
     "href": "lectures/Week03/Week3.html#the-lasso",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "The Lasso",
     "text": "The Lasso\nThe lasso penalizes the absolute values of the coefficients.\n\n\nSpecifically, the lasso coefficients, \\(\\widehat{\\mathbf{\\beta}}_{\\lambda}^L\\), minimize the quantity:\n\\[\n\\widehat{\\boldsymbol\\beta}^{\\,L}_{\\lambda}\n=\\underset{\\beta_0,\\ldots,\\beta_p}{\\operatorname{argmin}}\n\\left\\{\n\\frac{1}{n}\\sum_{i=1}^{n}\n\\left(y_i-\\beta_0-\\sum_{j=1}^{p}\\beta_jx_{ij}\\right)^2\n+\\lambda\\sum_{j=1}^{p}|\\beta_j|\n\\right\\}.\n\\]\nwhere \\(\\lambda \\geq 0\\) is a tuning parameter, to be determined later.\n\nRidge uses the \\(\\ell_2\\) penalty: \\(\\|\\boldsymbol\\beta\\|_2^2=\\sum_{j=1}^{p}\\beta_j^2\\).\nThe lasso uses the \\(\\ell_1\\) penalty: \\(\\|\\boldsymbol\\beta\\|_1=\\sum_{j=1}^{p}|\\beta_j|\\)."
   },
   {
     "objectID": "lectures/Week03/Week3.html#what-makes-the-lasso-different",
     "href": "lectures/Week03/Week3.html#what-makes-the-lasso-different",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "What Makes the Lasso Different?",
     "text": "What Makes the Lasso Different?\nLike ridge regression, the lasso shrinks coefficient estimates towards zero.\n\nUnlike ridge regression, the lasso can force some coefficients to be exactly zero when \\(\\lambda\\) is sufficiently large.\n\n\nIt performs automatic variable selection.\nIt produces a sparse model when only a subset of predictors receive nonzero coefficients.\nThe value of \\(\\lambda\\) is usually chosen using cross-validation."
   },
   {
     "objectID": "lectures/Week03/Week3.html#credit-card-data-example-2",
     "href": "lectures/Week03/Week3.html#credit-card-data-example-2",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Credit Card Data Example",
     "text": "Credit Card Data Example\n\nAs the penalty increases, lasso coefficient paths reach exactly zero. This is what enables variable selection."
   },
   {
     "objectID": "lectures/Week03/Week3.html#the-magic-of-the-lasso",
     "href": "lectures/Week03/Week3.html#the-magic-of-the-lasso",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "The Magic of the Lasso",
     "text": "The Magic of the Lasso\nWhy does the lasso produce exact zero estimates, while ridge regression generally does not?\n\n\nThe answer comes from the geometry of the \\(\\ell_1\\) and \\(\\ell_2\\) constraint regions."
   },
   {
     "objectID": "lectures/Week03/Week3.html#another-formulation-for-ridge-regression-and-lasso",
     "href": "lectures/Week03/Week3.html#another-formulation-for-ridge-regression-and-lasso",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Another Formulation for Ridge Regression and Lasso",
     "text": "Another Formulation for Ridge Regression and Lasso\nThe lasso solves\n\\[\n\\underset{\\beta_0,\\ldots,\\beta_p}{\\operatorname{minimize}}\n\\quad\n\\sum_{i=1}^{n}\\left(y_i-\\beta_0-\\sum_{j=1}^{p}\\beta_jx_{ij}\\right)^2\n\\quad\\text{subject to}\\quad\n\\sum_{j=1}^{p}|\\beta_j|\\leq s.\n\\]\nRidge regression solves\n\\[\n\\underset{\\beta_0,\\ldots,\\beta_p}{\\operatorname{minimize}}\n\\quad\n\\sum_{i=1}^{n}\\left(y_i-\\beta_0-\\sum_{j=1}^{p}\\beta_jx_{ij}\\right)^2\n\\quad\\text{subject to}\\quad\n\\sum_{j=1}^{p}\\beta_j^2\\leq s.\n\\]\nHere, \\(s\\geq 0\\) is related to the penalty parameter \\(\\lambda\\)."
   },
   {
     "objectID": "lectures/Week03/Week3.html#least-squares-loss-functions",
     "href": "lectures/Week03/Week3.html#least-squares-loss-functions",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Least-Squares Loss Functions",
     "text": "Least-Squares Loss Functions\nConsider the loss function \\(L(\\beta_1,\\beta_2)=\\sum_{i=1}^{n}(y_i-x_{i1}\\beta_1-x_{i2}\\beta_2)^2.\\)\n\n\nEach contour contains coefficient pairs with the same RSS. The centre is the OLS solution."
   },
   {
     "objectID": "lectures/Week03/Week3.html#why-does-the-lasso-yield-zero-estimates",
     "href": "lectures/Week03/Week3.html#why-does-the-lasso-yield-zero-estimates",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Why Does the Lasso Yield Zero Estimates?",
     "text": "Why Does the Lasso Yield Zero Estimates?\n\n\nThe lasso constraint has corners on the axes. An RSS contour often first touches the diamond at a corner, making one coefficient exactly zero. The ridge constraint is smooth, so its solution rarely lies exactly on an axis."
   },
   {
     "objectID": "lectures/Week03/Week3.html#an-activity",
     "href": "lectures/Week03/Week3.html#an-activity",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "An Activity",
     "text": "An Activity\nA real-estate company wants to predict the sale price of homes using variables such as square footage, number of bedrooms, number of bathrooms, lot size, age of the home, distance to downtown, school quality, neighbourhood income, nearby transit access, and property taxes.\n\nThe company believes that many of these predictors may contain useful information, although some are strongly correlated with one another.\n\nWould you prefer ridge regression or the lasso for this problem? What factors would influence your choice?"
   },
   {
     "objectID": "lectures/Week03/Week3.html#lasso-versus-ridge",
     "href": "lectures/Week03/Week3.html#lasso-versus-ridge",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Lasso versus Ridge",
     "text": "Lasso versus Ridge\nThe lasso’s ability to produce a sparse model is a major advantage when interpretability matters.\n But which method predicts better?\n\n\nThat depends on the structure of the true signal."
   },
   {
     "objectID": "lectures/Week03/Week3.html#when-the-true-model-is-not-sparse",
     "href": "lectures/Week03/Week3.html#when-the-true-model-is-not-sparse",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "When the True Model Is Not Sparse",
     "text": "When the True Model Is Not Sparse\n\nLeft: Plots of squared bias (black), variance (green), and test MSE (purple) for the lasso on a simulated data set. Right: Comparison of squared bias, variance, and test MSE between lasso (solid) and ridge (dotted).\nThe crosses in both plots indicate the lasso model for which the MSE is smallest.\nWhen many true coefficients are nonzero, ridge and lasso can have similar bias, while ridge may achieve lower variance and lower test MSE."
   },
   {
     "objectID": "lectures/Week03/Week3.html#when-the-true-model-is-sparse",
     "href": "lectures/Week03/Week3.html#when-the-true-model-is-sparse",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "When the True Model Is Sparse",
     "text": "When the True Model Is Sparse\n\nWhen only a small number of predictors truly matter, the lasso can outperform ridge by attaining both lower bias and lower variance."
   },
   {
     "objectID": "lectures/Week03/Week3.html#conclusions-on-lasso-versus-ridge",
     "href": "lectures/Week03/Week3.html#conclusions-on-lasso-versus-ridge",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Conclusions on Lasso versus Ridge",
     "text": "Conclusions on Lasso versus Ridge\n\nNeither ridge regression nor the lasso universally dominates the other.\nThe lasso often performs well when the response is related to a relatively small number of predictors.\nBoth methods can reduce variance at the expense of some bias.\nUnlike ridge regression, the lasso performs variable selection and may yield a more interpretable model."
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example",
     "href": "lectures/Week03/Week3.html#a-simple-example",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\nAssume that \\(n=p\\), \\(\\mathbf X=\\mathbf I_n\\), and the intercept is fixed at \\(\\beta_0=0\\).\n\nThen\n\\[\n\\begin{bmatrix}\ny_1\\\\ \\vdots\\\\ y_p\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n\\beta_1\\\\ \\vdots\\\\ \\beta_p\n\\end{bmatrix}\n+\n\\begin{bmatrix}\n\\varepsilon_1\\\\ \\vdots\\\\ \\varepsilon_p\n\\end{bmatrix},\n\\]\nwhere\n\\[\n\\mathbb E(\\varepsilon_j)=0,\n\\qquad\n\\operatorname{Var}(\\varepsilon_j)=\\sigma^2,\n\\qquad j=1,\\ldots,p.\n\\]"
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example-1",
     "href": "lectures/Week03/Week3.html#a-simple-example-1",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\nOLS minimizes\n\\[\n\\sum_{j=1}^{p}(y_j-\\beta_j)^2.\n\\]\n\nTherefore,\n\\[\n\\widehat\\beta_j=y_j,\n\\qquad j=1,\\ldots,p.\n\\]"
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example-2",
     "href": "lectures/Week03/Week3.html#a-simple-example-2",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\nRidge regression minimizes\n\\[\n\\sum_{j=1}^{p}(y_j-\\beta_j)^2\n+\\lambda\\sum_{j=1}^{p}\\beta_j^2.\n\\]\nThis leads to the ridge estimator\n\\[\n\\widehat\\beta_j^{\\,R}=\\frac{y_j}{1+\\lambda},\n\\qquad j=1,\\ldots,p.\n\\]\nSince \\(\\lambda\\geq 0\\), every estimated coefficient is shrunk towards zero."
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example-3",
     "href": "lectures/Week03/Week3.html#a-simple-example-3",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\nThe lasso minimizes\n\\[\n\\sum_{j=1}^{p}(y_j-\\beta_j)^2\n+\\lambda\\sum_{j=1}^{p}|\\beta_j|.\n\\]\nThis gives estimator\n\\[\n\\widehat\\beta_j^{\\,L}\n=\n\\begin{cases}\ny_j-\\lambda/2, & y_j&gt;\\lambda/2,\\\\\n0, & |y_j|\\leq\\lambda/2,\\\\\ny_j+\\lambda/2, & y_j&lt;-\\lambda/2.\n\\end{cases}\n\\]\n\nThe estimated coefficients from Lasso are also shrunk. The above shrinkage is known as the soft-thresholding"
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example-4",
     "href": "lectures/Week03/Week3.html#a-simple-example-4",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\n\nRidge shrinks continuously. The lasso applies a threshold and creates an interval of exact zeros."
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example-5",
     "href": "lectures/Week03/Week3.html#a-simple-example-5",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\nRecall that \\(y_j=\\beta_j+\\varepsilon_j\\) and \\(\\widehat\\beta_j=y_j\\).\nBias:\n\\[\n\\mathbb E(\\widehat\\beta_j)\n=\\mathbb E(y_j)\n=\\beta_j.\n\\]\nVariance:\n\\[\n\\operatorname{Var}(\\widehat\\beta_j)\n=\\operatorname{Var}(\\varepsilon_j)\n=\\sigma^2.\n\\]\nThus, the OLS estimator is unbiased in this example."
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example-6",
     "href": "lectures/Week03/Week3.html#a-simple-example-6",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\nFor the \\(j\\)th coefficient,\n\\[\n\\begin{aligned}\n\\mathbb E\\left[(\\widehat\\beta_j-\\beta_j)^2\\right]\n&=\\left\\{\\mathbb E(\\widehat\\beta_j)-\\beta_j\\right\\}^2\n+\\operatorname{Var}(\\widehat\\beta_j)\\\\\n&=\\sigma^2.\n\\end{aligned}\n\\]\nAcross all \\(p\\) coefficients,\n\\[\n\\mathbb E\\left[\\sum_{j=1}^{p}(\\widehat\\beta_j-\\beta_j)^2\\right]\n=p\\sigma^2.\n\\]"
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example-7",
     "href": "lectures/Week03/Week3.html#a-simple-example-7",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\nRecall that\n\\[\n\\widehat\\beta_j^{\\,R}=\\frac{y_j}{1+\\lambda}\n=\\frac{\\beta_j+\\varepsilon_j}{1+\\lambda}.\n\\]\nExpected value and bias:\n\\[\n\\mathbb E(\\widehat\\beta_j^{\\,R})=\\frac{\\beta_j}{1+\\lambda},\n\\qquad\n\\operatorname{Bias}(\\widehat\\beta_j^{\\,R})\n=-\\frac{\\lambda\\beta_j}{1+\\lambda}.\n\\]\nVariance:\n\\[\n\\operatorname{Var}(\\widehat\\beta_j^{\\,R})\n=\\frac{\\sigma^2}{(1+\\lambda)^2}.\n\\]"
   },
   {
     "objectID": "lectures/Week03/Week3.html#a-simple-example-8",
     "href": "lectures/Week03/Week3.html#a-simple-example-8",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "A Simple Example",
     "text": "A Simple Example\nFor the \\(j\\)th coefficient,\n\\[\n\\begin{aligned}\n\\mathbb E\\left[(\\widehat\\beta_j^{\\,R}-\\beta_j)^2\\right]\n&=\\operatorname{Bias}(\\widehat\\beta_j^{\\,R})^2\n+\\operatorname{Var}(\\widehat\\beta_j^{\\,R})\\\\\n&=\\frac{\\lambda^2\\beta_j^2}{(1+\\lambda)^2}\n+\\frac{\\sigma^2}{(1+\\lambda)^2}.\n\\end{aligned}\n\\]\n\nAcross all \\(p\\) coefficients,\n\\[\n\\mathbb E\\left[\\sum_{j=1}^{p}(\\widehat\\beta_j^{\\,R}-\\beta_j)^2\\right]\n=\\frac{\\lambda^2}{(1+\\lambda)^2}\\sum_{j=1}^{p}\\beta_j^2\n+\\frac{p\\sigma^2}{(1+\\lambda)^2}.\n\\]\n\n\nRidge adds bias but reduces variance. The best \\(\\lambda\\) balances these two effects."
   },
   {
     "objectID": "lectures/Week03/Week3.html#selecting-lambda-by-cross-validation",
     "href": "lectures/Week03/Week3.html#selecting-lambda-by-cross-validation",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Selecting \\(\\lambda\\) by Cross-Validation",
     "text": "Selecting \\(\\lambda\\) by Cross-Validation\n\nAlgorithm: Choosing the regularization parameter, \\(\\lambda\\)\n\nChoose a grid of candidate values for \\(\\lambda\\).\nCompute the cross-validation error for each value.\nSelect \\(\\lambda^*\\) with the smallest cross-validation error.\nRefit the model using all training observations and \\(\\lambda^*\\)."
   },
   {
     "objectID": "lectures/Week03/Week3.html#credit-card-data-example-3",
     "href": "lectures/Week03/Week3.html#credit-card-data-example-3",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Credit Card Data Example",
     "text": "Credit Card Data Example\n\nCross-validation estimates predictive performance across a sequence of candidate values for \\(\\lambda\\).\nVertical line indicates the chosen \\(\\lambda\\)"
   },
   {
     "objectID": "lectures/Week03/Week3.html#beyond-ridge-and-lasso",
     "href": "lectures/Week03/Week3.html#beyond-ridge-and-lasso",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Beyond Ridge and Lasso",
     "text": "Beyond Ridge and Lasso\nThe elastic net combines \\(\\ell_1\\) and squared \\(\\ell_2\\) penalties:\n\\[\n\\underset{\\boldsymbol\\beta}{\\operatorname{minimize}}\n\\quad\n\\|\\mathbf y-\\mathbf X\\boldsymbol\\beta\\|_2^2\n+\\lambda\\left[(1-\\alpha)\\|\\boldsymbol\\beta\\|_1\n+\\alpha\\|\\boldsymbol\\beta\\|_2^2\\right],\n\\]\nwhere \\(\\lambda\\geq 0\\) and \\(\\alpha\\in[0,1]\\).\n\n\n\n\\(\\alpha=1\\) gives ridge regression under this parameterization.\n\\(\\alpha=0\\) gives the lasso.\nIntermediate values combine both types of shrinkage."
   },
   {
     "objectID": "lectures/Week03/Week3.html#beyond-ridge-and-lasso-1",
     "href": "lectures/Week03/Week3.html#beyond-ridge-and-lasso-1",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Beyond Ridge and Lasso",
     "text": "Beyond Ridge and Lasso\nSuppose we model nonlinear effects using\n\\[\nY=\\beta_0+\\beta_1X_1+\\beta_2X_1^2\n+\\beta_3X_2+\\beta_4X_2^2+\\varepsilon.\n\\] \n\nThe group lasso may minimize\n\\[\n\\|\\mathbf y-\\mathbf X\\boldsymbol\\beta\\|_2^2\n+\\lambda\\left(\n\\sqrt{\\beta_1^2+\\beta_2^2}\n+\\sqrt{\\beta_3^2+\\beta_4^2}\n\\right).\n\\]\nHere, the linear and quadratic terms for each predictor form a group. A whole group can be set to zero simultaneously.\n\n\n\nThere are many more penalties out there!!!"
   },
   {
     "objectID": "lectures/Week03/Week3.html#regularization-in-general-settings",
     "href": "lectures/Week03/Week3.html#regularization-in-general-settings",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Regularization in General Settings",
     "text": "Regularization in General Settings\nRidge and lasso are not restricted to linear regression. More generally,\n\\[\n\\widehat{\\boldsymbol\\beta}_{\\lambda}\n=\\underset{\\boldsymbol\\beta}{\\operatorname{argmin}}\n\\left\\{\nL(\\boldsymbol\\beta;D^{\\mathrm{train}})\n+\\lambda\\,\\operatorname{Pen}(\\boldsymbol\\beta)\n\\right\\}.\n\\]\n\nOLS: \\(L=\\|\\mathbf y-\\mathbf X\\boldsymbol\\beta\\|_2^2\\) and \\(\\operatorname{Pen}=0\\).\nRidge: \\(L=\\|\\mathbf y-\\mathbf X\\boldsymbol\\beta\\|_2^2\\) and \\(\\operatorname{Pen}=\\|\\boldsymbol\\beta\\|_2^2\\).\nLasso: \\(L=\\|\\mathbf y-\\mathbf X\\boldsymbol\\beta\\|_2^2\\) and \\(\\operatorname{Pen}=\\|\\boldsymbol\\beta\\|_1\\).\n\nThe loss and penalty can be adapted to many other modelling settings."
   },
   {
     "objectID": "lectures/Week03/Week3.html#model-selection-summary",
     "href": "lectures/Week03/Week3.html#model-selection-summary",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Model Selection Summary",
-    "text": "Model Selection Summary\n\nwe covered model selection for a linear model, these are alternatives to OLS\nsubset selection\n\nbest, forward, backwards\nbest can become VERY computationally intensive\nforward/backwards are greedy procedures that may not select the best model\n\nshrinkage/regularization\n\nlasso and ridge (there are many others!)\nridge regression shrinks the coefficients towards 0, but it is not a variable selection technique\nlasso acts as both a shrinkage and variable selection method"
+    "text": "Model Selection Summary\n\nwe covered model selection for a linear model, these are alternatives to OLS\n\n\n\nsubset selection\n\nbest, forward, backwards\nbest can become VERY computationally intensive\nforward/backwards are greedy procedures that may not select the best model\n\n\n\n\nshrinkage/regularization\n\nlasso and ridge (there are many others!)\nridge regression shrinks the coefficients towards 0, but it is not a variable selection technique\nlasso acts as both a shrinkage and variable selection method"
   },
   {
     "objectID": "lectures/Week03/Week3.html#example",
@@ -2081,9 +2081,9 @@
   {
     "objectID": "lectures/Week03/Week3.html#summary",
     "href": "lectures/Week03/Week3.html#summary",
-    "title": "Shrinkage",
+    "title": "Shrinkage and Gradient Descent",
     "section": "Summary",
-    "text": "Summary\n\nRegularization shrinks coefficient estimates to reduce variance and may improve test error.\nRidge uses an \\(\\ell_2\\) penalty and usually retains every predictor.\nThe lasso uses an \\(\\ell_1\\) penalty and can set coefficients exactly to zero.\nNeither method always predicts better; performance depends on the underlying signal.\nCross-validation is used to select the tuning parameter \\(\\lambda\\).\nPenalized optimization extends far beyond linear regression.\n\nNext Week: Moving Beyond Linearity\nAssignment: Available on course website, due October 7th"
+    "text": "Summary\n\nRegularization shrinks coefficient estimates to reduce variance and may improve test error.\nRidge uses an \\(\\ell_2\\) penalty and usually retains every predictor.\nThe lasso uses an \\(\\ell_1\\) penalty and can set coefficients exactly to zero.\nNeither method always predicts better; performance depends on the underlying signal.\nCross-validation is used to select the tuning parameter \\(\\lambda\\).\nPenalized optimization extends far beyond linear regression."
   },
   {
     "objectID": "lectures/Week01/Week1.html#what-is-machine-learning",
@@ -2398,14 +2398,14 @@
     "href": "about.html",
     "title": "Slides",
     "section": "",
-    "text": "Below is a tentative schedule of topics for the term. You can find the lecture slides in html format and the annotated slides (where applicable) as pdfs. When annotating the html slides in class, you can save them by printing to pdf in your browser. Note that you need to scroll through all of the lecture slides in the html document for the images to populate when printing to pdf.\n\n\n\n\nWeek\nTopics\nLecture Slides\nTutorial\nAssessments\nSuggested Reading [ISL]\n\n\n\n\nJanuary 11-15\nIntroduction to Statistical Learning; Supervised Learning; Model Assessment\nHTML Slides\n-\n—\nCh. 2\n\n\nJanuary 18-22\nLinear Regression; Model Assessment and Selection\n\nLinear Algebra/Probability Review\n-\nCh. 3, 5\n\n\nJanuary 25-29\nShrinkage/Regularization; Gradient Descent\n\nLinear Regression\n\nCh. 6\n\n\nFebruary 1-5\nMoving Beyond Linearity; Bayes Classifier\n\n\nTutorial Quiz 1, February 1\nCh. 7, 4\n\n\nFebruary 8-12\nkNN and Logistic Regression\n\nShrinkage\n\nCh. 4\n\n\nFebruary 15-19\nReading Week\n-\n-\n-\n-\n\n\nFebruary 22-26\nDiscriminant Analysis and Support Vector Machines\n\n-\nTutorial Quiz 2, February 22\nCh. 4, 9\n\n\nMarch 1-5\nMidterm during class time\n\nMidterm Test Review\nMidterm, March 5th\nCh. 8\n\n\nMarch 8-12\nDecision trees; Bootstrapping\n\nClassification\n\nCh. 8, 5\n\n\nMarch 15-19\nEnsemble Methods; Clustering\n\nDecision Trees\n-\nCh. 8, 12\n\n\nMarch 22-26\nGood Friday, no class\n\n\nTutorial Quiz 3, March 22\n\n\n\nMarch 29-April 2\nPCA and Matrix Factorization\n\nEnsemble Methods\n-\nCh. 12\n\n\nApril 5-April 9\nNeural Networks\n\nFinal Exam Review\n\nCh. 10\n\n\nApril 12\nMakeup class: Introduction to LLMs; Course Review\n\n\n\n-"
+    "text": "Below is a tentative schedule of topics for the term. You can find the lecture slides in html format and the annotated slides (where applicable) as pdfs. When annotating the html slides in class, you can save them by printing to pdf in your browser. Note that you need to scroll through all of the lecture slides in the html document for the images to populate when printing to pdf.\n\n\n\n\nWeek\nTopics\nLecture Slides\nTutorial\nAssessments\nSuggested Reading [ISL]\n\n\n\n\nJanuary 11-15\nIntroduction to Statistical Learning; Supervised Learning; Model Assessment\nHTML Slides\n-\n—\nCh. 2\n\n\nJanuary 18-22\nLinear Regression; Model Assessment and Selection\n\nLinear Algebra/Probability Review\n-\nCh. 3, 5\n\n\nJanuary 25-29\nShrinkage/Regularization; Gradient Descent\n\nLinear Regression\n-\nCh. 6\n\n\nFebruary 1-5\nMoving Beyond Linearity; Introduction to Classification\n\n\nTutorial Quiz 1, February 1\nCh. 7, 4\n\n\nFebruary 8-12\nkNN and Logistic Regression\n\nShrinkage\n\nCh. 4\n\n\nFebruary 15-19\nReading Week\n-\n-\n-\n-\n\n\nFebruary 22-26\nDiscriminant Analysis and Support Vector Machines\n\n-\nTutorial Quiz 2, February 22\nCh. 4, 9\n\n\nMarch 1-5\nMidterm during class time\n\nMidterm Test Review\nMidterm, March 5th\nCh. 8\n\n\nMarch 8-12\nDecision trees; Bootstrapping\n\nClassification\n-\nCh. 8, 5\n\n\nMarch 15-19\nEnsemble Methods; Clustering\n\nDecision Trees\n-\nCh. 8, 12\n\n\nMarch 22-26\nGood Friday, no class\n-\n-\nTutorial Quiz 3, March 22\n-\n\n\nMarch 29-April 2\nPCA and Matrix Factorization\n\nEnsemble Methods\n-\nCh. 12\n\n\nApril 5-April 9\nNeural Networks\n\nFinal Exam Review\n-\nCh. 10\n\n\nApril 12\nMakeup class: Introduction to LLMs; Course Review\n\nno tutorial\n-\n-"
   },
   {
     "objectID": "about.html#tentative-course-schedule",
     "href": "about.html#tentative-course-schedule",
     "title": "Slides",
     "section": "",
-    "text": "Below is a tentative schedule of topics for the term. You can find the lecture slides in html format and the annotated slides (where applicable) as pdfs. When annotating the html slides in class, you can save them by printing to pdf in your browser. Note that you need to scroll through all of the lecture slides in the html document for the images to populate when printing to pdf.\n\n\n\n\nWeek\nTopics\nLecture Slides\nTutorial\nAssessments\nSuggested Reading [ISL]\n\n\n\n\nJanuary 11-15\nIntroduction to Statistical Learning; Supervised Learning; Model Assessment\nHTML Slides\n-\n—\nCh. 2\n\n\nJanuary 18-22\nLinear Regression; Model Assessment and Selection\n\nLinear Algebra/Probability Review\n-\nCh. 3, 5\n\n\nJanuary 25-29\nShrinkage/Regularization; Gradient Descent\n\nLinear Regression\n\nCh. 6\n\n\nFebruary 1-5\nMoving Beyond Linearity; Bayes Classifier\n\n\nTutorial Quiz 1, February 1\nCh. 7, 4\n\n\nFebruary 8-12\nkNN and Logistic Regression\n\nShrinkage\n\nCh. 4\n\n\nFebruary 15-19\nReading Week\n-\n-\n-\n-\n\n\nFebruary 22-26\nDiscriminant Analysis and Support Vector Machines\n\n-\nTutorial Quiz 2, February 22\nCh. 4, 9\n\n\nMarch 1-5\nMidterm during class time\n\nMidterm Test Review\nMidterm, March 5th\nCh. 8\n\n\nMarch 8-12\nDecision trees; Bootstrapping\n\nClassification\n\nCh. 8, 5\n\n\nMarch 15-19\nEnsemble Methods; Clustering\n\nDecision Trees\n-\nCh. 8, 12\n\n\nMarch 22-26\nGood Friday, no class\n\n\nTutorial Quiz 3, March 22\n\n\n\nMarch 29-April 2\nPCA and Matrix Factorization\n\nEnsemble Methods\n-\nCh. 12\n\n\nApril 5-April 9\nNeural Networks\n\nFinal Exam Review\n\nCh. 10\n\n\nApril 12\nMakeup class: Introduction to LLMs; Course Review\n\n\n\n-"
+    "text": "Below is a tentative schedule of topics for the term. You can find the lecture slides in html format and the annotated slides (where applicable) as pdfs. When annotating the html slides in class, you can save them by printing to pdf in your browser. Note that you need to scroll through all of the lecture slides in the html document for the images to populate when printing to pdf.\n\n\n\n\nWeek\nTopics\nLecture Slides\nTutorial\nAssessments\nSuggested Reading [ISL]\n\n\n\n\nJanuary 11-15\nIntroduction to Statistical Learning; Supervised Learning; Model Assessment\nHTML Slides\n-\n—\nCh. 2\n\n\nJanuary 18-22\nLinear Regression; Model Assessment and Selection\n\nLinear Algebra/Probability Review\n-\nCh. 3, 5\n\n\nJanuary 25-29\nShrinkage/Regularization; Gradient Descent\n\nLinear Regression\n-\nCh. 6\n\n\nFebruary 1-5\nMoving Beyond Linearity; Introduction to Classification\n\n\nTutorial Quiz 1, February 1\nCh. 7, 4\n\n\nFebruary 8-12\nkNN and Logistic Regression\n\nShrinkage\n\nCh. 4\n\n\nFebruary 15-19\nReading Week\n-\n-\n-\n-\n\n\nFebruary 22-26\nDiscriminant Analysis and Support Vector Machines\n\n-\nTutorial Quiz 2, February 22\nCh. 4, 9\n\n\nMarch 1-5\nMidterm during class time\n\nMidterm Test Review\nMidterm, March 5th\nCh. 8\n\n\nMarch 8-12\nDecision trees; Bootstrapping\n\nClassification\n-\nCh. 8, 5\n\n\nMarch 15-19\nEnsemble Methods; Clustering\n\nDecision Trees\n-\nCh. 8, 12\n\n\nMarch 22-26\nGood Friday, no class\n-\n-\nTutorial Quiz 3, March 22\n-\n\n\nMarch 29-April 2\nPCA and Matrix Factorization\n\nEnsemble Methods\n-\nCh. 12\n\n\nApril 5-April 9\nNeural Networks\n\nFinal Exam Review\n-\nCh. 10\n\n\nApril 12\nMakeup class: Introduction to LLMs; Course Review\n\nno tutorial\n-\n-"
   },
   {
     "objectID": "index.html",
@@ -2762,7 +2762,7 @@
     "href": "lectures/Week02/Week2.html#example-auto-data-1",
     "title": "Linear Regression, and Model Assessment/Selection",
     "section": "Example: Auto Data",
-    "text": "Example: Auto Data\nWe randomly split the 392 observations into:\n\n196 observations in the training set\n196 observations in the validation set\n\n\n\nKey observation: The estimated validation error can change substantially depending on the random split.\nOne-time data splitting is not very stable."
+    "text": "Example: Auto Data\nWe randomly split the 392 observations into:\n\n196 observations in the training set\n196 observations in the validation set\n\n\n\n\n\n\n\nKey observation: The estimated validation error can change substantially depending on the random split.\nOne-time data splitting is not very stable."
   },
   {
     "objectID": "lectures/Week02/Week2.html#drawbacks-of-the-validation-set-approach",
@@ -2832,7 +2832,7 @@
     "href": "lectures/Week02/Week2.html#example-auto-data-2",
     "title": "Linear Regression, and Model Assessment/Selection",
     "section": "Example: Auto Data",
-    "text": "Example: Auto Data\n\nLeft: LOOCV error curve\nRight: 10-fold cross validation was run nine separate times each with a different random split."
+    "text": "Example: Auto Data\n\n\n\n\n\nLeft: LOOCV error curve\nRight: 10-fold cross validation was run nine separate times each with a different random split."
   },
   {
     "objectID": "lectures/Week02/Week2.html#cross-validation-for-classification",
@@ -2979,7 +2979,7 @@
     "href": "lectures/Week02/Week2.html#best-subset-selection-1",
     "title": "Linear Regression, and Model Assessment/Selection",
     "section": "Best Subset Selection",
-    "text": "Best Subset Selection\n\nAlgorithm: Best Subset Selection\n\nLet \\(\\mathcal{M}_0\\) denote the null model containing no predictors.\nFor \\(k=1,\\ldots,p\\):\n\nFit all \\({p \\choose k}\\) models containing exactly \\(k\\) predictors.\nSelect the best model among these models and call it \\(\\mathcal{M}_k\\). Here, “best” can be defined as the model with the smallest RSS, or equivalently the largest \\(R^2\\).\n\nSelect a single best model from $ _0,_1,,_p$ using cross-validation, \\(C_p\\), AIC, BIC, or adjusted \\(R^2\\).\n\n\n\nStep 2 identifies the best model for each subset size. Why can we use \\(R^2\\) here?\nIn Step 3, can we use \\(RSS\\) or \\(R^2\\)?"
+    "text": "Best Subset Selection\n\nAlgorithm: Best Subset Selection\n\nLet \\(\\mathcal{M}_0\\) denote the null model containing no predictors.\nFor \\(k=1,\\ldots,p\\):\n\nFit all \\({p \\choose k}\\) models containing exactly \\(k\\) predictors.\nSelect the best model among these models and call it \\(\\mathcal{M}_k\\). Here, “best” can be defined as the model with the smallest RSS, or equivalently the largest \\(R^2\\).\n\nSelect a single best model from $ _0,_1,,_p$ using cross-validation, \\(C_p\\), AIC, BIC, or adjusted \\(R^2\\).\n\n\n\n\nStep 2 identifies the best model for each subset size. Why can we use \\(R^2\\) here?\nIn Step 3, can we use \\(RSS\\) or \\(R^2\\)?"
   },
   {
     "objectID": "lectures/Week02/Week2.html#computational-cost-of-best-subset-selection",
@@ -4539,8 +4539,8 @@
     "objectID": "lectures/Week02/Week2.html#review-from-last-week-true-or-false",
     "href": "lectures/Week02/Week2.html#review-from-last-week-true-or-false",
     "title": "Linear Regression, and Model Assessment/Selection",
-    "section": "Review from Last Week: True or False",
-    "text": "Review from Last Week: True or False\n\nIn an unsupervised learning problem, we have the data but not the labels.\n\n\n\nI fit a model to predict the number of reels someone watches in a day using 30 variables. This is an example of a supervised learning problem.\n\n\n\nIf a model has a low training MSE, it will also have a low test MSE."
+    "section": "",
+    "text": "In an unsupervised learning problem, we have the data but not the labels.\n\n\n\nI fit a model to predict the number of reels someone watches in a day using 30 variables. This is an example of a supervised learning problem.\n\n\n\nIf a model has a low training MSE, it will also have a low test MSE."
   },
   {
     "objectID": "lectures/Week02/Week2.html#review-from-last-week-true-or-false-1",
@@ -4548,5 +4548,243 @@
     "title": "Linear Regression, and Model Assessment/Selection",
     "section": "Review from Last Week: True or False",
     "text": "Review from Last Week: True or False\nIf we want a model with low bias and variance, we simply need a highly complex model.\n\n\nConsider a linear model that has five predictors, and another that has the same five but then an additional predictor (six total). Model 2 will have a lower training MSE.\n\n\n\nConsider the same scenario as above. Model 2 will have a lower training MSE."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#objective-functions",
+    "href": "lectures/Week03/Week3.html#objective-functions",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Objective Functions",
+    "text": "Objective Functions\nSo far, we have defined our regression estimates by asking them to minimize an objective function.\n\nFor ordinary least squares:\n\\[\n\\min_{\\boldsymbol{\\beta}}\n\\sum_{i=1}^n\n\\left(y_i-\\beta_0-\\sum_{j=1}^p x_{ij}\\beta_j\\right)^2\n\\]\n\n\nFor ridge regression:\n\\[\n\\min_{\\boldsymbol{\\beta}}\n\\left\\{\n\\sum_{i=1}^n\n\\left(y_i-\\beta_0-\\sum_{j=1}^p x_{ij}\\beta_j\\right)^2\n+\n\\lambda\\sum_{j=1}^p \\beta_j^2\n\\right\\}\n\\]\n\n\nFor the Lasso:\n\\[\n\\min_{\\boldsymbol{\\beta}}\n\\left\\{\n\\sum_{i=1}^n\n\\left(y_i-\\beta_0-\\sum_{j=1}^p x_{ij}\\beta_j\\right)^2\n+\n\\lambda\\sum_{j=1}^p |\\beta_j|\n\\right\\}\n\\]"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#a-general-minimization-problem",
+    "href": "lectures/Week03/Week3.html#a-general-minimization-problem",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "A General Minimization Problem",
+    "text": "A General Minimization Problem\nSuppose we want to solve\n\\[\n\\widehat{\\mathbf w}\n=\n\\arg\\min_{\\mathbf w\\in\\Theta}\n\\mathcal J(\\mathbf w;\\mathcal D^{\\text{train}})\n:=\n\\arg\\min_{\\mathbf w\\in\\Theta}\n\\mathcal J(\\mathbf w).\n\\]\nwhere\n\n\\(\\mathcal J(\\mathbf w)\\) is a differentiable function in \\(\\mathbf w=(w_1,\\ldots,w_p)\\);\n\\(\\Theta\\) is the parameter space for \\(\\mathbf w\\), typically a subset of \\(\\mathbb R^p\\).\n\n\nThe optimal solution, if it exists in the interior, must occur at a critical point i.e. point to which the derivative is zero (partial derivatives to zero for multi-dimensional parameter)"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#finding-the-optimal-solution",
+    "href": "lectures/Week03/Week3.html#finding-the-optimal-solution",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Finding the Optimal Solution",
+    "text": "Finding the Optimal Solution\nA partial derivative measures how a multivariable function changes with respect to one argument while holding the others fixed.\nFor example,\n\\[\n\\frac{\\partial}{\\partial w_1}\\mathcal J(w_1,w_2)\n=\n\\lim_{h\\to 0}\n\\frac{\n\\mathcal J(w_1+h,w_2)-\\mathcal J(w_1,w_2)\n}{h}.\n\\]\n\nThe minimum must occur at a point where the partial derivatives are zero\n\\[\n\\nabla \\mathcal J(\\mathbf w)\n=\n\\begin{bmatrix}\n\\frac{\\partial \\mathcal J}{\\partial w_1}\\\\\n\\vdots\\\\\n\\frac{\\partial \\mathcal J}{\\partial w_p}\n\\end{bmatrix}\n=\n\\mathbf 0.\n\\]\n\n\nThis implies a system of equations, which we can solve analytically in some scenarios.\nWe may also use optimization techniques that iteratively get us closer to the solution."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#direct-solution-ols",
+    "href": "lectures/Week03/Week3.html#direct-solution-ols",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Direct Solution: OLS",
+    "text": "Direct Solution: OLS\nFor ordinary least squares,\n\\[\n\\widehat{\\mathbf w}\n=\n\\arg\\min_{\\mathbf w\\in\\mathbb R^p}\n\\mathcal J(\\mathbf w)\n=\n\\arg\\min_{\\mathbf w\\in\\mathbb R^p}\n\\|\\mathbf y-\\mathbf X\\mathbf w\\|_2^2.\n\\]\nThe partial derivatives w.r.t \\(\\mathbf{w}\\) are\n\\[\n\\frac{\\partial \\mathcal J}{\\partial \\mathbf w}\n=\n-2\\mathbf X^\\top(\\mathbf y-\\mathbf X\\mathbf w).\n\\]\n(If not familiar with multi-dimensional derivatives, calculate \\(\\frac{\\partial \\mathcal{J}}{\\partial w_j}\\) and stack them together)\n\nSetting this equal to zero gives\n\\[\n\\mathbf X^\\top\\mathbf X\\widehat{\\mathbf w}\n=\n\\mathbf X^\\top\\mathbf y,\n\\]\nso, when the inverse exists:\n\\[\n\\boxed{\n\\widehat{\\mathbf w}\n=\n(\\mathbf X^\\top\\mathbf X)^{-1}\\mathbf X^\\top\\mathbf y\n}\n\\]"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#direct-solution-ridge",
+    "href": "lectures/Week03/Week3.html#direct-solution-ridge",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Direct Solution: Ridge",
+    "text": "Direct Solution: Ridge\nFor ridge regression,\n\\[\n\\widehat{\\mathbf w}^{\\,R}_\\lambda\n=\n\\arg\\min_{\\mathbf w\\in\\mathbb R^p}\n\\left\\{\n\\|\\mathbf y-\\mathbf X\\mathbf w\\|_2^2\n+\n\\lambda\\|\\mathbf w\\|_2^2\n\\right\\}.\n\\]\nThe partial derivatives w.r.t \\(\\mathbf{w}\\) are\n\\[\n\\frac{\\partial \\mathcal J}{\\partial \\mathbf w}\n=\n-2\\mathbf X^\\top(\\mathbf y-\\mathbf X\\mathbf w)\n+\n2\\lambda\\mathbf w.\n\\]\n\nSetting this equal to zero gives\n\\[\n(\\mathbf X^\\top\\mathbf X+\\lambda\\mathbf I_p)\n\\widehat{\\mathbf w}^{\\,R}_\\lambda\n=\n\\mathbf X^\\top\\mathbf y,\n\\]\nand therefore\n\\[\n\\boxed{\n\\widehat{\\mathbf w}^{\\,R}_\\lambda\n=\n(\\mathbf X^\\top\\mathbf X+\\lambda\\mathbf I_p)^{-1}\n\\mathbf X^\\top\\mathbf y\n}\n\\]"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#gradient-descent",
+    "href": "lectures/Week03/Week3.html#gradient-descent",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Gradient Descent",
+    "text": "Gradient Descent\nNow consider a second way to solve\n\\[\n\\widehat{\\mathbf w}\n=\n\\arg\\min_{\\mathbf w}\\mathcal J(\\mathbf w).\n\\]\nwhich is more broadly applicable: gradient descent.\n\n\nMany times, we do not have a convenient direct solution to\n\\[\n\\frac{\\partial \\mathcal{J}}{\\partial \\mathbf{w}} = 0.\n\\]\nGradient descent is an iterative algorithm.\nRather than solving directly for the optimum, we repeatedly update the parameters so that we move toward a smaller value of the objective."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#gradient-descent-1",
+    "href": "lectures/Week03/Week3.html#gradient-descent-1",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Gradient Descent",
+    "text": "Gradient Descent\nWe initialize \\(\\mathbf w\\) at some reasonable starting value, (e.g. all zeros) and repeatedly adjust it in the direction of steepest descent of the loss function \\(\\mathcal J\\).\n\n\n\nWhat is the direction of the steepest descent of \\(\\mathcal{J}(\\mathbf{w})\\) at \\(\\mathbf{w}\\)?"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#gradient-descent-2",
+    "href": "lectures/Week03/Week3.html#gradient-descent-2",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Gradient Descent",
+    "text": "Gradient Descent\nBy definition, the direction of the greatest increase in \\(\\mathcal{J}(\\mathbf{w})\\) at \\(\\mathbf{w}^{(0)}\\) is its gradient:\n\\[\n\\frac{\\partial \\mathcal{J}(\\mathbf{w})}{\\partial \\mathbf{w}}\\bigg|_{\\mathbf{w}=\\mathbf{w}^{(0)}} \\in \\mathbb{R}^p\n\\]\n\nSo, we update \\(\\mathbf{w}\\) in the opposite direction of the gradient at \\(\\mathbf{w}^{(0)}\\):\n\\[\n\\boxed{\n\\mathbf w^{(1)}\n=\n\\mathbf w^{(0)}\n-\n\\alpha\n\\frac{\\partial \\mathcal{J}(\\mathbf{w})}{\\partial \\mathbf{w}}\\bigg|_{\\mathbf{w}=\\mathbf{w}^{(0)}}\n}\n\\] for some \\(\\alpha &gt; 0\\).\n\n\nIf \\(\\alpha\\) is chosen small, then \\[\n\\mathcal{J}(\\mathbf{w}^{(1)}) &lt; \\mathcal{J}(\\mathbf{w}^{(0)})\n\\] unless \\(\\frac{\\partial \\mathcal{J}(\\mathbf{w})}{\\partial \\mathbf{w}}\\) at \\(\\mathbf{w}^{(0)}\\) is zero."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#gradient-descent-coordinatewise-view",
+    "href": "lectures/Week03/Week3.html#gradient-descent-coordinatewise-view",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Gradient Descent: Coordinatewise View",
+    "text": "Gradient Descent: Coordinatewise View\nFor iterations \\(k=0,1,2,\\ldots\\), and for each \\(j\\in\\{1,\\ldots,p\\}\\),\n\\[\n\\boxed{\nw_j^{(k+1)}\n\\leftarrow\nw_j^{(k)}\n-\n\\alpha\n\\left.\n\\frac{\\partial \\mathcal J}{\\partial w_j}\n\\right|_{\\mathbf w=\\mathbf w^{(k)}}\n}\n\\]\n\n\nThe learning rate (or step size), \\(\\alpha\\), controls the size of each update.\n\nlarger \\(\\alpha\\): parameters change more quickly;\nsmaller \\(\\alpha\\): parameters change more slowly.\n\n\n\nTypical values may be small, such as \\(0.01\\) or \\(0.0001\\), although the appropriate scale depends on the problem."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#gradient-descent-for-ols",
+    "href": "lectures/Week03/Week3.html#gradient-descent-for-ols",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Gradient Descent for OLS",
+    "text": "Gradient Descent for OLS\nFor OLS,\n\\[\n\\mathcal J(\\mathbf w)\n=\n\\|\\mathbf y-\\mathbf X\\mathbf w\\|_2^2.\n\\]\n\nUpdate rule in vector form at the \\((k+1)\\)th iteration:\n\\[\n\\begin{aligned}\n\\mathbf{w}^{(k+1)}\n&\\leftarrow\n\\mathbf{w}^{(k)}\n-\n\\alpha\n\\left.\n\\frac{\\partial \\mathcal{J}}{\\partial \\mathbf{w}}\n\\right|_{\\mathbf{w}=\\mathbf{w}^{(k)}} \\\\\n&=\n\\mathbf{w}^{(k)}\n+\n2\\alpha \\mathbf{X}^{\\top}\n\\left(\n\\mathbf{y}\n-\n\\mathbf{X}\\mathbf{w}^{(k)}\n\\right).\n\\end{aligned}\n\\]\nInitialization: \\(\\mathbf{w}^{(0)}=0\\)"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#gradient-descent-for-ridge",
+    "href": "lectures/Week03/Week3.html#gradient-descent-for-ridge",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Gradient Descent for Ridge",
+    "text": "Gradient Descent for Ridge\nFor ridge regression,\n\\[\n\\mathcal J(\\mathbf w)\n=\n\\|\\mathbf y-\\mathbf X\\mathbf w\\|_2^2\n+\n\\lambda\\|\\mathbf w\\|_2^2.\n\\]\n\nUpdate rule in vector form at the \\((k+1)\\)th iteration:\n\\[\n\\begin{aligned}\n\\mathbf{w}^{(k+1)}\n&\\leftarrow\n\\mathbf{w}^{(k)}\n-\n\\alpha\n\\left.\n\\frac{\\partial \\mathcal{J}}{\\partial \\mathbf{w}}\n\\right|_{\\mathbf{w}=\\mathbf{w}^{(k)}} \\\\\n&=\n\\mathbf{w}^{(k)}\n+\n2\\alpha \\mathbf{X}^{\\top}\n\\left(\n\\mathbf{y}\n-\n\\mathbf{X}\\mathbf{w}^{(k)}\n\\right)\n-\n2\\alpha\\lambda\\mathbf{w}^{(k)}.\n\\end{aligned}\n\\]\nInitialization: \\(\\mathbf{w}^{(0)}=0\\)\nThe final term is the contribution from the ridge penalty and pulls the coefficients toward zero."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#what-about-the-lasso",
+    "href": "lectures/Week03/Week3.html#what-about-the-lasso",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "What About the Lasso?",
+    "text": "What About the Lasso?\nFor the lasso,\n\\[\n\\mathcal J(\\mathbf w)\n=\n\\|\\mathbf y-\\mathbf X\\mathbf w\\|_2^2\n+\n\\lambda\\|\\mathbf w\\|_1.\n\\]\nThe difficulty is that\n\\[\n\\|\\mathbf w\\|_1\n=\n\\sum_{j=1}^p |w_j|\n\\]\nis not differentiable at \\(w_j=0\\).\n\nSo ordinary gradient descent cannot be applied in exactly the same way at those points."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#subgradients",
+    "href": "lectures/Week03/Week3.html#subgradients",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Subgradients",
+    "text": "Subgradients\nFor convex functions that are not differentiable everywhere, we can use a subgradient at \\(\\mathbf{x}\\), defined as:\n\\[\n\\partial \\mathcal{J}(\\mathbf{x})\n:=\n\\left\\{\nv :\n\\mathcal{J}(\\mathbf{y})\n\\geq\n\\mathcal{J}(\\mathbf{x})\n+\n(\\mathbf{y}-\\mathbf{x})^{\\top}v,\n\\quad\n\\forall \\mathbf{y}\\in\\Theta\n\\right\\}.\n\\]\nFor \\(f(x)=|x|\\),\n\\[\n\\partial f(x)\n=\n\\begin{cases}\n1, & x&gt;0,\\\\\n-1, & x&lt;0,\\\\\n(-1,1), & x=0.\n\\end{cases}\n\\]\nFor \\(f(\\mathbf{x})=\\|\\mathbf x\\|_1\\),\n\\[\n[\\partial f(\\mathbf{x})]_j\n=\n\\begin{cases}\n1, & x_j&gt;0,\\\\\n-1, & x_j&lt;0,\\\\\n(-1,1), & x_j=0.\n\\end{cases}\n\\]\n\nThis gives us a generalized notion of “slope” even at the kink at zero."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#subgradient-descent-for-the-lasso",
+    "href": "lectures/Week03/Week3.html#subgradient-descent-for-the-lasso",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Subgradient Descent for the Lasso",
+    "text": "Subgradient Descent for the Lasso\nFor the Lasso,\n\\[\n\\mathcal J(\\mathbf w)\n=\n\\|\\mathbf y-\\mathbf X\\mathbf w\\|_2^2\n+\n\\lambda\\|\\mathbf w\\|_1.\n\\]\nUpdate rule in vector form at the (\\(k+1\\))th iteration:\n\\[\n\\begin{aligned}\n\\mathbf{w}^{(k+1)}\n&\\leftarrow\n\\mathbf{w}^{(k)}\n-\n\\alpha\n\\left.\n\\frac{\\partial \\mathcal{J}}{\\partial \\mathbf{w}}\n\\right|_{\\mathbf{w}=\\mathbf{w}^{(k)}} \\\\\n&=\n\\mathbf{w}^{(k)}\n+\n2\\alpha \\mathbf{X}^{\\top}\n\\left(\n\\mathbf{y}\n-\n\\mathbf{X}\\mathbf{w}^{(k)}\n\\right)\n-\n\\left.\n\\alpha \\lambda \\,\n\\partial\\left(\\lVert \\mathbf{w}\\rVert_1\\right)\n\\right|_{\\mathbf{w}^{(k)}}.\n\\end{aligned}\n\\] Initialization: \\(\\mathbf{w}^{(0)}=0\\)"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#stopping-criteria",
+    "href": "lectures/Week03/Week3.html#stopping-criteria",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Stopping Criteria",
+    "text": "Stopping Criteria\nBecause gradient descent is iterative, we need a stopping criterion.\nWe might stop when:\n\nthe objective value barely changes,\n\n\\[\n\\left|\n\\mathcal J(\\mathbf w^{(k+1)})\n-\n\\mathcal J(\\mathbf w^{(k)})\n\\right|\n\\le \\varepsilon;\n\\]\n\n\nthe parameters barely change,\n\n\\[\n\\|\\mathbf w^{(k+1)}-\\mathbf w^{(k)}\\|_2\n\\le \\varepsilon;\n\\]\n\n\n\nor we reach a maximum number of iterations, such as \\(M=1000\\)."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#when-do-we-expect-gradient-descent-to-work",
+    "href": "lectures/Week03/Week3.html#when-do-we-expect-gradient-descent-to-work",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "When Do We Expect Gradient Descent to Work?",
+    "text": "When Do We Expect Gradient Descent to Work?\nRecall that we are trying to solve\n\\[\n\\widehat{\\mathbf w}\n=\n\\arg\\min_{\\mathbf w\\in\\Theta}\n\\mathcal J(\\mathbf w).\n\\]\n\n\nObviously, \\(\\mathcal J\\) should be differentiable.\n\nIf \\(\\mathcal J\\) is also convex, and \\(\\Theta\\) is a convex set, then gradient descent with a suitable choice of step size guarantees to find the optimal solution.\nIn many cases, \\(\\Theta=\\mathbb R^p\\), which is convex."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#convex-sets",
+    "href": "lectures/Week03/Week3.html#convex-sets",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Convex Sets",
+    "text": "Convex Sets\nA set \\(S\\) is convex if for any \\(\\mathbf x_0,\\mathbf x_1\\in S\\),\n\\[\n(1-\\lambda)\\mathbf x_0+\\lambda\\mathbf x_1\\in S\n\\qquad\n\\text{for every } 0\\le\\lambda\\le 1.\n\\]\n\nIn words:\n\nIf you draw a straight line between any two points in the set, the entire line segment stays inside the set.\n\n\n\nThe Euclidean space \\(\\mathbb R^p\\) is convex."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#convex-functions",
+    "href": "lectures/Week03/Week3.html#convex-functions",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Convex Functions",
+    "text": "Convex Functions\nA function \\(f\\) is convex if for any \\(x_0,x_1\\) in its domain,\n\\[\nf\\left((1-\\lambda)x_0+\\lambda x_1\\right)\n\\le\n(1-\\lambda)f(x_0)+\\lambda f(x_1)\n\\]\nfor every \\(\\lambda\\in[0,1]\\).\n\n\nIntuitively, a convex function is bowl-shaped.\n\n\n\nWhy do we care?\nFor a convex objective, every local minimum is also a global minimum."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#how-can-we-tell-if-a-loss-is-convex",
+    "href": "lectures/Week03/Week3.html#how-can-we-tell-if-a-loss-is-convex",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "How Can We Tell if a Loss is Convex?",
+    "text": "How Can We Tell if a Loss is Convex?\n\nWe can verify the definition directly.\n\n\n\n\nIf \\(f\\) is twice differentiable and\n\n\\[\nf''(x)\\ge 0\n\\]\nfor all \\(x\\), then \\(f\\) is convex.\n\n\nFor example, the least squares loss function \\((y-t)^2\\) is convex as a function of \\(t\\)\n\n\nLikewise, the loss function in logistic regression\n\\[\n-yt+\\log(1+e^t)\n\\]\nis convex in \\(t\\)."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#how-can-we-tell-if-a-loss-is-convex-1",
+    "href": "lectures/Week03/Week3.html#how-can-we-tell-if-a-loss-is-convex-1",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "How Can We Tell if a Loss is Convex?",
+    "text": "How Can We Tell if a Loss is Convex?\n\nLinear transformations preserve convexity in many of the forms we use in statistical learning.\n\n\n\nIf \\(f\\) is a convex function and \\(g\\) is a linear function, then both \\(f \\circ g\\) and \\(g \\circ f\\) are convex.\nFor example, the least squares loss \\((y-\\mathbf x^\\top\\mathbf w)^2\\) is convex as a function of \\(\\mathbf w\\).\n\n\nLikewise, the negative log-likelihood under logistic regression,\n\\[\n-y\\mathbf x^\\top\\mathbf w\n+\n\\log\\left(1+e^{\\mathbf x^\\top\\mathbf w}\\right),\n\\]\nis convex in \\(\\mathbf w\\).\n\n\nTherefore sums of these losses over observations are also convex."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#why-gradient-descent-for-linear-regression",
+    "href": "lectures/Week03/Week3.html#why-gradient-descent-for-linear-regression",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Why Gradient Descent for Linear Regression?",
+    "text": "Why Gradient Descent for Linear Regression?\nThe linear regression objective\n\\[\n\\sum_{i=1}^n\n(y_i-\\mathbf x_i^\\top\\mathbf w)^2\n\\]\nis convex.\nSo why use gradient descent when a closed-form solution exists?\n\nWhen \\(p\\) is large, directly computing\n\\[\n(\\mathbf X^\\top\\mathbf X)^{-1}\\mathbf X^\\top\\mathbf y\n\\]\nmay be expensive.\n\n\nA gradient descent update can be computationally attractive because it avoids explicitly inverting a large matrix."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#the-learning-rate-matters",
+    "href": "lectures/Week03/Week3.html#the-learning-rate-matters",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "The Learning Rate Matters",
+    "text": "The Learning Rate Matters\nThe learning rate \\(\\alpha\\) is a hyperparameter that we need to tune. Its value can dramatically affect optimization.\n\n\nWe often try several candidate learning rates and examine their optimization behaviour."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#training-curves",
+    "href": "lectures/Week03/Week3.html#training-curves",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Training Curves",
+    "text": "Training Curves\nA useful diagnostic is to look at the training cost: plot the training cost as a function of iteration.\n\n\n\nTraining curves can help identify:\n\nvery slow convergence;\nunstable updates;\na learning rate that may be too small or too large.\n\n\n\nImportant: the training cost could be used to check whether the optimization problem reaches certain convergence. But:\n\nIt does not tell whether we reach the global minimum or not\nIt does not tell us anything on the performance of the fitted model"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#batch-gradient-descent",
+    "href": "lectures/Week03/Week3.html#batch-gradient-descent",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Batch Gradient Descent",
+    "text": "Batch Gradient Descent\nRecall for OLS that:\n\\[\n\\widehat{\\mathbf w}^{(k+1)}\n=\n\\widehat{\\mathbf w}^{(k)}\n+\n\\alpha\n\\sum_{i=1}^n\n\\left[\ny_i-\\mathbf x_i^\\top\\widehat{\\mathbf w}^{(k)}\n\\right]\\mathbf x_i.\n\\] \n\nComputing the gradient requires summing over all of the training examples, which can be done via matrix / vector operations.\n\nThe fact that it uses all training samples is known as batch training."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#stochastic-gradient-descent",
+    "href": "lectures/Week03/Week3.html#stochastic-gradient-descent",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Stochastic Gradient Descent",
+    "text": "Stochastic Gradient Descent\nBatch gradient descent can be expensive when \\(n\\) is extremely large.\nStochastic gradient descent (SGD) uses only one randomly selected training example for each update.\n\n\nAt iteration \\(k\\):\n\nchoose \\(i\\in\\{1,\\ldots,n\\}\\) at random;\nupdate using only observation \\(i\\).\n\n\n\nFor OLS,\n\\[\n\\boxed{\n\\widehat{\\mathbf w}^{(k+1)}\n=\n\\widehat{\\mathbf w}^{(k)}\n+\n\\alpha\n\\left[\ny_i-\\mathbf x_i^\\top\\widehat{\\mathbf w}^{(k)}\n\\right]\\mathbf x_i\n}\n\\]"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#why-use-sgd",
+    "href": "lectures/Week03/Week3.html#why-use-sgd",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Why Use SGD?",
+    "text": "Why Use SGD?\nPros\n\nComputational cost of each SGD update is independent of \\(n\\)\nSGD can make significant progress before even seeing all the data!\nThe gradients between SGD and GD have the same expectation for i.i.d. data.\n\n\nCons\n\nWe are using only a single training example to estimate the gradient, so the variance in the estimate may be high.\n\n\n\nCompromise Approach\n\ncompute the gradients on a randomly chosen medium-sized set of training examples \\(\\mathcal{M} \\subset \\{1, ..., n\\}\\), called a mini-batch\nStochastic gradients computed on larger mini-batches have smaller variance.\nThe mini-batch size \\(|\\mathcal{M}|\\) is a hyperparameter that needs to be set"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#stochastic-gradient-descent-1",
+    "href": "lectures/Week03/Week3.html#stochastic-gradient-descent-1",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Stochastic Gradient Descent",
+    "text": "Stochastic Gradient Descent\n\nBatch gradient descent moves directly downhill\nSGD takes steps in a noisy direction, but moves downhill on average"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#learning-rates-in-sgd",
+    "href": "lectures/Week03/Week3.html#learning-rates-in-sgd",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Learning Rates in SGD",
+    "text": "Learning Rates in SGD\nWith stochastic optimization, the learning rate also controls the size of the fluctuations caused by noisy gradient estimates.\n\n\nTypical strategy\n\nUse a large learning rate early in training so you can get close to the optimum\nGradually decay the learning rate to reduce the fluctuations"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#summary-1",
+    "href": "lectures/Week03/Week3.html#summary-1",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Summary",
+    "text": "Summary\nGradient descent gives us an iterative way to solve optimization problems.\nThe basic recipe is:\n\\[\n\\boxed{\n\\text{initialize}\n\\;\\longrightarrow\\;\n\\text{compute gradient}\n\\;\\longrightarrow\\;\n\\text{step downhill}\n\\;\\longrightarrow\\;\n\\text{repeat}\n}\n\\]\n\nthe gradient tells us the direction of steepest increase;\nthe negative gradient points downhill;\nthe learning rate determines the step size;\nconvexity helps guarantee that we are moving toward a global optimum;\nbatch, stochastic, and mini-batch gradient descent trade off computation and noise.\n\nNext Week: Moving Beyond Linearity and Introduction to Classification\nAnnouncements: Tutorial Quiz 1 will be on Monday and will cover the first two weeks of lecture (this week not included)"
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#review",
+    "href": "lectures/Week03/Week3.html#review",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Review",
+    "text": "Review\nSuppose the true relationship between a response \\(Y\\) and predictors \\(X_1, X_2, X_3\\) is given by\n\\[Y = X_2 + X_3^2\\] We fit the following two models using OLS on the same training set\n\\[\\begin{aligned}\n(\\text{Model 1}):\\quad &Y\\sim X_2+X_3^2,\\\\\n(\\text{Model 2}):\\quad &Y\\sim X_1+X_2+X_3+X_1^2+X_2^2+X_3^2.\n\\end{aligned}\\]\nWe can construct an estimate of the regression function, denoted by \\(\\hat{f}_i, i \\in \\{1,2\\}.\\)\n\nCompare the squared bias of \\(\\hat{f}_1\\) and \\(\\hat{f}_2\\).\n\n\n\nCompare the variance of \\(\\hat{f}_1\\) and \\(\\hat{f}_2\\)."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#review-1",
+    "href": "lectures/Week03/Week3.html#review-1",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Review",
+    "text": "Review\nSuppose the true relationship between a response \\(Y\\) and predictors \\(X_1, X_2, X_3\\) is given by\n\\[Y = X_2 + X_3^2\\] We fit the following two models using OLS on the same training set\n\\[\\begin{aligned}\n(\\text{Model 1}):\\quad &Y\\sim X_2+X_3^2,\\\\\n(\\text{Model 2}):\\quad &Y\\sim X_1+X_2+X_3+X_1^2+X_2^2+X_3^2.\n\\end{aligned}\\]\nWe can construct an estimate of the regression function, denoted by \\(\\hat{f}_i, i \\in \\{1,2\\}.\\)\n\nCompare the test MSE of \\(\\hat{f}_1\\) and \\(\\hat{f}_2\\).\n\n\n\nCompare the training MSE of \\(\\hat{f}_1\\) and \\(\\hat{f}_2\\)."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#review-2",
+    "href": "lectures/Week03/Week3.html#review-2",
+    "title": "Shrinkage",
+    "section": "Review",
+    "text": "Review\nSuppose the true relationship between a response \\(Y\\) and three predictors \\(X_1, X_2, X_3\\) is given by\n\\[Y = X_2 + X_3^2\\] We fit the following two models using OLS on the same training set\n\\[\\begin{aligned}\n(\\text{Model 1}):\\quad &Y\\sim X_2+X_3^2,\\\\\n(\\text{Model 2}):\\quad &Y\\sim X_1+X_2+X_3+X_1^2+X_2^2+X_3^2.\n\\end{aligned}\\]\nUnder each model, we can construct an estimate of the regression function, denoted by \\(\\hat{f}_i, i \\in \\{1,2\\}.\\)\nCompare the two models in terms of the following aspects:\n\nTest MSE of \\(\\hat{f}_i\\)\n\n\n\nTraining MSE of \\(\\hat{f}_i\\)"
+  },
+  {
+    "objectID": "lectures/Week02/Week2.html",
+    "href": "lectures/Week02/Week2.html",
+    "title": "Linear Regression, and Model Assessment/Selection",
+    "section": "",
+    "text": "In an unsupervised learning problem, we have the data but not the labels.\n\n\n\nI fit a model to predict the number of reels someone watches in a day using 30 variables. This is an example of a supervised learning problem.\n\n\n\nIf a model has a low training MSE, it will also have a low test MSE."
+  },
+  {
+    "objectID": "lectures/Week03/Week3.html#knowledge-check",
+    "href": "lectures/Week03/Week3.html#knowledge-check",
+    "title": "Shrinkage and Gradient Descent",
+    "section": "Knowledge Check",
+    "text": "Knowledge Check\nTrue or False: When fitting a ridge regression, the coefficients will decrease monotonically.\n\n\nI have a dataset of size \\(n=1000\\) and \\(p=1500\\) predictors, each representing a specific gene, and I want to use this as training data to predict early onset dementia in women. I also want to understand how each gene influences the response. What model should I fit?\n\n\n\nTrue or False: A ridge regression model has the same bias but lower variance compared to a linear model fit with OLS."
   }
 ]

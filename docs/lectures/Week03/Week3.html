@@ -12,7 +12,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Tatiana Krikella">
-  <title>STA314 – Shrinkage</title>
+  <title>STA314 – Shrinkage and Gradient Descent</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -139,7 +139,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Shrinkage</h1>
+  <h1 class="title">Shrinkage and Gradient Descent</h1>
   <p class="subtitle">Week 3</p>
 
 <div class="quarto-title-authors">
@@ -151,40 +151,41 @@ Tatiana Krikella
 </div>
 
 </section>
-<section id="review-from-last-week" class="slide level2">
-<h2>Review from Last Week</h2>
-<p>To assess models and aid with model selection, we can use the following approaches:</p>
-<p><strong>Data Splitting</strong></p>
-<ul>
-<li>one-time split (unstable)</li>
-<li>multiple splits (much better, but can be computationally expensive depending on the problem)
-<ul>
-<li><span class="math inline">\(k\)</span>-Fold cross validation!</li>
-</ul></li>
-</ul>
-<p><strong>Training Error Adjustment</strong></p>
-<ul>
-<li>we discussed four different criterion</li>
-<li>we need distributional information so we are limited to only using parametric methods</li>
-</ul>
+<section id="review" class="slide level2 scrollable">
+<h2>Review</h2>
+<p>Suppose the true relationship between a response <span class="math inline">\(Y\)</span> and predictors <span class="math inline">\(X_1, X_2, X_3\)</span> is given by</p>
+<p><span class="math display">\[Y = X_2 + X_3^2\]</span> We fit the following two models using OLS on the same training set</p>
+<p><span class="math display">\[\begin{aligned}
+(\text{Model 1}):\quad &amp;Y\sim X_2+X_3^2,\\
+(\text{Model 2}):\quad &amp;Y\sim X_1+X_2+X_3+X_1^2+X_2^2+X_3^2.
+\end{aligned}\]</span></p>
+<p>We can construct an estimate of the regression function, denoted by <span class="math inline">\(\hat{f}_i, i \in \{1,2\}.\)</span></p>
+<ol type="a">
+<li>Compare the squared bias of <span class="math inline">\(\hat{f}_1\)</span> and <span class="math inline">\(\hat{f}_2\)</span>.</li>
+</ol>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
+<ol start="2" type="a">
+<li>Compare the variance of <span class="math inline">\(\hat{f}_1\)</span> and <span class="math inline">\(\hat{f}_2\)</span>.</li>
+</ol>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </section>
-<section id="review-from-last-week-1" class="slide level2">
-<h2>Review from Last Week</h2>
-<p><strong>Best subset selection</strong></p>
-<ul>
-<li>Searches across all <span class="math inline">\(2^p\)</span> possible models.</li>
-<li>Can find the best model of each size, but quickly becomes computationally expensive.</li>
-</ul>
-<p><strong>Stepwise subset selection</strong></p>
-<ul>
-<li>Forward or backward stepwise selection is more computationally affordable.</li>
-<li>These are greedy procedures, so they may miss a better model.</li>
-</ul>
-<p><br></p>
-<div class="fragment">
-<p>Can we obtain a simpler, more stable model without searching over subsets?</p>
-<p><span style="color: maroon;"><strong>Yes: shrinkage methods.</strong></span></p>
-</div>
+<section id="review-1" class="slide level2 scrollable">
+<h2>Review</h2>
+<p>Suppose the true relationship between a response <span class="math inline">\(Y\)</span> and predictors <span class="math inline">\(X_1, X_2, X_3\)</span> is given by</p>
+<p><span class="math display">\[Y = X_2 + X_3^2\]</span> We fit the following two models using OLS on the same training set</p>
+<p><span class="math display">\[\begin{aligned}
+(\text{Model 1}):\quad &amp;Y\sim X_2+X_3^2,\\
+(\text{Model 2}):\quad &amp;Y\sim X_1+X_2+X_3+X_1^2+X_2^2+X_3^2.
+\end{aligned}\]</span></p>
+<p>We can construct an estimate of the regression function, denoted by <span class="math inline">\(\hat{f}_i, i \in \{1,2\}.\)</span></p>
+<ol start="3" type="a">
+<li>Compare the test MSE of <span class="math inline">\(\hat{f}_1\)</span> and <span class="math inline">\(\hat{f}_2\)</span>.</li>
+</ol>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
+<ol start="4" type="a">
+<li>Compare the training MSE of <span class="math inline">\(\hat{f}_1\)</span> and <span class="math inline">\(\hat{f}_2\)</span>.</li>
+</ol>
+<textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 </section>
 <section id="learning-outcomes" class="slide level2">
 <h2>Learning Outcomes</h2>
@@ -679,13 +680,19 @@ L(\boldsymbol\beta;D^{\mathrm{train}})
 <section id="model-selection-summary" class="slide level2">
 <h2>Model Selection Summary</h2>
 <ul>
-<li><p>we covered model selection for a <strong>linear model</strong>, these are alternatives to OLS</p></li>
+<li>we covered model selection for a <strong>linear model</strong>, these are alternatives to OLS</li>
+</ul>
+<p><br></p>
+<ul>
 <li><p>subset selection</p>
 <ul>
 <li>best, forward, backwards</li>
 <li>best can become VERY computationally intensive</li>
 <li>forward/backwards are greedy procedures that may not select the best model</li>
 </ul></li>
+</ul>
+<p><br></p>
+<ul>
 <li><p>shrinkage/regularization</p>
 <ul>
 <li>lasso and ridge (there are many others!)</li>
@@ -693,128 +700,19 @@ L(\boldsymbol\beta;D^{\mathrm{train}})
 <li>lasso acts as both a shrinkage and variable selection method</li>
 </ul></li>
 </ul>
-</section></section>
-<section>
-<section id="model-selection-cumulative-example" class="title-slide slide level1 center">
-<h1>Model Selection Cumulative Example</h1>
-
 </section>
-<section id="example" class="slide level2">
-<h2>Example</h2>
-<p>We gave a simple motivating example last week where we compared two linear models</p>
-<ul>
-<li>one of which included one feature</li>
-<li>the other included two features</li>
-</ul>
-<p>Now, what we want to do is fit a model but <span style="color: maroon;"><strong>decide which features should be included for the best fit</strong></span>.</p>
-<p><br></p>
-<p>We will be using the Hitters dataset from the ISLR2 package (the package corresponding to our textbook).</p>
-<p>We want to answer the following question:</p>
-<p><strong>Which variables should we include in the model to predict a baseball player’s salary?</strong></p>
-</section>
-<section id="example-1" class="slide level2">
-<h2>Example</h2>
-<div class="cell">
-<div>
-<div id="webr-1" class="exercise-cell">
-
-</div>
-<script type="webr-1-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiXG5kYXRhKEhpdHRlcnMpICMgZnJvbSB0aGUgSVNMUjIgcGFja2FnZSBcblxuIyBSZW1vdmUgb2JzZXJ2YXRpb25zIHdpdGggbWlzc2luZyBTYWxhcnkgXG5IaXR0ZXJzIDwtIG5hLm9taXQoSGl0dGVycykgXG5cbmRpbShIaXR0ZXJzKVxubmFtZXMoSGl0dGVycykifQ==
-</script>
-</div>
-</div>
-<p><strong>Before we start the example, just be looking at the dataset what model selection techniques might you consider? Subset selection vs.&nbsp;Shrinkage? Then which methods between those might be better than others? What other questions would you have before you made a decision on a technique to use?</strong></p>
-</section>
-<section id="example-2" class="slide level2">
-<h2>Example</h2>
-<p>We are going to try two methods and see what happens.</p>
-<p>We start with <strong>Subset Selection</strong>, and here, we will do <strong>forward stepwise selection</strong></p>
-<div class="cell">
-<div>
-<div id="webr-2" class="exercise-cell">
-
-</div>
-<script type="webr-2-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZm9yd2FyZF9maXQgPC0gcmVnc3Vic2V0cyhcbiAgU2FsYXJ5IH4gLiwgIyBieSBqdXN0IHB1dHRpbmcgYSAuLCBJIGFtIHNwZWNpZnlpbmcgdGhhdCBJIHdhbnQgdG8gY29uc2lkZXIgYWxsIGZlYXR1cmVzXG4gIGRhdGEgPSBIaXR0ZXJzLFxuICBudm1heCA9IDE5LFxuICBtZXRob2QgPSBcImZvcndhcmRcIlxuKSAjIHJlZ3N1YnNldHMgaXMgdGhlIGZ1bmN0aW9uIHRvIGRvIHN1YnNldCBzZWxlY3Rpb24gZnJvbSB0aGUgYGxlYXBzYCBwYWNrYWdlXG4gICMgd2Ugc3BlY2lmeSB0aGF0IHdlIHdhbnQgdG8gZG8gZm9yd2FyZCBzZWxlY3Rpb24gYnkgcHV0dGluZyBcImZvcndhcmRcIlxuXG5mb3J3YXJkX3N1bW1hcnkgPC0gc3VtbWFyeShmb3J3YXJkX2ZpdCkgXG5cbndoaWNoLm1pbihmb3J3YXJkX3N1bW1hcnkkYmljKSAjIHdoaWNoIG1vZGVsIGhhcyB0aGUgbG93ZXN0IEJJQyJ9
-</script>
-</div>
-</div>
-</section>
-<section id="example-3" class="slide level2">
-<h2>Example</h2>
-<p>We used the BIC as our training error adjustment, what are some other methods we could have used? When does it make sense to use BIC?</p>
+<section id="knowledge-check" class="slide level2">
+<h2>Knowledge Check</h2>
+<p>True or False: When fitting a ridge regression, the coefficients will decrease monotonically.</p>
 <textarea class="annotation-box" placeholder="Type notes here..."></textarea>
 <div class="fragment">
-<p>Our optimal model via best subset selection has the following coefficient estimates:</p>
-<div class="cell">
-<div>
-<div id="webr-3" class="exercise-cell">
-
-</div>
-<script type="webr-3-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY29lZihmb3J3YXJkX2ZpdCwgd2hpY2gubWluKGZvcndhcmRfc3VtbWFyeSRiaWMpKSJ9
-</script>
-</div>
-</div>
-</div>
-</section>
-<section id="example-4" class="slide level2">
-<h2>Example</h2>
-<p>What do we know about forward stepwise selection?</p>
+<p>I have a dataset of size <span class="math inline">\(n=1000\)</span> and <span class="math inline">\(p=1500\)</span> predictors, each representing a specific gene, and I want to use this as training data to predict early onset dementia in women. I also want to understand how each gene influences the response. What model should I fit?</p>
 <textarea class="annotation-box" placeholder="Type notes here..."></textarea>
-</section>
-<section id="example-5" class="slide level2">
-<h2>Example</h2>
-<p>The <strong>Lasso</strong> is another way to do variable selection.</p>
-<p>We can use the glmnet package to apply the Lasso and answer our question.</p>
-<div class="cell">
-<div>
-<div id="webr-4" class="exercise-cell">
-
 </div>
-<script type="webr-4-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyB3ZSB1c2UgdGhlIGZ1bmN0aW9uIGdsbW5ldCgpIGZyb20gdGhlIGdsbW5ldCBwYWNrYWdlIFxuIyBIb3dldmVyLCB0aGlzIGZ1bmN0aW9uL3BhY2thZ2UgcmVxdWlyZXMgYSBzcGVjaWZpYyBmb3JtIG9mIHRoZSBkYXRhXG5cbnggPC0gbW9kZWwubWF0cml4KFNhbGFyeSB+IC4sIEhpdHRlcnMpWywgLTFdXG55IDwtIEhpdHRlcnMkU2FsYXJ5XG5cbmxhc3NvX2ZpdCA8LSBnbG1uZXQoXG4gIHgsXG4gIHksXG4gIGFscGhhID0gMSAjIHJlY2FsbCBlbGFzdGljIG5ldFxuKVxuXG5wbG90KGxhc3NvX2ZpdCkifQ==
-</script>
-</div>
-</div>
-</section>
-<section id="example-6" class="slide level2">
-<h2>Example</h2>
-<p>So.. how do we choose <span class="math inline">\(\lambda\)</span>?</p>
-<p>We will use cross validation to compare error across the lasso using a grid of <span class="math inline">\(\lambda\)</span> values.</p>
-<p>We can specify this grid ourselves, or use the default in the cv.glmnet() function (which we will do).</p>
-<div class="cell">
-<div>
-<div id="webr-5" class="exercise-cell">
-
-</div>
-<script type="webr-5-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoMzE0KSBcblxuY3ZfbGFzc28gPC0gY3YuZ2xtbmV0KFxuICB4LFxuICB5LFxuICBhbHBoYSA9IDFcbilcblxuY3ZfbGFzc28kbGFtYmRhLm1pbiAjIHZhbHVlIG9mIGxhbWJkYSB3aGljaCBtaW5pbWl6ZXMgdGhlIENWIGVycm9yIn0=
-</script>
-</div>
-</div>
-</section>
-<section id="example-7" class="slide level2">
-<h2>Example</h2>
-<p>The resulting coefficients are:</p>
-<div class="cell">
-<div>
-<div id="webr-6" class="exercise-cell">
-
-</div>
-<script type="webr-6-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY29lZihjdl9sYXNzbywgcyA9IFwibGFtYmRhLm1pblwiKSJ9
-</script>
-</div>
-</div>
-</section>
-<section id="example-8" class="slide level2">
-<h2>Example</h2>
-<p>Now, we have two different models. They chose a different number of predictors to include, with different coefficients.</p>
-<p><br></p>
-<p>Can we compare these directly? Which one is better? What steps can I take to determine the better model?</p>
+<div class="fragment">
+<p>True or False: A ridge regression model has the same bias but lower variance compared to a linear model fit with OLS.</p>
 <textarea class="annotation-box" placeholder="Type notes here..."></textarea>
+</div>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
@@ -826,15 +724,733 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY29lZihjdl9sYXNzbywgcyA9
 <li>Cross-validation is used to select the tuning parameter <span class="math inline">\(\lambda\)</span>.</li>
 <li>Penalized optimization extends far beyond linear regression.</li>
 </ul>
-<p><strong>Next Week:</strong> Moving Beyond Linearity</p>
-<p><strong>Assignment:</strong> Available on course website, due October 7th</p>
+</section>
+<section id="objective-functions" class="slide level2">
+<h2>Objective Functions</h2>
+<p>So far, we have defined our regression estimates by asking them to <strong>minimize an objective function</strong>.</p>
+<div class="fragment">
+<p>For ordinary least squares:</p>
+<p><span class="math display">\[
+\min_{\boldsymbol{\beta}}
+\sum_{i=1}^n
+\left(y_i-\beta_0-\sum_{j=1}^p x_{ij}\beta_j\right)^2
+\]</span></p>
+</div>
+<div class="fragment">
+<p>For ridge regression:</p>
+<p><span class="math display">\[
+\min_{\boldsymbol{\beta}}
+\left\{
+\sum_{i=1}^n
+\left(y_i-\beta_0-\sum_{j=1}^p x_{ij}\beta_j\right)^2
++
+\lambda\sum_{j=1}^p \beta_j^2
+\right\}
+\]</span></p>
+</div>
+<div class="fragment">
+<p>For the Lasso:</p>
+<p><span class="math display">\[
+\min_{\boldsymbol{\beta}}
+\left\{
+\sum_{i=1}^n
+\left(y_i-\beta_0-\sum_{j=1}^p x_{ij}\beta_j\right)^2
++
+\lambda\sum_{j=1}^p |\beta_j|
+\right\}
+\]</span></p>
+</div>
+</section>
+<section id="a-general-minimization-problem" class="slide level2">
+<h2>A General Minimization Problem</h2>
+<p>Suppose we want to solve</p>
+<p><span class="math display">\[
+\widehat{\mathbf w}
+=
+\arg\min_{\mathbf w\in\Theta}
+\mathcal J(\mathbf w;\mathcal D^{\text{train}})
+:=
+\arg\min_{\mathbf w\in\Theta}
+\mathcal J(\mathbf w).
+\]</span></p>
+<p>where</p>
+<ul>
+<li><span class="math inline">\(\mathcal J(\mathbf w)\)</span> is a differentiable function in <span class="math inline">\(\mathbf w=(w_1,\ldots,w_p)\)</span>;</li>
+<li><span class="math inline">\(\Theta\)</span> is the parameter space for <span class="math inline">\(\mathbf w\)</span>, typically a subset of <span class="math inline">\(\mathbb R^p\)</span>.</li>
+</ul>
+<div class="fragment">
+<p>The optimal solution, if it exists in the interior, must occur at a <strong>critical point</strong> i.e.&nbsp;point to which the derivative is zero (partial derivatives to zero for multi-dimensional parameter)</p>
+</div>
+</section>
+<section id="finding-the-optimal-solution" class="slide level2">
+<h2>Finding the Optimal Solution</h2>
+<p>A <strong>partial derivative</strong> measures how a multivariable function changes with respect to one argument while holding the others fixed.</p>
+<p>For example,</p>
+<p><span class="math display">\[
+\frac{\partial}{\partial w_1}\mathcal J(w_1,w_2)
+=
+\lim_{h\to 0}
+\frac{
+\mathcal J(w_1+h,w_2)-\mathcal J(w_1,w_2)
+}{h}.
+\]</span></p>
+<div class="fragment">
+<p>The minimum must occur at a point where the partial derivatives are zero</p>
+<p><span class="math display">\[
+\nabla \mathcal J(\mathbf w)
+=
+\begin{bmatrix}
+\frac{\partial \mathcal J}{\partial w_1}\\
+\vdots\\
+\frac{\partial \mathcal J}{\partial w_p}
+\end{bmatrix}
+=
+\mathbf 0.
+\]</span></p>
+</div>
+<div class="fragment">
+<p>This implies a system of equations, which we can solve analytically in some scenarios.</p>
+<p>We may also use optimization techniques that iteratively get us closer to the solution.</p>
+</div>
+</section>
+<section id="direct-solution-ols" class="slide level2">
+<h2>Direct Solution: OLS</h2>
+<p>For ordinary least squares,</p>
+<p><span class="math display">\[
+\widehat{\mathbf w}
+=
+\arg\min_{\mathbf w\in\mathbb R^p}
+\mathcal J(\mathbf w)
+=
+\arg\min_{\mathbf w\in\mathbb R^p}
+\|\mathbf y-\mathbf X\mathbf w\|_2^2.
+\]</span></p>
+<p>The partial derivatives w.r.t <span class="math inline">\(\mathbf{w}\)</span> are</p>
+<p><span class="math display">\[
+\frac{\partial \mathcal J}{\partial \mathbf w}
+=
+-2\mathbf X^\top(\mathbf y-\mathbf X\mathbf w).
+\]</span></p>
+<p>(If not familiar with multi-dimensional derivatives, calculate <span class="math inline">\(\frac{\partial \mathcal{J}}{\partial w_j}\)</span> and stack them together)</p>
+<div class="fragment">
+<p>Setting this equal to zero gives</p>
+<p><span class="math display">\[
+\mathbf X^\top\mathbf X\widehat{\mathbf w}
+=
+\mathbf X^\top\mathbf y,
+\]</span></p>
+<p>so, when the inverse exists:</p>
+<p><span class="math display">\[
+\boxed{
+\widehat{\mathbf w}
+=
+(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf y
+}
+\]</span></p>
+</div>
+</section>
+<section id="direct-solution-ridge" class="slide level2">
+<h2>Direct Solution: Ridge</h2>
+<p>For ridge regression,</p>
+<p><span class="math display">\[
+\widehat{\mathbf w}^{\,R}_\lambda
+=
+\arg\min_{\mathbf w\in\mathbb R^p}
+\left\{
+\|\mathbf y-\mathbf X\mathbf w\|_2^2
++
+\lambda\|\mathbf w\|_2^2
+\right\}.
+\]</span></p>
+<p>The partial derivatives w.r.t <span class="math inline">\(\mathbf{w}\)</span> are</p>
+<p><span class="math display">\[
+\frac{\partial \mathcal J}{\partial \mathbf w}
+=
+-2\mathbf X^\top(\mathbf y-\mathbf X\mathbf w)
++
+2\lambda\mathbf w.
+\]</span></p>
+<div class="fragment">
+<p>Setting this equal to zero gives</p>
+<p><span class="math display">\[
+(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)
+\widehat{\mathbf w}^{\,R}_\lambda
+=
+\mathbf X^\top\mathbf y,
+\]</span></p>
+<p>and therefore</p>
+<p><span class="math display">\[
+\boxed{
+\widehat{\mathbf w}^{\,R}_\lambda
+=
+(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)^{-1}
+\mathbf X^\top\mathbf y
+}
+\]</span></p>
+</div>
+</section>
+<section id="gradient-descent" class="slide level2">
+<h2>Gradient Descent</h2>
+<p>Now consider a second way to solve</p>
+<p><span class="math display">\[
+\widehat{\mathbf w}
+=
+\arg\min_{\mathbf w}\mathcal J(\mathbf w).
+\]</span></p>
+<p>which is more broadly applicable: <span style="color: maroon;"><strong>gradient descent</strong></span>.</p>
+<p><br></p>
+<div class="fragment">
+<p>Many times, we do <strong>not</strong> have a convenient direct solution to</p>
+<p><span class="math display">\[
+\frac{\partial \mathcal{J}}{\partial \mathbf{w}} = 0.
+\]</span></p>
+<p>Gradient descent is an <strong>iterative algorithm</strong>.</p>
+<p>Rather than solving directly for the optimum, we repeatedly update the parameters so that we move toward a smaller value of the objective.</p>
+</div>
+</section>
+<section id="gradient-descent-1" class="slide level2">
+<h2>Gradient Descent</h2>
+<p>We initialize <span class="math inline">\(\mathbf w\)</span> at some reasonable starting value, (e.g.&nbsp;all zeros) and repeatedly adjust it in the direction of <strong>steepest descent</strong> of the loss function <span class="math inline">\(\mathcal J\)</span>.</p>
+
+<img data-src="images/Week4-SteepestDescent.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"><div class="fragment">
+<blockquote>
+<p>What is the direction of the steepest descent of <span class="math inline">\(\mathcal{J}(\mathbf{w})\)</span> at <span class="math inline">\(\mathbf{w}\)</span>?</p>
+</blockquote>
+</div>
+</section>
+<section id="gradient-descent-2" class="slide level2">
+<h2>Gradient Descent</h2>
+<p>By definition, the direction of the greatest increase in <span class="math inline">\(\mathcal{J}(\mathbf{w})\)</span> at <span class="math inline">\(\mathbf{w}^{(0)}\)</span> is its <span style="color: maroon;">gradient</span>:</p>
+<p><span class="math display">\[
+\frac{\partial \mathcal{J}(\mathbf{w})}{\partial \mathbf{w}}\bigg|_{\mathbf{w}=\mathbf{w}^{(0)}} \in \mathbb{R}^p
+\]</span></p>
+<div class="fragment">
+<p>So, we update <span class="math inline">\(\mathbf{w}\)</span> in the <strong>opposite</strong> direction of the gradient at <span class="math inline">\(\mathbf{w}^{(0)}\)</span>:</p>
+<p><span class="math display">\[
+\boxed{
+\mathbf w^{(1)}
+=
+\mathbf w^{(0)}
+-
+\alpha
+\frac{\partial \mathcal{J}(\mathbf{w})}{\partial \mathbf{w}}\bigg|_{\mathbf{w}=\mathbf{w}^{(0)}}
+}
+\]</span> for some <span class="math inline">\(\alpha &gt; 0\)</span>.</p>
+</div>
+<div class="fragment">
+<p>If <span class="math inline">\(\alpha\)</span> is chosen small, then <span class="math display">\[
+\mathcal{J}(\mathbf{w}^{(1)}) &lt; \mathcal{J}(\mathbf{w}^{(0)})
+\]</span> unless <span class="math inline">\(\frac{\partial \mathcal{J}(\mathbf{w})}{\partial \mathbf{w}}\)</span> at <span class="math inline">\(\mathbf{w}^{(0)}\)</span> is zero.</p>
+</div>
+</section>
+<section id="gradient-descent-coordinatewise-view" class="slide level2">
+<h2>Gradient Descent: Coordinatewise View</h2>
+<p>For iterations <span class="math inline">\(k=0,1,2,\ldots\)</span>, and for each <span class="math inline">\(j\in\{1,\ldots,p\}\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+w_j^{(k+1)}
+\leftarrow
+w_j^{(k)}
+-
+\alpha
+\left.
+\frac{\partial \mathcal J}{\partial w_j}
+\right|_{\mathbf w=\mathbf w^{(k)}}
+}
+\]</span></p>
+<p><br></p>
+<div class="fragment">
+<p>The <span style="color: maroon;"><strong>learning rate</strong></span> (or step size), <span class="math inline">\(\alpha\)</span>, controls the size of each update.</p>
+<ul>
+<li>larger <span class="math inline">\(\alpha\)</span>: parameters change more quickly;</li>
+<li>smaller <span class="math inline">\(\alpha\)</span>: parameters change more slowly.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Typical values may be small, such as <span class="math inline">\(0.01\)</span> or <span class="math inline">\(0.0001\)</span>, although the appropriate scale depends on the problem.</p>
+</div>
+</section>
+<section id="gradient-descent-for-ols" class="slide level2">
+<h2>Gradient Descent for OLS</h2>
+<p>For OLS,</p>
+<p><span class="math display">\[
+\mathcal J(\mathbf w)
+=
+\|\mathbf y-\mathbf X\mathbf w\|_2^2.
+\]</span></p>
+<div class="fragment">
+<p>Update rule in vector form at the <span class="math inline">\((k+1)\)</span>th iteration:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf{w}^{(k+1)}
+&amp;\leftarrow
+\mathbf{w}^{(k)}
+-
+\alpha
+\left.
+\frac{\partial \mathcal{J}}{\partial \mathbf{w}}
+\right|_{\mathbf{w}=\mathbf{w}^{(k)}} \\
+&amp;=
+\mathbf{w}^{(k)}
++
+2\alpha \mathbf{X}^{\top}
+\left(
+\mathbf{y}
+-
+\mathbf{X}\mathbf{w}^{(k)}
+\right).
+\end{aligned}
+\]</span></p>
+<p>Initialization: <span class="math inline">\(\mathbf{w}^{(0)}=0\)</span></p>
+</div>
+</section>
+<section id="gradient-descent-for-ridge" class="slide level2">
+<h2>Gradient Descent for Ridge</h2>
+<p>For ridge regression,</p>
+<p><span class="math display">\[
+\mathcal J(\mathbf w)
+=
+\|\mathbf y-\mathbf X\mathbf w\|_2^2
++
+\lambda\|\mathbf w\|_2^2.
+\]</span></p>
+<p><br></p>
+<p>Update rule in vector form at the <span class="math inline">\((k+1)\)</span>th iteration:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf{w}^{(k+1)}
+&amp;\leftarrow
+\mathbf{w}^{(k)}
+-
+\alpha
+\left.
+\frac{\partial \mathcal{J}}{\partial \mathbf{w}}
+\right|_{\mathbf{w}=\mathbf{w}^{(k)}} \\
+&amp;=
+\mathbf{w}^{(k)}
++
+2\alpha \mathbf{X}^{\top}
+\left(
+\mathbf{y}
+-
+\mathbf{X}\mathbf{w}^{(k)}
+\right)
+-
+2\alpha\lambda\mathbf{w}^{(k)}.
+\end{aligned}
+\]</span></p>
+<p>Initialization: <span class="math inline">\(\mathbf{w}^{(0)}=0\)</span></p>
+<p>The final term is the contribution from the ridge penalty and pulls the coefficients toward zero.</p>
+</section>
+<section id="what-about-the-lasso" class="slide level2">
+<h2>What About the Lasso?</h2>
+<p>For the lasso,</p>
+<p><span class="math display">\[
+\mathcal J(\mathbf w)
+=
+\|\mathbf y-\mathbf X\mathbf w\|_2^2
++
+\lambda\|\mathbf w\|_1.
+\]</span></p>
+<p>The difficulty is that</p>
+<p><span class="math display">\[
+\|\mathbf w\|_1
+=
+\sum_{j=1}^p |w_j|
+\]</span></p>
+<p>is <strong>not differentiable at</strong> <span class="math inline">\(w_j=0\)</span>.</p>
+<div class="fragment">
+<p>So ordinary gradient descent cannot be applied in exactly the same way at those points.</p>
+</div>
+</section>
+<section id="subgradients" class="slide level2">
+<h2>Subgradients</h2>
+<p>For convex functions that are not differentiable everywhere, we can use a <strong>subgradient</strong> at <span class="math inline">\(\mathbf{x}\)</span>, defined as:</p>
+<p><span class="math display">\[
+\partial \mathcal{J}(\mathbf{x})
+:=
+\left\{
+v :
+\mathcal{J}(\mathbf{y})
+\geq
+\mathcal{J}(\mathbf{x})
++
+(\mathbf{y}-\mathbf{x})^{\top}v,
+\quad
+\forall \mathbf{y}\in\Theta
+\right\}.
+\]</span></p>
+<p>For <span class="math inline">\(f(x)=|x|\)</span>,</p>
+<p><span class="math display">\[
+\partial f(x)
+=
+\begin{cases}
+1, &amp; x&gt;0,\\
+-1, &amp; x&lt;0,\\
+(-1,1), &amp; x=0.
+\end{cases}
+\]</span></p>
+<p>For <span class="math inline">\(f(\mathbf{x})=\|\mathbf x\|_1\)</span>,</p>
+<p><span class="math display">\[
+[\partial f(\mathbf{x})]_j
+=
+\begin{cases}
+1, &amp; x_j&gt;0,\\
+-1, &amp; x_j&lt;0,\\
+(-1,1), &amp; x_j=0.
+\end{cases}
+\]</span></p>
+<div class="fragment">
+<p>This gives us a generalized notion of “slope” even at the kink at zero.</p>
+</div>
+</section>
+<section id="subgradient-descent-for-the-lasso" class="slide level2">
+<h2>Subgradient Descent for the Lasso</h2>
+<p>For the Lasso,</p>
+<p><span class="math display">\[
+\mathcal J(\mathbf w)
+=
+\|\mathbf y-\mathbf X\mathbf w\|_2^2
++
+\lambda\|\mathbf w\|_1.
+\]</span></p>
+<p>Update rule in vector form at the (<span class="math inline">\(k+1\)</span>)th iteration:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf{w}^{(k+1)}
+&amp;\leftarrow
+\mathbf{w}^{(k)}
+-
+\alpha
+\left.
+\frac{\partial \mathcal{J}}{\partial \mathbf{w}}
+\right|_{\mathbf{w}=\mathbf{w}^{(k)}} \\
+&amp;=
+\mathbf{w}^{(k)}
++
+2\alpha \mathbf{X}^{\top}
+\left(
+\mathbf{y}
+-
+\mathbf{X}\mathbf{w}^{(k)}
+\right)
+-
+\left.
+\alpha \lambda \,
+\partial\left(\lVert \mathbf{w}\rVert_1\right)
+\right|_{\mathbf{w}^{(k)}}.
+\end{aligned}
+\]</span> Initialization: <span class="math inline">\(\mathbf{w}^{(0)}=0\)</span></p>
+</section>
+<section id="stopping-criteria" class="slide level2 scrollable">
+<h2>Stopping Criteria</h2>
+<p>Because gradient descent is iterative, we need a <strong>stopping criterion</strong>.</p>
+<p>We might stop when:</p>
+<ol type="1">
+<li>the objective value barely changes,</li>
+</ol>
+<p><span class="math display">\[
+\left|
+\mathcal J(\mathbf w^{(k+1)})
+-
+\mathcal J(\mathbf w^{(k)})
+\right|
+\le \varepsilon;
+\]</span></p>
+<div class="fragment">
+<ol start="2" type="1">
+<li>the parameters barely change,</li>
+</ol>
+<p><span class="math display">\[
+\|\mathbf w^{(k+1)}-\mathbf w^{(k)}\|_2
+\le \varepsilon;
+\]</span></p>
+</div>
+<div class="fragment">
+<ol start="3" type="1">
+<li>or we reach a maximum number of iterations, such as <span class="math inline">\(M=1000\)</span>.</li>
+</ol>
+</div>
+</section>
+<section id="when-do-we-expect-gradient-descent-to-work" class="slide level2">
+<h2>When Do We Expect Gradient Descent to Work?</h2>
+<p>Recall that we are trying to solve</p>
+<p><span class="math display">\[
+\widehat{\mathbf w}
+=
+\arg\min_{\mathbf w\in\Theta}
+\mathcal J(\mathbf w).
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Obviously, <span class="math inline">\(\mathcal J\)</span> should be differentiable.<br>
+</li>
+<li>If <span class="math inline">\(\mathcal J\)</span> is also <strong>convex</strong>, and <span class="math inline">\(\Theta\)</span> is a convex set, then gradient descent with a suitable choice of step size guarantees to find the optimal solution.</li>
+<li>In many cases, <span class="math inline">\(\Theta=\mathbb R^p\)</span>, which is convex.</li>
+</ul>
+</div>
+</section>
+<section id="convex-sets" class="slide level2">
+<h2>Convex Sets</h2>
+<p>A set <span class="math inline">\(S\)</span> is <strong>convex</strong> if for any <span class="math inline">\(\mathbf x_0,\mathbf x_1\in S\)</span>,</p>
+<p><span class="math display">\[
+(1-\lambda)\mathbf x_0+\lambda\mathbf x_1\in S
+\qquad
+\text{for every } 0\le\lambda\le 1.
+\]</span></p>
+<div class="fragment">
+<p>In words:</p>
+<blockquote>
+<p>If you draw a straight line between any two points in the set, the entire line segment stays inside the set.</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>The Euclidean space <span class="math inline">\(\mathbb R^p\)</span> is convex.</p>
+</div>
+</section>
+<section id="convex-functions" class="slide level2">
+<h2>Convex Functions</h2>
+<p>A function <span class="math inline">\(f\)</span> is <strong>convex</strong> if for any <span class="math inline">\(x_0,x_1\)</span> in its domain,</p>
+<p><span class="math display">\[
+f\left((1-\lambda)x_0+\lambda x_1\right)
+\le
+(1-\lambda)f(x_0)+\lambda f(x_1)
+\]</span></p>
+<p>for every <span class="math inline">\(\lambda\in[0,1]\)</span>.</p>
+<p><br></p>
+<div class="fragment">
+<p>Intuitively, a convex function is <strong>bowl-shaped</strong>.</p>
+</div>
+<p><br></p>
+<div class="fragment">
+<p><strong>Why do we care?</strong></p>
+<p>For a convex objective, every local minimum is also a global minimum.</p>
+</div>
+</section>
+<section id="how-can-we-tell-if-a-loss-is-convex" class="slide level2 scrollable">
+<h2>How Can We Tell if a Loss is Convex?</h2>
+<ol type="1">
+<li>We can verify the definition directly.</li>
+</ol>
+<p><br></p>
+<div class="fragment">
+<ol start="2" type="1">
+<li>If <span class="math inline">\(f\)</span> is twice differentiable and</li>
+</ol>
+<p><span class="math display">\[
+f''(x)\ge 0
+\]</span></p>
+<p>for all <span class="math inline">\(x\)</span>, then <span class="math inline">\(f\)</span> is convex.</p>
+</div>
+<div class="fragment">
+<p>For example, the least squares loss function <span class="math inline">\((y-t)^2\)</span> is convex as a function of <span class="math inline">\(t\)</span></p>
+</div>
+<div class="fragment">
+<p>Likewise, the loss function in logistic regression</p>
+<p><span class="math display">\[
+-yt+\log(1+e^t)
+\]</span></p>
+<p>is convex in <span class="math inline">\(t\)</span>.</p>
+</div>
+</section>
+<section id="how-can-we-tell-if-a-loss-is-convex-1" class="slide level2 scrollable">
+<h2>How Can We Tell if a Loss is Convex?</h2>
+<ol start="3" type="1">
+<li><strong>Linear transformations preserve convexity</strong> in many of the forms we use in statistical learning.</li>
+</ol>
+<p><br></p>
+<div class="fragment">
+<p>If <span class="math inline">\(f\)</span> is a convex function and <span class="math inline">\(g\)</span> is a linear function, then both <span class="math inline">\(f \circ g\)</span> and <span class="math inline">\(g \circ f\)</span> are convex.</p>
+<p>For example, the least squares loss <span class="math inline">\((y-\mathbf x^\top\mathbf w)^2\)</span> is convex as a function of <span class="math inline">\(\mathbf w\)</span>.</p>
+</div>
+<div class="fragment">
+<p>Likewise, the negative log-likelihood under logistic regression,</p>
+<p><span class="math display">\[
+-y\mathbf x^\top\mathbf w
++
+\log\left(1+e^{\mathbf x^\top\mathbf w}\right),
+\]</span></p>
+<p>is convex in <span class="math inline">\(\mathbf w\)</span>.</p>
+</div>
+<div class="fragment">
+<p>Therefore sums of these losses over observations are also convex.</p>
+</div>
+</section>
+<section id="why-gradient-descent-for-linear-regression" class="slide level2">
+<h2>Why Gradient Descent for Linear Regression?</h2>
+<p>The linear regression objective</p>
+<p><span class="math display">\[
+\sum_{i=1}^n
+(y_i-\mathbf x_i^\top\mathbf w)^2
+\]</span></p>
+<p>is convex.</p>
+<p>So why use gradient descent when a closed-form solution exists?</p>
+<div class="fragment">
+<p>When <span class="math inline">\(p\)</span> is large, directly computing</p>
+<p><span class="math display">\[
+(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf y
+\]</span></p>
+<p>may be expensive.</p>
+</div>
+<div class="fragment">
+<p>A gradient descent update can be computationally attractive because it avoids explicitly inverting a large matrix.</p>
+</div>
+</section>
+<section id="the-learning-rate-matters" class="slide level2">
+<h2>The Learning Rate Matters</h2>
+<p>The learning rate <span class="math inline">\(\alpha\)</span> is a <strong>hyperparameter</strong> that we need to tune. Its value can dramatically affect optimization.</p>
+
+<img data-src="images/Week4-LearningRate.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"><div class="fragment">
+<p>We often try several candidate learning rates and examine their optimization behaviour.</p>
+</div>
+</section>
+<section id="training-curves" class="slide level2">
+<h2>Training Curves</h2>
+<p>A useful diagnostic is to look at the <span style="color: maroon;"><strong>training cost</strong></span>: plot the training cost as a function of iteration.</p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="fragment">
+<p>Training curves can help identify:</p>
+<ul>
+<li>very slow convergence;</li>
+<li>unstable updates;</li>
+<li>a learning rate that may be too small or too large.</li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>Important</strong>: the training cost could be used to check whether the optimization problem reaches certain convergence. But:</p>
+<ul>
+<li>It does not tell whether we reach the global minimum or not</li>
+<li>It does not tell us anything on the performance of the fitted model</li>
+</ul>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/Week4-TrainingCost.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="batch-gradient-descent" class="slide level2">
+<h2>Batch Gradient Descent</h2>
+<p>Recall for OLS that:</p>
+<p><span class="math display">\[
+\widehat{\mathbf w}^{(k+1)}
+=
+\widehat{\mathbf w}^{(k)}
++
+\alpha
+\sum_{i=1}^n
+\left[
+y_i-\mathbf x_i^\top\widehat{\mathbf w}^{(k)}
+\right]\mathbf x_i.
+\]</span> <br></p>
+<div class="fragment">
+<p>Computing the gradient requires summing over <strong>all</strong> of the training examples, which can be done via matrix / vector operations.</p>
+<p><br></p>
+<p>The fact that it uses all training samples is known as <span style="color: maroon;"><strong>batch training</strong></span>.</p>
+</div>
+</section>
+<section id="stochastic-gradient-descent" class="slide level2 scrollable">
+<h2>Stochastic Gradient Descent</h2>
+<p>Batch gradient descent can be expensive when <span class="math inline">\(n\)</span> is extremely large.</p>
+<p><span style="color: maroon;"><strong>Stochastic gradient descent (SGD)</strong></span> uses only one randomly selected training example for each update.</p>
+<p><br></p>
+<div class="fragment">
+<p>At iteration <span class="math inline">\(k\)</span>:</p>
+<ol type="1">
+<li>choose <span class="math inline">\(i\in\{1,\ldots,n\}\)</span> at random;</li>
+<li>update using only observation <span class="math inline">\(i\)</span>.</li>
+</ol>
+</div>
+<div class="fragment">
+<p>For OLS,</p>
+<p><span class="math display">\[
+\boxed{
+\widehat{\mathbf w}^{(k+1)}
+=
+\widehat{\mathbf w}^{(k)}
++
+\alpha
+\left[
+y_i-\mathbf x_i^\top\widehat{\mathbf w}^{(k)}
+\right]\mathbf x_i
+}
+\]</span></p>
+</div>
+</section>
+<section id="why-use-sgd" class="slide level2">
+<h2>Why Use SGD?</h2>
+<p><strong>Pros</strong></p>
+<ul>
+<li>Computational cost of each SGD update is independent of <span class="math inline">\(n\)</span></li>
+<li>SGD can make significant progress before even seeing all the data!</li>
+<li>The gradients between SGD and GD have the same expectation for i.i.d. data.</li>
+</ul>
+<div class="fragment">
+<p><strong>Cons</strong></p>
+<ul>
+<li>We are using only a single training example to estimate the gradient, so the variance in the estimate may be high.</li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>Compromise Approach</strong></p>
+<ul>
+<li>compute the gradients on a randomly chosen medium-sized set of training examples <span class="math inline">\(\mathcal{M} \subset \{1, ..., n\}\)</span>, called a <span style="color: maroon;"><strong>mini-batch</strong></span></li>
+<li>Stochastic gradients computed on larger mini-batches have smaller variance.</li>
+<li>The mini-batch size <span class="math inline">\(|\mathcal{M}|\)</span> is a hyperparameter that needs to be set</li>
+</ul>
+</div>
+</section>
+<section id="stochastic-gradient-descent-1" class="slide level2">
+<h2>Stochastic Gradient Descent</h2>
+<ul>
+<li>Batch gradient descent moves directly downhill</li>
+<li>SGD takes steps in a noisy direction, but moves downhill on average</li>
+</ul>
+
+<img data-src="images/Week4-GDvsSGD.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"></section>
+<section id="learning-rates-in-sgd" class="slide level2">
+<h2>Learning Rates in SGD</h2>
+<p>With stochastic optimization, the learning rate also controls the size of the <strong>fluctuations</strong> caused by noisy gradient estimates.</p>
+
+<img data-src="images/Week4-SGDLearningRate.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"><div class="fragment">
+<p>Typical strategy</p>
+<ul>
+<li>Use a large learning rate early in training so you can get close to the optimum</li>
+<li>Gradually decay the learning rate to reduce the fluctuations</li>
+</ul>
+</div>
+</section>
+<section id="summary-1" class="slide level2">
+<h2>Summary</h2>
+<p>Gradient descent gives us an iterative way to solve optimization problems.</p>
+<p>The basic recipe is:</p>
+<p><span class="math display">\[
+\boxed{
+\text{initialize}
+\;\longrightarrow\;
+\text{compute gradient}
+\;\longrightarrow\;
+\text{step downhill}
+\;\longrightarrow\;
+\text{repeat}
+}
+\]</span></p>
+<ul>
+<li>the <strong>gradient</strong> tells us the direction of steepest increase;</li>
+<li>the <strong>negative gradient</strong> points downhill;</li>
+<li>the <strong>learning rate</strong> determines the step size;</li>
+<li>convexity helps guarantee that we are moving toward a global optimum;</li>
+<li>batch, stochastic, and mini-batch gradient descent trade off computation and noise.</li>
+</ul>
+<p><strong>Next Week:</strong> Moving Beyond Linearity and Introduction to Classification</p>
+<p><strong>Announcements:</strong> Tutorial Quiz 1 will be on Monday and will cover the first two weeks of lecture (this week not included)</p>
 
 
-<script type="webr-data">
-eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJodHRwczovL3dlYnIuci13YXNtLm9yZy92MC41LjQvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsiZXZhbHVhdGUiLCJrbml0ciIsImh0bWx0b29scyIsImRwbHlyIiwiaW5mZXIiLCJnZ3Bsb3QyIl0sInJlcG9zIjpbXX0sInJlbmRlcl9kZiI6ImRlZmF1bHQifQ==
-</script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC02IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV82O1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItNiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzYgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici02LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItNi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV82ID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl82LCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtNSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfNTtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl81ID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItNS1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTUtY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfNSA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfNSwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTQiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzQ7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici00IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfNCA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTQtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici00LWNvbnRlbnRzYCB9LCBibG9jay5hdHRyKTtcbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl93ZWJyX3ZhbHVlXzQgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzQsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0zIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV8zO1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItMyIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzMgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici0zLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItMy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8zID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl8zLCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtMiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMjtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTIiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl8yID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMi1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTItY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfMiA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMiwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzE7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfMSA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTEtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xLWNvbnRlbnRzYCB9LCBibG9jay5hdHRyKTtcbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl93ZWJyX3ZhbHVlXzEgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXByZWx1ZGUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ3ZWJST2pzID0ge1xuICBjb25zdCB7IFdlYlIsIENoYW5uZWxUeXBlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lLldlYlI7XG4gIGNvbnN0IHtcbiAgICBXZWJSRXZhbHVhdG9yLFxuICAgIFdlYlJFbnZpcm9ubWVudE1hbmFnZXIsXG4gICAgc2V0dXBSLFxuICAgIGI2NERlY29kZSxcbiAgICBjb2xsYXBzZVBhdGhcbiAgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG5cbiAgY29uc3Qgc3RhdHVzQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLXN0YXR1c1wiKTtcbiAgY29uc3QgaW5kaWNhdG9yQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaW5kaWNhdG9yQ29udGFpbmVyLmNsYXNzTGlzdC5yZW1vdmUoXCJkLW5vbmVcIik7XG5cbiAgbGV0IHN0YXR1c1RleHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpXG4gIHN0YXR1c1RleHQuY2xhc3NMaXN0ID0gXCJleGVyY2lzZS1sb2FkaW5nLWRldGFpbHNcIjtcbiAgc3RhdHVzVGV4dCA9IHN0YXR1c0NvbnRhaW5lci5hcHBlbmRDaGlsZChzdGF0dXNUZXh0KTtcbiAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbml0aWFsaXNlYDtcblxuICAvLyBIb2lzdCBpbmRpY2F0b3Igb3V0IGZyb20gZmluYWwgc2xpZGUgd2hlbiBydW5uaW5nIHVuZGVyIHJldmVhbFxuICBjb25zdCByZXZlYWxTdGF0dXMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCAuZXhlcmNpc2UtbG9hZGluZy1pbmRpY2F0b3JcIik7XG4gIGlmIChyZXZlYWxTdGF0dXMpIHtcbiAgICByZXZlYWxTdGF0dXMucmVtb3ZlKCk7XG4gICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIi5yZXZlYWwgPiAuc2xpZGVzXCIpLmFwcGVuZENoaWxkKHJldmVhbFN0YXR1cyk7XG4gIH1cblxuICAvLyBNYWtlIGFueSByZXZlYWwgc2xpZGVzIHdpdGggbGl2ZSBjZWxscyBzY3JvbGxhYmxlXG4gIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoXCIucmV2ZWFsIC5leGVyY2lzZS1jZWxsXCIpLmZvckVhY2goKGVsKSA9PiB7XG4gICAgZWwuY2xvc2VzdCgnc2VjdGlvbi5zbGlkZScpLmNsYXNzTGlzdC5hZGQoXCJzY3JvbGxhYmxlXCIpO1xuICB9KVxuXG4gIC8vIHdlYlIgc3VwcGxlbWVudGFsIGRhdGEgYW5kIG9wdGlvbnNcbiAgY29uc3QgZGF0YUNvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici1kYXRhXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZGF0YSA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKGRhdGFDb250ZW50KSk7XG5cbiAgLy8gR3JhYiBsaXN0IG9mIHJlc291cmNlcyB0byBiZSBkb3dubG9hZGVkXG4gIGNvbnN0IGZpbGVzQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ2ZnMtZmlsZVxcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGZpbGVzID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZmlsZXNDb250ZW50KSk7XG5cbiAgLy8gVXNlIFBvc3RNZXNzYWdlIGNoYW5uZWwgZm9yIGFzeW5jIGNvbW11bmljYXRpb25cbiAgLy8gV2UgZG8gbm90IGV4cGVjdCB0byB0YWtlIG5lc3RlZCBwcm9tcHQgaW5wdXQgaW4gUXVhcnRvIExpdmUgY2VsbHNcbiAgZGF0YS5vcHRpb25zLmNoYW5uZWxUeXBlID0gQ2hhbm5lbFR5cGUuUG9zdE1lc3NhZ2U7XG5cbiAgLy8gSW5pdGlhbGlzZSB3ZWJSIGFuZCBzZXR1cCBmb3IgUiBjb2RlIGV2YWx1YXRpb25cbiAgbGV0IHdlYlJQcm9taXNlID0gKGFzeW5jICh3ZWJSKSA9PiB7XG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyB3ZWJSYDtcbiAgICBhd2FpdCB3ZWJSLmluaXQoKTtcblxuICAgIC8vIEluc3RhbGwgcHJvdmlkZWQgbGlzdCBvZiBwYWNrYWdlc1xuICAgIC8vIEVuc3VyZSB3ZWJSIGRlZmF1bHQgcmVwbyBpcyBpbmNsdWRlZFxuICAgIGRhdGEucGFja2FnZXMucmVwb3MucHVzaChcImh0dHBzOi8vcmVwby5yLXdhc20ub3JnXCIpXG4gICAgYXdhaXQgZGF0YS5wYWNrYWdlcy5wa2dzLm1hcCgocGtnKSA9PiAoKSA9PiB7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHBhY2thZ2U6ICR7cGtnfWA7XG4gICAgICByZXR1cm4gd2ViUi5ldmFsUlZvaWQoYFxuICAgICAgICB3ZWJyOjppbnN0YWxsKHBrZywgcmVwb3MgPSByZXBvcylcbiAgICAgICAgbGlicmFyeShwa2csIGNoYXJhY3Rlci5vbmx5ID0gVFJVRSlcbiAgICAgIGAsIHsgZW52OiB7XG4gICAgICAgIHBrZzogcGtnLFxuICAgICAgICByZXBvczogZGF0YS5wYWNrYWdlcy5yZXBvcyxcbiAgICAgIH19KTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcblxuICAgIC8vIERvd25sb2FkIGFuZCBpbnN0YWxsIHJlc291cmNlc1xuICAgIGF3YWl0IGZpbGVzLm1hcCgoZmlsZSkgPT4gYXN5bmMgKCkgPT4ge1xuICAgICAgY29uc3QgbmFtZSA9IGZpbGUuc3Vic3RyaW5nKGZpbGUubGFzdEluZGV4T2YoJy8nKSArIDEpO1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyByZXNvdXJjZTogJHtuYW1lfWA7XG4gICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKGZpbGUpO1xuICAgICAgaWYgKCFyZXNwb25zZS5vaykge1xuICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYENhbid0IGRvd25sb2FkIFxcYCR7ZmlsZX1cXGAuIEVycm9yICR7cmVzcG9uc2Uuc3RhdHVzfTogXCIke3Jlc3BvbnNlLnN0YXR1c1RleHR9XCIuYCk7XG4gICAgICB9XG4gICAgICBjb25zdCBkYXRhID0gYXdhaXQgcmVzcG9uc2UuYXJyYXlCdWZmZXIoKTtcblxuICAgICAgLy8gU3RvcmUgVVJMcyBpbiB0aGUgY3dkIHdpdGhvdXQgYW55IHN1YmRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGlmIChmaWxlLmluY2x1ZGVzKFwiOi8vXCIpKSB7XG4gICAgICAgIGZpbGUgPSBuYW1lO1xuICAgICAgfVxuXG4gICAgICAvLyBDb2xsYXBzZSBoaWdoZXIgZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgZmlsZSA9IGNvbGxhcHNlUGF0aChmaWxlKTtcblxuICAgICAgLy8gQ3JlYXRlIGRpcmVjdG9yeSB0cmVlLCBpZ25vcmluZyBcImRpcmVjdG9yeSBleGlzdHNcIiBWRlMgZXJyb3JzXG4gICAgICBjb25zdCBwYXJ0cyA9IGZpbGUuc3BsaXQoJy8nKS5zbGljZSgwLCAtMSk7XG4gICAgICBsZXQgcGF0aCA9ICcnO1xuICAgICAgd2hpbGUgKHBhcnRzLmxlbmd0aCA+IDApIHtcbiAgICAgICAgcGF0aCArPSBwYXJ0cy5zaGlmdCgpICsgJy8nO1xuICAgICAgICBjb25zdCBhbmFseXNpcyA9IGF3YWl0IHdlYlIuRlMuYW5hbHl6ZVBhdGgocGF0aCk7XG4gICAgICAgIGlmICghYW5hbHlzaXMuZXhpc3RzKSB7XG4gICAgICAgICAgdHJ5IHtcbiAgICAgICAgICAgIGF3YWl0IHdlYlIuRlMubWtkaXIocGF0aCk7XG4gICAgICAgICAgfSBjYXRjaCAoZSkge1xuICAgICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBGaWxlc3lzdGVtIEVycm9yOiBcIiR7ZS5tZXNzYWdlfVwiLmApO1xuICAgICAgICAgIH1cbiAgICAgICAgfVxuICAgICAgfVxuXG4gICAgICAvLyBXcml0ZSB0aGlzIGZpbGUgdG8gdGhlIFZGU1xuICAgICAgcmV0dXJuIGF3YWl0IHdlYlIuRlMud3JpdGVGaWxlKGZpbGUsIG5ldyBVaW50OEFycmF5KGRhdGEpKTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgSW5zdGFsbGluZyB3ZWJSIHNoaW1zYDtcbiAgICBhd2FpdCB3ZWJSLmV2YWxSVm9pZChgd2Vicjo6c2hpbV9pbnN0YWxsKClgKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgV2ViUiBlbnZpcm9ubWVudCBzZXR1cGA7XG4gICAgYXdhaXQgc2V0dXBSKHdlYlIsIGRhdGEpO1xuXG4gICAgc3RhdHVzVGV4dC5yZW1vdmUoKTtcbiAgICBpZiAoc3RhdHVzQ29udGFpbmVyLmNoaWxkcmVuLmxlbmd0aCA9PSAwKSB7XG4gICAgICBzdGF0dXNDb250YWluZXIucGFyZW50Tm9kZS5yZW1vdmUoKTtcbiAgICB9XG4gICAgcmV0dXJuIHdlYlI7XG4gIH0pKG5ldyBXZWJSKGRhdGEub3B0aW9ucykpO1xuXG4gIC8vIEtlZXAgdHJhY2sgb2YgaW5pdGlhbCBPSlMgYmxvY2sgcmVuZGVyXG4gIGNvbnN0IHJlbmRlcmVkT2pzID0ge307XG5cbiAgY29uc3QgcHJvY2VzcyA9IGFzeW5jIChjb250ZXh0LCBpbnB1dHMpID0+IHtcbiAgICBjb25zdCB3ZWJSID0gYXdhaXQgd2ViUlByb21pc2U7XG4gICAgY29uc3QgZXZhbHVhdG9yID0gbmV3IFdlYlJFdmFsdWF0b3Iod2ViUiwgY29udGV4dClcbiAgICBhd2FpdCBldmFsdWF0b3IucHJvY2VzcyhpbnB1dHMpO1xuICAgIHJldHVybiBldmFsdWF0b3IuY29udGFpbmVyO1xuICB9XG5cbiAgcmV0dXJuIHtcbiAgICBwcm9jZXNzLFxuICAgIHdlYlJQcm9taXNlLFxuICAgIHJlbmRlcmVkT2pzLFxuICB9O1xufVxuIn1dfQ==
+eyJjb250ZW50cyI6W119
 </script>
 <div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
 <div id="exercise-loading-status" class="d-flex gap-2">

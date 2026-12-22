@@ -11,9 +11,8 @@ format:
 
 ## Review from Last Week: True or False
 
-:::{.fragment} 
-
-In an unsupervised learning problem, we have the data but not the labels. 
+::: fragment
+In an unsupervised learning problem, we have the data but not the labels.
 
 ```{=html}
 <textarea class="annotation-box"
@@ -21,8 +20,7 @@ In an unsupervised learning problem, we have the data but not the labels.
 ```
 :::
 
-:::{.fragment} 
-
+::: fragment
 I fit a model to predict the number of reels someone watches in a day using 30 variables. This is an example of a supervised learning problem.
 
 ```{=html}
@@ -31,8 +29,7 @@ I fit a model to predict the number of reels someone watches in a day using 30 v
 ```
 :::
 
-:::{.fragment} 
-
+::: fragment
 If a model has a low training MSE, it will also have a low test MSE.
 
 ```{=html}
@@ -43,7 +40,6 @@ If a model has a low training MSE, it will also have a low test MSE.
 
 ## Review from Last Week: True or False
 
-
 If we want a model with low bias and variance, we simply need a highly complex model.
 
 ```{=html}
@@ -51,8 +47,7 @@ If we want a model with low bias and variance, we simply need a highly complex m
           placeholder="Type notes here..."></textarea>
 ```
 
-:::{.fragment} 
-
+::: fragment
 Consider a linear model that has five predictors, and another that has the same five but then an additional predictor (six total). Model 2 will have a lower training MSE.
 
 ```{=html}
@@ -61,8 +56,7 @@ Consider a linear model that has five predictors, and another that has the same 
 ```
 :::
 
-:::{.fragment} 
-
+::: fragment
 Consider the same scenario as above. Model 2 will have a lower training MSE.
 
 ```{=html}
@@ -70,15 +64,16 @@ Consider the same scenario as above. Model 2 will have a lower training MSE.
           placeholder="Type notes here..."></textarea>
 ```
 :::
+
 ## Learning Outcomes for This Week
 
 By the end of this week, you will be able to...
 
-+ Explain and apply ordinary least squares (OLS) for fitting a linear regression model and interpret the resulting coefficient estimates.
-+ Explain the need for model assessment and selection, including the distinction between training error and expected test error.
-+ Apply validation-set, leave-one-out, and $k$-fold cross-validation to estimate test error and compare competing models.
-+ Compare common model-selection criteria, including Mallows' $C_p$, adjusted $R^2$, AIC, and BIC.
-+ Describe and compare subset-selection methods, including best subset, forward stepwise, and backward stepwise selection, and discuss their computational trade-offs.
+- Explain and apply ordinary least squares (OLS) for fitting a linear regression model and interpret the resulting coefficient estimates.
+- Explain the need for model assessment and selection, including the distinction between training error and expected test error.
+- Apply validation-set, leave-one-out, and $k$-fold cross-validation to estimate test error and compare competing models.
+- Compare common model-selection criteria, including Mallows' $C_p$, adjusted $R^2$, AIC, and BIC.
+- Describe and compare subset-selection methods, including best subset, forward stepwise, and backward stepwise selection, and discuss their computational trade-offs.
 
 # Linear Regression: A Review
 
@@ -91,13 +86,9 @@ Despite the decreasing rates in cigarette smoking, COPD continues to be a proble
 ::: fragment
 We wish to:
 
+(1) Better understand the features that are associated with COPD, and
 
-
-  (1) Better understand the features that are associated with COPD, and
-
-
-
-  (2) Predict COPD in new patients.
+(2) Predict COPD in new patients.
 :::
 
 :::: fragment

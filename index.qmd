@@ -21,7 +21,7 @@ I hope this course leaves you with a strong foundation in statistical methods fo
 
 ## Announcements
 
--   The [Syllabus](STA314-Syllabus.pdf) is available.
+-   The [Syllabus](STA314W27___Syllabus (1).pdf) is available.
 
 -   Announcements will be through [Quercus](https://q.utoronto.ca/courses/462997) and here, on the course website.
 

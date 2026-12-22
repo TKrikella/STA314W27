@@ -1,5 +1,5 @@
 ---
-title: "Shrinkage"
+title: "Shrinkage and Gradient Descent"
 subtitle: "Week 3"
 
 format: 
@@ -9,50 +9,67 @@ format:
 
 {{< include /_extensions/r-wasm/live/_knitr.qmd >}}
 
-## Review from Last Week
+## Review 
 
-To assess models and aid with model selection, we can use the following approaches:
+Suppose the true relationship between a response $Y$ and predictors $X_1, X_2, X_3$ is given by
 
-**Data Splitting**
+$$Y = X_2 + X_3^2$$
+We fit the following two models using OLS on the same training set 
 
-- one-time split (unstable)
-- multiple splits (much better, but can be computationally expensive depending on the problem)
-  - $k$-Fold cross validation!
+$$\begin{aligned}
+(\text{Model 1}):\quad &Y\sim X_2+X_3^2,\\
+(\text{Model 2}):\quad &Y\sim X_1+X_2+X_3+X_1^2+X_2^2+X_3^2.
+\end{aligned}$$
 
-**Training Error Adjustment**
+We can construct an estimate of the regression function, denoted by $\hat{f}_i, i \in \{1,2\}.$ 
 
-- we discussed four different criterion
-- we need distributional information so we are limited to only using parametric methods
+(a) Compare the squared bias of $\hat{f}_1$ and $\hat{f}_2$.
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 
-## Review from Last Week
+(b) Compare the variance of $\hat{f}_1$ and $\hat{f}_2$.
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 
-**Best subset selection**
+## Review 
 
-- Searches across all $2^p$ possible models.
-- Can find the best model of each size, but quickly becomes computationally expensive.
+Suppose the true relationship between a response $Y$ and predictors $X_1, X_2, X_3$ is given by
 
-**Stepwise subset selection**
+$$Y = X_2 + X_3^2$$
+We fit the following two models using OLS on the same training set 
 
-- Forward or backward stepwise selection is more computationally affordable.
-- These are greedy procedures, so they may miss a better model.
+$$\begin{aligned}
+(\text{Model 1}):\quad &Y\sim X_2+X_3^2,\\
+(\text{Model 2}):\quad &Y\sim X_1+X_2+X_3+X_1^2+X_2^2+X_3^2.
+\end{aligned}$$
 
-<br>
+We can construct an estimate of the regression function, denoted by $\hat{f}_i, i \in \{1,2\}.$ 
 
-::: fragment
-Can we obtain a simpler, more stable model without searching over subsets?
+(c) Compare the test MSE of $\hat{f}_1$ and $\hat{f}_2$.
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 
-[**Yes: shrinkage methods.**]{style="color: maroon;"}
-:::
+(d) Compare the training MSE of $\hat{f}_1$ and $\hat{f}_2$.
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+```
 
 ## Learning Outcomes
 
 By the end of this week, you should be able to:
 
-- Explain how shrinkage trades a small increase in bias for a reduction in variance.
-- Formulate ridge and lasso regression as penalized least-squares problems.
-- Compare the effects of the $\ell_1$ and $\ell_2$ penalties on coefficient estimates.
-- Explain why the lasso can perform variable selection while ridge regression cannot.
-- Use cross-validation to select a regularization parameter.
++ Explain how shrinkage trades a small increase in bias for a reduction in variance.
++ Formulate ridge and lasso regression as penalized least-squares problems.
++ Compare the effects of the $\ell_1$ and $\ell_2$ penalties on coefficient estimates.
++ Explain why the lasso can perform variable selection while ridge regression cannot.
++ Use cross-validation to select a regularization parameter.
 
 # Shrinkage Methods {.center .text-center}
 
@@ -632,11 +649,15 @@ The loss and penalty can be adapted to many other modelling settings.
 
 - we covered model selection for a **linear model**, these are alternatives to OLS
 
+<br> 
+
 - subset selection
 
   - best, forward, backwards
   - best can become VERY computationally intensive
   - forward/backwards are greedy procedures that may not select the best model
+
+<br> 
 
 - shrinkage/regularization
 
@@ -644,159 +665,863 @@ The loss and penalty can be adapted to many other modelling settings.
   - ridge regression shrinks the coefficients towards 0, but it is not a variable selection technique
   - lasso acts as both a shrinkage and variable selection method
 
-# Model Selection Cumulative Example
+## Knowledge Check 
 
-## Example
-
-We gave a simple motivating example last week where we compared two linear models
-
-- one of which included one feature
-- the other included two features
-
-Now, what we want to do is fit a model but [**decide which features should be included for the best fit**]{style="color: maroon;"}.
-
-<br>
-
-We will be using the Hitters dataset from the ISLR2 package (the package corresponding to our textbook).
-
-We want to answer the following question:
-
-**Which variables should we include in the model to predict a baseball player's salary?**
-
-## Example
-
-```{webr}
-
-data(Hitters) # from the ISLR2 package 
-
-# Remove observations with missing Salary 
-Hitters <- na.omit(Hitters) 
-
-dim(Hitters)
-names(Hitters)
-
-```
-
-**Before we start the example, just be looking at the dataset what model selection techniques might you consider? Subset selection vs. Shrinkage? Then which methods between those might be better than others? What other questions would you have before you made a decision on a technique to use?**
-
-## Example
-
-We are going to try two methods and see what happens.
-
-We start with **Subset Selection**, and here, we will do **forward stepwise selection**
-
-```{webr}
-forward_fit <- regsubsets(
-  Salary ~ ., # by just putting a ., I am specifying that I want to consider all features
-  data = Hitters,
-  nvmax = 19,
-  method = "forward"
-) # regsubsets is the function to do subset selection from the `leaps` package
-  # we specify that we want to do forward selection by putting "forward"
-
-forward_summary <- summary(forward_fit) 
-
-which.min(forward_summary$bic) # which model has the lowest BIC
-```
-
-## Example
-
-We used the BIC as our training error adjustment, what are some other methods we could have used? When does it make sense to use BIC?
-
+True or False: When fitting a ridge regression, the coefficients will decrease monotonically. 
 ```{=html}
 <textarea class="annotation-box"
           placeholder="Type notes here..."></textarea>
-```
+``` 
 
-::: fragment
-Our optimal model via best subset selection has the following coefficient estimates:
+:::{.fragment} 
+I have a dataset of size $n=1000$ and $p=1500$ predictors, each representing a specific gene, and I want to use this as training data to predict early onset dementia in women. I also want to understand how each gene influences the response. What model should I fit? 
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+``` 
+::: 
 
-```{webr}
-coef(forward_fit, which.min(forward_summary$bic))
-```
+:::{.fragment}
+True or False: A ridge regression model has the same bias but lower variance compared to a linear model fit with OLS.
+```{=html}
+<textarea class="annotation-box"
+          placeholder="Type notes here..."></textarea>
+``` 
 :::
-
-## Example
-
-What do we know about forward stepwise selection?
-
-```{=html}
-<textarea class="annotation-box"
-          placeholder="Type notes here..."></textarea>
-```
-
-## Example
-
-The **Lasso** is another way to do variable selection.
-
-We can use the glmnet package to apply the Lasso and answer our question.
-
-```{webr}
-# we use the function glmnet() from the glmnet package 
-# However, this function/package requires a specific form of the data
-
-x <- model.matrix(Salary ~ ., Hitters)[, -1]
-y <- Hitters$Salary
-
-lasso_fit <- glmnet(
-  x,
-  y,
-  alpha = 1 # recall elastic net
-)
-
-plot(lasso_fit)
-```
-
-## Example
-
-So.. how do we choose $\lambda$?
-
-We will use cross validation to compare error across the lasso using a grid of $\lambda$ values.
-
-We can specify this grid ourselves, or use the default in the cv.glmnet() function (which we will do).
-
-```{webr}
-set.seed(314) 
-
-cv_lasso <- cv.glmnet(
-  x,
-  y,
-  alpha = 1
-)
-
-cv_lasso$lambda.min # value of lambda which minimizes the CV error
-```
-
-## Example
-
-The resulting coefficients are:
-
-```{webr}
-coef(cv_lasso, s = "lambda.min")
-```
-
-## Example
-
-Now, we have two different models. They chose a different number of predictors to include, with different coefficients.
-
-<br>
-
-Can we compare these directly? Which one is better? What steps can I take to determine the better model?
-
-```{=html}
-<textarea class="annotation-box"
-          placeholder="Type notes here..."></textarea>
-```
 
 ## Summary
 
-- Regularization shrinks coefficient estimates to reduce variance and may improve test error.
-- Ridge uses an $\ell_2$ penalty and usually retains every predictor.
-- The lasso uses an $\ell_1$ penalty and can set coefficients exactly to zero.
-- Neither method always predicts better; performance depends on the underlying signal.
-- Cross-validation is used to select the tuning parameter $\lambda$.
-- Penalized optimization extends far beyond linear regression.
++ Regularization shrinks coefficient estimates to reduce variance and may improve test error.
++ Ridge uses an $\ell_2$ penalty and usually retains every predictor.
++ The lasso uses an $\ell_1$ penalty and can set coefficients exactly to zero.
++ Neither method always predicts better; performance depends on the underlying signal.
++ Cross-validation is used to select the tuning parameter $\lambda$.
++ Penalized optimization extends far beyond linear regression. 
 
-**Next Week:** Moving Beyond Linearity
 
-**Assignment:** Available on course website, due October 7th
+## Objective Functions
+
+So far, we have defined our regression estimates by asking them to **minimize an objective function**.
+
+::: fragment
+For ordinary least squares:
+
+$$
+\min_{\boldsymbol{\beta}}
+\sum_{i=1}^n
+\left(y_i-\beta_0-\sum_{j=1}^p x_{ij}\beta_j\right)^2
+$$
+:::
+
+::: fragment
+For ridge regression:
+
+$$
+\min_{\boldsymbol{\beta}}
+\left\{
+\sum_{i=1}^n
+\left(y_i-\beta_0-\sum_{j=1}^p x_{ij}\beta_j\right)^2
++
+\lambda\sum_{j=1}^p \beta_j^2
+\right\}
+$$
+:::
+
+::: fragment
+For the Lasso:
+
+$$
+\min_{\boldsymbol{\beta}}
+\left\{
+\sum_{i=1}^n
+\left(y_i-\beta_0-\sum_{j=1}^p x_{ij}\beta_j\right)^2
++
+\lambda\sum_{j=1}^p |\beta_j|
+\right\}
+$$
+:::
+
+## A General Minimization Problem
+
+Suppose we want to solve
+
+$$
+\widehat{\mathbf w}
+=
+\arg\min_{\mathbf w\in\Theta}
+\mathcal J(\mathbf w;\mathcal D^{\text{train}})
+:=
+\arg\min_{\mathbf w\in\Theta}
+\mathcal J(\mathbf w).
+$$
+
+where
+
+- $\mathcal J(\mathbf w)$ is a differentiable function in $\mathbf w=(w_1,\ldots,w_p)$;
+- $\Theta$ is the parameter space for $\mathbf w$, typically a subset of $\mathbb R^p$.
+
+::: fragment
+The optimal solution, if it exists in the interior, must occur at a **critical point** i.e. point to which the derivative is zero (partial derivatives to zero for multi-dimensional parameter)
+:::
+
+## Finding the Optimal Solution
+
+A **partial derivative** measures how a multivariable function changes with respect to one argument while holding the others fixed.
+
+For example,
+
+$$
+\frac{\partial}{\partial w_1}\mathcal J(w_1,w_2)
+=
+\lim_{h\to 0}
+\frac{
+\mathcal J(w_1+h,w_2)-\mathcal J(w_1,w_2)
+}{h}.
+$$
+
+::: fragment
+The minimum must occur at a point where the partial derivatives are zero
+
+$$
+\nabla \mathcal J(\mathbf w)
+=
+\begin{bmatrix}
+\frac{\partial \mathcal J}{\partial w_1}\\
+\vdots\\
+\frac{\partial \mathcal J}{\partial w_p}
+\end{bmatrix}
+=
+\mathbf 0.
+$$
+:::
+
+::: fragment
+This implies a system of equations, which we can solve analytically in some scenarios.
+
+We may also use optimization techniques that iteratively get us closer to the solution.
+:::
+
+## Direct Solution: OLS
+
+For ordinary least squares,
+
+$$
+\widehat{\mathbf w}
+=
+\arg\min_{\mathbf w\in\mathbb R^p}
+\mathcal J(\mathbf w)
+=
+\arg\min_{\mathbf w\in\mathbb R^p}
+\|\mathbf y-\mathbf X\mathbf w\|_2^2.
+$$
+
+The partial derivatives w.r.t $\mathbf{w}$ are
+
+$$
+\frac{\partial \mathcal J}{\partial \mathbf w}
+=
+-2\mathbf X^\top(\mathbf y-\mathbf X\mathbf w).
+$$
+
+(If not familiar with multi-dimensional derivatives, calculate $\frac{\partial \mathcal{J}}{\partial w_j}$ and stack them together)
+
+::: fragment
+Setting this equal to zero gives
+
+$$
+\mathbf X^\top\mathbf X\widehat{\mathbf w}
+=
+\mathbf X^\top\mathbf y,
+$$
+
+so, when the inverse exists:
+
+$$
+\boxed{
+\widehat{\mathbf w}
+=
+(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf y
+}
+$$
+:::
+
+## Direct Solution: Ridge
+
+For ridge regression,
+
+$$
+\widehat{\mathbf w}^{\,R}_\lambda
+=
+\arg\min_{\mathbf w\in\mathbb R^p}
+\left\{
+\|\mathbf y-\mathbf X\mathbf w\|_2^2
++
+\lambda\|\mathbf w\|_2^2
+\right\}.
+$$
+
+The partial derivatives w.r.t $\mathbf{w}$ are
+
+$$
+\frac{\partial \mathcal J}{\partial \mathbf w}
+=
+-2\mathbf X^\top(\mathbf y-\mathbf X\mathbf w)
++
+2\lambda\mathbf w.
+$$
+
+::: fragment
+Setting this equal to zero gives
+
+$$
+(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)
+\widehat{\mathbf w}^{\,R}_\lambda
+=
+\mathbf X^\top\mathbf y,
+$$
+
+and therefore
+
+$$
+\boxed{
+\widehat{\mathbf w}^{\,R}_\lambda
+=
+(\mathbf X^\top\mathbf X+\lambda\mathbf I_p)^{-1}
+\mathbf X^\top\mathbf y
+}
+$$
+:::
+
+## Gradient Descent
+
+Now consider a second way to solve
+
+$$
+\widehat{\mathbf w}
+=
+\arg\min_{\mathbf w}\mathcal J(\mathbf w).
+$$
+
+which is more broadly applicable: [**gradient descent**]{style="color: maroon;"}.
+
+<br>
+
+::: fragment
+Many times, we do **not** have a convenient direct solution to
+
+$$
+\frac{\partial \mathcal{J}}{\partial \mathbf{w}} = 0.
+$$
+
+Gradient descent is an **iterative algorithm**.
+
+Rather than solving directly for the optimum, we repeatedly update the parameters so that we move toward a smaller value of the objective.
+:::
+
+## Gradient Descent
+
+We initialize $\mathbf w$ at some reasonable starting value, (e.g. all zeros) and repeatedly adjust it in the direction of **steepest descent** of the loss function $\mathcal J$.
+
+![](images/Week4-SteepestDescent.png){width="80%" fig-align="center"}
+
+::: fragment
+> What is the direction of the steepest descent of $\mathcal{J}(\mathbf{w})$ at $\mathbf{w}$?
+:::
+
+## Gradient Descent
+
+By definition, the direction of the greatest increase in $\mathcal{J}(\mathbf{w})$ at $\mathbf{w}^{(0)}$ is its [gradient]{style="color: maroon;"}:
+
+$$
+\frac{\partial \mathcal{J}(\mathbf{w})}{\partial \mathbf{w}}\bigg|_{\mathbf{w}=\mathbf{w}^{(0)}} \in \mathbb{R}^p
+$$
+
+::: fragment
+So, we update $\mathbf{w}$ in the **opposite** direction of the gradient at $\mathbf{w}^{(0)}$:
+
+$$
+\boxed{
+\mathbf w^{(1)}
+=
+\mathbf w^{(0)}
+-
+\alpha
+\frac{\partial \mathcal{J}(\mathbf{w})}{\partial \mathbf{w}}\bigg|_{\mathbf{w}=\mathbf{w}^{(0)}}
+}
+$$ for some $\alpha > 0$.
+:::
+
+::: fragment
+If $\alpha$ is chosen small, then $$
+\mathcal{J}(\mathbf{w}^{(1)}) < \mathcal{J}(\mathbf{w}^{(0)})
+$$ unless $\frac{\partial \mathcal{J}(\mathbf{w})}{\partial \mathbf{w}}$ at $\mathbf{w}^{(0)}$ is zero.
+:::
+
+## Gradient Descent: Coordinatewise View
+
+For iterations $k=0,1,2,\ldots$, and for each $j\in\{1,\ldots,p\}$,
+
+$$
+\boxed{
+w_j^{(k+1)}
+\leftarrow
+w_j^{(k)}
+-
+\alpha
+\left.
+\frac{\partial \mathcal J}{\partial w_j}
+\right|_{\mathbf w=\mathbf w^{(k)}}
+}
+$$
+
+<br>
+
+::: fragment
+The [**learning rate**]{style="color: maroon;"} (or step size), $\alpha$, controls the size of each update.
+
+- larger $\alpha$: parameters change more quickly;
+- smaller $\alpha$: parameters change more slowly.
+:::
+
+::: fragment
+Typical values may be small, such as $0.01$ or $0.0001$, although the appropriate scale depends on the problem.
+:::
+
+## Gradient Descent for OLS
+
+For OLS,
+
+$$
+\mathcal J(\mathbf w)
+=
+\|\mathbf y-\mathbf X\mathbf w\|_2^2.
+$$
+
+::: fragment
+Update rule in vector form at the $(k+1)$th iteration:
+
+$$
+\begin{aligned}
+\mathbf{w}^{(k+1)}
+&\leftarrow
+\mathbf{w}^{(k)}
+-
+\alpha
+\left.
+\frac{\partial \mathcal{J}}{\partial \mathbf{w}}
+\right|_{\mathbf{w}=\mathbf{w}^{(k)}} \\
+&=
+\mathbf{w}^{(k)}
++
+2\alpha \mathbf{X}^{\top}
+\left(
+\mathbf{y}
+-
+\mathbf{X}\mathbf{w}^{(k)}
+\right).
+\end{aligned}
+$$
+
+Initialization: $\mathbf{w}^{(0)}=0$
+:::
+
+## Gradient Descent for Ridge
+
+For ridge regression,
+
+$$
+\mathcal J(\mathbf w)
+=
+\|\mathbf y-\mathbf X\mathbf w\|_2^2
++
+\lambda\|\mathbf w\|_2^2.
+$$
+
+<br>
+
+Update rule in vector form at the $(k+1)$th iteration:
+
+$$
+\begin{aligned}
+\mathbf{w}^{(k+1)}
+&\leftarrow
+\mathbf{w}^{(k)}
+-
+\alpha
+\left.
+\frac{\partial \mathcal{J}}{\partial \mathbf{w}}
+\right|_{\mathbf{w}=\mathbf{w}^{(k)}} \\
+&=
+\mathbf{w}^{(k)}
++
+2\alpha \mathbf{X}^{\top}
+\left(
+\mathbf{y}
+-
+\mathbf{X}\mathbf{w}^{(k)}
+\right)
+-
+2\alpha\lambda\mathbf{w}^{(k)}.
+\end{aligned}
+$$
+
+Initialization: $\mathbf{w}^{(0)}=0$
+
+The final term is the contribution from the ridge penalty and pulls the coefficients toward zero.
+
+## What About the Lasso?
+
+For the lasso,
+
+$$
+\mathcal J(\mathbf w)
+=
+\|\mathbf y-\mathbf X\mathbf w\|_2^2
++
+\lambda\|\mathbf w\|_1.
+$$
+
+The difficulty is that
+
+$$
+\|\mathbf w\|_1
+=
+\sum_{j=1}^p |w_j|
+$$
+
+is **not differentiable at** $w_j=0$.
+
+::: fragment
+So ordinary gradient descent cannot be applied in exactly the same way at those points.
+:::
+
+## Subgradients
+
+For convex functions that are not differentiable everywhere, we can use a **subgradient** at $\mathbf{x}$, defined as:
+
+$$
+\partial \mathcal{J}(\mathbf{x})
+:=
+\left\{
+v :
+\mathcal{J}(\mathbf{y})
+\geq
+\mathcal{J}(\mathbf{x})
++
+(\mathbf{y}-\mathbf{x})^{\top}v,
+\quad
+\forall \mathbf{y}\in\Theta
+\right\}.
+$$
+
+For $f(x)=|x|$,
+
+$$
+\partial f(x)
+=
+\begin{cases}
+1, & x>0,\\
+-1, & x<0,\\
+(-1,1), & x=0.
+\end{cases}
+$$
+
+For $f(\mathbf{x})=\|\mathbf x\|_1$,
+
+$$
+[\partial f(\mathbf{x})]_j
+=
+\begin{cases}
+1, & x_j>0,\\
+-1, & x_j<0,\\
+(-1,1), & x_j=0.
+\end{cases}
+$$
+
+::: fragment
+This gives us a generalized notion of "slope" even at the kink at zero.
+:::
+
+## Subgradient Descent for the Lasso
+
+For the Lasso,
+
+$$
+\mathcal J(\mathbf w)
+=
+\|\mathbf y-\mathbf X\mathbf w\|_2^2
++
+\lambda\|\mathbf w\|_1.
+$$
+
+Update rule in vector form at the ($k+1$)th iteration:
+
+$$
+\begin{aligned}
+\mathbf{w}^{(k+1)}
+&\leftarrow
+\mathbf{w}^{(k)}
+-
+\alpha
+\left.
+\frac{\partial \mathcal{J}}{\partial \mathbf{w}}
+\right|_{\mathbf{w}=\mathbf{w}^{(k)}} \\
+&=
+\mathbf{w}^{(k)}
++
+2\alpha \mathbf{X}^{\top}
+\left(
+\mathbf{y}
+-
+\mathbf{X}\mathbf{w}^{(k)}
+\right)
+-
+\left.
+\alpha \lambda \,
+\partial\left(\lVert \mathbf{w}\rVert_1\right)
+\right|_{\mathbf{w}^{(k)}}.
+\end{aligned}
+$$ Initialization: $\mathbf{w}^{(0)}=0$
+
+## Stopping Criteria
+
+Because gradient descent is iterative, we need a **stopping criterion**.
+
+We might stop when:
+
+1.  the objective value barely changes,
+
+$$
+\left|
+\mathcal J(\mathbf w^{(k+1)})
+-
+\mathcal J(\mathbf w^{(k)})
+\right|
+\le \varepsilon;
+$$
+
+:::{.fragment} 
+
+2. the parameters barely change,
+
+$$
+\|\mathbf w^{(k+1)}-\mathbf w^{(k)}\|_2
+\le \varepsilon;
+$$
+
+:::
+
+:::{.fragment}
+3.  or we reach a maximum number of iterations, such as $M=1000$.
+:::
+
+## When Do We Expect Gradient Descent to Work?
+
+Recall that we are trying to solve
+
+$$
+\widehat{\mathbf w}
+=
+\arg\min_{\mathbf w\in\Theta}
+\mathcal J(\mathbf w).
+$$
+
+::: fragment
+- Obviously, $\mathcal J$ should be differentiable.\
+- If $\mathcal J$ is also **convex**, and $\Theta$ is a convex set, then gradient descent with a suitable choice of step size guarantees to find the optimal solution.
+- In many cases, $\Theta=\mathbb R^p$, which is convex.
+:::
+
+## Convex Sets
+
+A set $S$ is **convex** if for any $\mathbf x_0,\mathbf x_1\in S$,
+
+$$
+(1-\lambda)\mathbf x_0+\lambda\mathbf x_1\in S
+\qquad
+\text{for every } 0\le\lambda\le 1.
+$$
+
+::: fragment
+In words:
+
+> If you draw a straight line between any two points in the set, the entire line segment stays inside the set.
+:::
+
+::: fragment
+The Euclidean space $\mathbb R^p$ is convex.
+:::
+
+## Convex Functions
+
+A function $f$ is **convex** if for any $x_0,x_1$ in its domain,
+
+$$
+f\left((1-\lambda)x_0+\lambda x_1\right)
+\le
+(1-\lambda)f(x_0)+\lambda f(x_1)
+$$
+
+for every $\lambda\in[0,1]$.
+
+<br>
+
+::: fragment
+Intuitively, a convex function is **bowl-shaped**.
+:::
+
+<br>
+
+::: fragment
+**Why do we care?**
+
+For a convex objective, every local minimum is also a global minimum.
+:::
+
+## How Can We Tell if a Loss is Convex?
+
+1.  We can verify the definition directly.
+
+<br>
+
+::: fragment
+2.  If $f$ is twice differentiable and
+
+$$
+f''(x)\ge 0
+$$
+
+for all $x$, then $f$ is convex.
+:::
+
+::: fragment
+For example, the least squares loss function $(y-t)^2$ is convex as a function of $t$
+:::
+
+::: fragment
+Likewise, the loss function in logistic regression
+
+$$
+-yt+\log(1+e^t)
+$$
+
+is convex in $t$.
+:::
+
+## How Can We Tell if a Loss is Convex?
+
+3.  **Linear transformations preserve convexity** in many of the forms we use in statistical learning.
+
+<br>
+
+::: fragment
+If $f$ is a convex function and $g$ is a linear function, then both $f \circ g$ and $g \circ f$ are convex.
+
+For example, the least squares loss $(y-\mathbf x^\top\mathbf w)^2$ is convex as a function of $\mathbf w$.
+:::
+
+::: fragment
+Likewise, the negative log-likelihood under logistic regression,
+
+$$
+-y\mathbf x^\top\mathbf w
++
+\log\left(1+e^{\mathbf x^\top\mathbf w}\right),
+$$
+
+is convex in $\mathbf w$.
+:::
+
+::: fragment
+Therefore sums of these losses over observations are also convex.
+:::
+
+## Why Gradient Descent for Linear Regression?
+
+The linear regression objective
+
+$$
+\sum_{i=1}^n
+(y_i-\mathbf x_i^\top\mathbf w)^2
+$$
+
+is convex.
+
+So why use gradient descent when a closed-form solution exists?
+
+::: fragment
+When $p$ is large, directly computing
+
+$$
+(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf y
+$$
+
+may be expensive.
+:::
+
+::: fragment
+A gradient descent update can be computationally attractive because it avoids explicitly inverting a large matrix.
+:::
+
+## The Learning Rate Matters
+
+The learning rate $\alpha$ is a **hyperparameter** that we need to tune. Its value can dramatically affect optimization.
+
+![](images/Week4-LearningRate.png){width="80%" fig-align="center"}
+
+::: fragment
+We often try several candidate learning rates and examine their optimization behaviour.
+:::
+
+## Training Curves
+
+A useful diagnostic is to look at the [**training cost**]{style="color: maroon;"}: plot the training cost as a function of iteration.
+
+::::::: columns
+::::: {.column width="60%"}
+::: fragment
+Training curves can help identify:
+
+- very slow convergence;
+- unstable updates;
+- a learning rate that may be too small or too large.
+:::
+
+::: fragment
+**Important**: the training cost could be used to check whether the optimization problem reaches certain convergence. But:
+
+- It does not tell whether we reach the global minimum or not
+- It does not tell us anything on the performance of the fitted model
+:::
+:::::
+
+::: {.column width="40%"}
+![](images/Week4-TrainingCost.png){width="100%" fig-align="center"}
+:::
+:::::::
+
+## Batch Gradient Descent
+
+Recall for OLS that:
+
+$$
+\widehat{\mathbf w}^{(k+1)}
+=
+\widehat{\mathbf w}^{(k)}
++
+\alpha
+\sum_{i=1}^n
+\left[
+y_i-\mathbf x_i^\top\widehat{\mathbf w}^{(k)}
+\right]\mathbf x_i.
+$$ <br>
+
+::: fragment
+Computing the gradient requires summing over **all** of the training examples, which can be done via matrix / vector operations.
+
+<br>
+
+The fact that it uses all training samples is known as [**batch training**]{style="color: maroon;"}.
+:::
+
+## Stochastic Gradient Descent
+
+Batch gradient descent can be expensive when $n$ is extremely large.
+
+[**Stochastic gradient descent (SGD)**]{style="color: maroon;"} uses only one randomly selected training example for each update.
+
+<br>
+
+::: fragment
+At iteration $k$:
+
+1.  choose $i\in\{1,\ldots,n\}$ at random;
+2.  update using only observation $i$.
+:::
+
+::: fragment
+For OLS,
+
+$$
+\boxed{
+\widehat{\mathbf w}^{(k+1)}
+=
+\widehat{\mathbf w}^{(k)}
++
+\alpha
+\left[
+y_i-\mathbf x_i^\top\widehat{\mathbf w}^{(k)}
+\right]\mathbf x_i
+}
+$$
+:::
+
+## Why Use SGD?
+
+**Pros**
+
+- Computational cost of each SGD update is independent of $n$
+- SGD can make significant progress before even seeing all the data!
+- The gradients between SGD and GD have the same expectation for i.i.d. data.
+
+::: fragment
+**Cons**
+
+- We are using only a single training example to estimate the gradient, so the variance in the estimate may be high.
+:::
+
+::: fragment
+**Compromise Approach**
+
+- compute the gradients on a randomly chosen medium-sized set of training examples $\mathcal{M} \subset \{1, ..., n\}$, called a [**mini-batch**]{style="color: maroon;"}
+- Stochastic gradients computed on larger mini-batches have smaller variance.
+- The mini-batch size $|\mathcal{M}|$ is a hyperparameter that needs to be set
+:::
+
+## Stochastic Gradient Descent
+
+- Batch gradient descent moves directly downhill
+- SGD takes steps in a noisy direction, but moves downhill on average
+
+![](images/Week4-GDvsSGD.png){width="70%" fig-align="center"}
+
+## Learning Rates in SGD
+
+With stochastic optimization, the learning rate also controls the size of the **fluctuations** caused by noisy gradient estimates.
+
+![](images/Week4-SGDLearningRate.png){width="70%" fig-align="center"}
+
+::: fragment
+Typical strategy
+
+- Use a large learning rate early in training so you can get close to the optimum
+- Gradually decay the learning rate to reduce the fluctuations
+:::
+
+## Summary
+
+Gradient descent gives us an iterative way to solve optimization problems.
+
+The basic recipe is:
+
+$$
+\boxed{
+\text{initialize}
+\;\longrightarrow\;
+\text{compute gradient}
+\;\longrightarrow\;
+\text{step downhill}
+\;\longrightarrow\;
+\text{repeat}
+}
+$$
+
+- the **gradient** tells us the direction of steepest increase;
+- the **negative gradient** points downhill;
+- the **learning rate** determines the step size;
+- convexity helps guarantee that we are moving toward a global optimum;
+- batch, stochastic, and mini-batch gradient descent trade off computation and noise.
+
+**Next Week:** Moving Beyond Linearity and Introduction to Classification
+
+**Announcements:** Tutorial Quiz 1 will be on Monday and will cover the first two weeks of lecture (this week not included)
