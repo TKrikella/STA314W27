@@ -2461,21 +2461,21 @@
     "href": "lectures/Week01/Course-Introduction.html#about-me",
     "title": "Course Introduction",
     "section": "About Me",
-    "text": "About Me\n\n\nTatiana Krikella (she/her)\n\nAssistant Professor, Teaching Stream\n\n\nEducation\n\nUndergrad: University of Windsor\nMasters: University of Windsor\nPhD: University of Waterloo\n\n\n\nAbout me\n\nI like to travel\nI like to bake\nMy Goodreads book challenge this year is 45\nI started running this summer\n\n\n\n\n\nMy PhD graduation, 2024."
+    "text": "About Me\n\n\nTatiana Krikella (she/her)\n\nAssistant Professor, Teaching Stream\n\n\nEducation\n\nUndergrad: University of Windsor\nMasters: University of Windsor\nPhD: University of Waterloo\n\n\n\nAbout me\n\nI like to bake (stay tuned for the Pi Day pie)\nMy Goodreads book challenge this year is 40\nI have recently become obsessed with Murdles\n\n\n\n\n\nMy PhD graduation, 2024."
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#about-you",
     "href": "lectures/Week01/Course-Introduction.html#about-you",
     "title": "Course Introduction",
     "section": "About you",
-    "text": "About you\nNow it’s time for me to get to know you!\nGo to: mathmatize.com/polls\nAccess Code: TBDO"
+    "text": "About you\nNow it’s time for me to get to know you!\nGo to: mathmatize.com/polls\nAccess Code:"
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#about-this-course",
     "href": "lectures/Week01/Course-Introduction.html#about-this-course",
     "title": "Course Introduction",
     "section": "About This Course",
-    "text": "About This Course\n\nThis course is a broad introduction to machine learning from a statistical perspective\nWe put emphasis on intuition and basic mathematical derivati0ons of how and why popular machine learning methods work\nWe will focus on understanding methodology rather than implementing complicated machine learning algorithms/delving into deep theory\nYou will learn examples of applying popular machine learning methods to real datasets in R\nThe textbook we are using also has examples in Python if you would like to practice applying these methods in a different language"
+    "text": "About This Course\n\nThis course is a broad introduction to machine learning from a statistical perspective\nWe put emphasis on intuition and basic mathematical derivations of how and why popular machine learning methods work\nWe will focus on understanding methodology rather than implementing complicated machine learning algorithms/delving into deep theory\nYou will learn examples of applying popular machine learning methods to real datasets in R\nThe textbook we are using also has examples in Python if you would like to practice applying these methods in a different language"
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#about-this-course-1",
@@ -2510,49 +2510,49 @@
     "href": "lectures/Week01/Course-Introduction.html#course-materials-important-links",
     "title": "Course Introduction",
     "section": "Course Materials & Important Links",
-    "text": "Course Materials & Important Links\nTextbook: We will mainly be using the following textbook: [ISL] Gareth James, Daniela Witten, Trevor Hastie, and Robert Tibshirani. An Introduction to Statistical Learning. https://www.statlearning.com\n\nCourse Webpage: Main source of information – Check regularly!\n\nQuercus: Announcements and non-public materials (i.e. solutions)\n\nPiazza: Main place for discussions.\n\nCrowdmark: We will use Crowdmark for assignment submission on Quercus."
+    "text": "Course Materials & Important Links\nTextbook: We will mainly be using the following textbook: [ISL] Gareth James, Daniela Witten, Trevor Hastie, and Robert Tibshirani. An Introduction to Statistical Learning. https://www.statlearning.com\n\nCourse Webpage: Main source of information – Check regularly!\n\nQuercus: Announcements and non-public materials (i.e. solutions)\n\nPiazza: Main place for discussions.\n\nCrowdmark: You can view your assessments with comments; link through Quercus"
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#delivery-details",
     "href": "lectures/Week01/Course-Introduction.html#delivery-details",
     "title": "Course Introduction",
     "section": "Delivery Details",
-    "text": "Delivery Details\nUnless otherwise specified, lectures and tutorials will be held in-person.\n\n\n\n\n\n\n\n\n\n\nSection\nCategory\nTime\nLocation\n\n\n\n\nLEC0101\nLectures\nMon (10–11am)Wed (11am–1pm)\nPB B250SF 1105\n\n\n\nInstructor’s Office Hours\nMon (1–2pm)\nOnline, see Quercus for link\n\n\n\nTutorials (101–104)\nMon (11am–12pm)\nSee ACORN\n\n\n\n\n\n\nTutorials are highly recommended as they contain supplementary materials to the lectures. Some weeks might not have tutorials."
+    "text": "Delivery Details\nUnless otherwise specified, lectures and tutorials will be held in-person.\n\n\n\n\n\n\n\n\n\n\nSection\nCategory\nTime\nLocation\n\n\n\n\nLEC0101\nLectures\nFri (9am – 12pm)\nPB B250\n\n\n\nInstructor’s Office Hours\nWed (11am –- 12pm)\nOnline, see Quercus for link\n\n\n\nTutorials (101–104)\nMon (4pm –- 5pm)\nSee ACORN\n\n\n\n\n\n\nIn tutorials, you will go through examples of how to implement methods we learn in the course into R. Some weeks will have tutorial quizzes."
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#tentative-course-schedule",
     "href": "lectures/Week01/Course-Introduction.html#tentative-course-schedule",
     "title": "Course Introduction",
     "section": "Tentative Course Schedule",
-    "text": "Tentative Course Schedule\n\n\n\n\n\n\n\n\n\n\n\n\nWeek\nTopics\nAssessments\nSuggested Reading [ISL]\n\n\n\n\n\n\n1\nIntroduction to Statistical Learning; Supervised Learning; Model Assessment\n—\nCh. 2\n\n\n\n\n2\nK-Nearest Neighbours; Linear Regression + Model Assessment and Selection\n-\nCh. 3, 5\n\n\n\n\n3\nShrinkage and Regularization\nAssignment 1 Released, Sept. 23rd\nCh. 6\n\n\n\n\n4\nClassification: Bayes Classifier, (k)-NN, and Logistic Regression\n-\nCh. 4\n\n\n\n\n5\nClassification: Multiclass Logistic Regression and Discriminant Analysis\nAssignment 1 Due, Oct. 7\nCh. 4\n\n\n\n\n6\nMoving Beyond Linearity\n-\nCh. 7\n\n\n\n\n7\nTree Based Methods: Decision Trees\n-\nCh. 8\n\n\n\n\n8\nReading Week\n-\n-\n\n\n\n\n9\nTree Based Methods: Bagging, Random Forests, and Boosting\nMidterm, Nov. 4\nCh. 8\n\n\n\n\n10\nSupport Vector Machines\n-\nCh. 9\n\n\n\n\n11\nUnsupervised Learning: PCA and Clustering\nAssignment 2 Released, Nov. 18\nCh. 12\n\n\n\n\n12\nGradient Descent and Neural Networks\n-\nCh. 10\n\n\n\n\n13\nNeural Networks, Generative AI, and Course Review\nAssignment 2 Due, Dec 2nd\nCh. 10"
+    "text": "Tentative Course Schedule\n\n\n\n\n\n\n\n\n\n\n\n\nWeek\nTopics\nAssessments\nSuggested Reading [ISL]\n\n\n\n\n\n\nJanuary 11-15\nIntroduction to Statistical Learning; Supervised Learning; Model Assessment\n-\nCh. 2\n\n\n\n\nJanuary 18-22\nLinear Regression; Model Assessment and Selection\n-\nCh. 3, 5\n\n\n\n\nJanuary 25-29\nShrinkage/Regularization; Gradient Descent\n-\nCh. 6\n\n\n\n\nFebruary 1-5\nMoving Beyond Linearity; Bayes Classifier\nTutorial Quiz 1, February 1\nCh. 7, 4\n\n\n\n\nFebruary 8-12\nkNN and Logistic Regression\n-\nCh. 4\n\n\n\n\nFebruary 15-19\nReading Week\n-\n-\n\n\n\n\nFebruary 22-26\nDiscriminant Analysis and Support Vector Machines\nTutorial Quiz 2, February 22\nCh. 4, 9\n\n\n\n\nMarch 1-5\nMidterm during class time\nMidterm, March 5th\nCh. 8\n\n\n\n\nMarch 8-12\nDecision trees; Bootstrapping\n-\nCh. 8, 5\n\n\n\n\nMarch 15-19\nEnsemble Methods; Clustering\n-\nCh. 8, 12\n\n\n\n\nMarch 22-26\nGood Friday, no class\nTutorial Quiz 3, March 22\n\n\n\n\n\nMarch 29-April 2\nPCA and Matrix Factorization\n-\nCh. 12\n\n\n\n\nApril 5-April 9\nNeural Networks\n-\nCh. 10\n\n\n\n\nApril 12\nMakeup class: Introduction to LLMs; Course Review\n-\n-"
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#email-policy",
     "href": "lectures/Week01/Course-Introduction.html#email-policy",
     "title": "Course Introduction",
     "section": "Email Policy",
-    "text": "Email Policy\nCourse Email: sta314@course.utoronto.ca\n\nInstructor and TAs will not respond to emails sent to individual accounts\nResponse Time: It will take 24 – 48 hours to respond to emails. I will only respond during working hours (Monday – Friday, 9am – 5pm).\n\n\n\nFor questions\n\nIf it is about course material such as lectures / tutorials, or clarification question, post it to Piazza so that other students will benefit.\nIf it is related with solving practical problem sets, use the office hours"
+    "text": "Email Policy\nCourse Email: sta314@course.utoronto.ca\n\nInstructor and TAs will not respond to emails sent to individual accounts\nResponse Time: It will take 24 – 48 hours to respond to emails. I will only respond during working hours (Monday – Friday, 9am – 5pm).\n\n\n\nIf it is about course material such as lectures / tutorials, or clarification question, post it to Piazza so that other students will benefit."
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#course-grading-scheme",
     "href": "lectures/Week01/Course-Introduction.html#course-grading-scheme",
     "title": "Course Introduction",
     "section": "Course Grading Scheme",
-    "text": "Course Grading Scheme\n\n\n\n\nAssessment\nStandard Scheme\nFlexible Scheme\n\n\n\n\nAssignment 1\n10%\n10%\n\n\nAssignment 2\n10%\n10%\n\n\nMidterm Test\n30%\n15%\n\n\nFinal Exam\n50%\n65%"
+    "text": "Course Grading Scheme\n\n\n\n\nAssessment\nStandard Scheme\nFlexible Scheme\n\n\n\n\nQuizzes\n20%\n20%\n\n\nMidterm Test\n30%\n15%\n\n\nFinal Exam\n50%\n65%\n\n\n\n\n\nThe flexible grading scheme will be automatically applied.\n\nThere are three quizzes, the lowest one will be dropped. Note that if you have valid documentation, you are allowed to miss one additional quiz, however, at least 10% of your grade must come from the quizzes."
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#important-dates",
     "href": "lectures/Week01/Course-Introduction.html#important-dates",
     "title": "Course Introduction",
     "section": "Important Dates",
-    "text": "Important Dates\nMidterm: November 4th, 11am – 1pm\n\nThanksgiving: October 12th (no classes, no office hours)\n\nReading Week: October 26th – 30th (no classes, no tutorials, no office hours)\n\nDrop Date: November 17th\n\nLast Day of Class: December 8th\n\nFinal Exam Period: December 10th – 22nd"
+    "text": "Important Dates\nTutorial Quizzes: February 1st, February 22nd, March 22nd\n\nMidterm: March 5th, 9am – 11am\n\nReading Week: February 15th – 19th (no classes, no tutorials, no office hours)\n\nDrop Date: March 22nd\n\nGood Friday: March 26th (no classes)\n\nLast Day of Class: April 12th\n\nFinal Exam Period: April 14th – 29th"
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#ai-policy---can-i-use-ai-for",
     "href": "lectures/Week01/Course-Introduction.html#ai-policy---can-i-use-ai-for",
     "title": "Course Introduction",
     "section": "AI Policy - Can I Use AI for…",
-    "text": "AI Policy - Can I Use AI for…\n General Questions: Yes – but keep in mind AI can make mistakes.\n\nAssignments: No, assignments are designed to help you learn.\n\nTests: No."
+    "text": "AI Policy - Can I Use AI for…\n\nGeneral Questions: Yes – but keep in mind AI can make mistakes.\n\nTests: No.\n\nQuizzes: No."
   },
   {
     "objectID": "lectures/Week01/Course-Introduction.html#resources",
@@ -4527,5 +4527,12 @@
     "title": "Course Review",
     "section": "Final Thoughts",
     "text": "Final Thoughts\nMachine learning is not about memorizing a collection of algorithms or finding the most sophisticated model.\nIt is about learning to:\n\nAsk meaningful questions.\nUnderstand the data in front of you.\nRecognize the assumptions and limitations of your methods.\nMake informed decisions and justify your choices.\n\n\n\n\n“All models are wrong, but some are useful.” - George Box\n\n\nIf there is one thing you take away from this course, I hope it is not just how to fit a model, but why you would choose to fit it in the first place."
+  },
+  {
+    "objectID": "lectures/Week01/Course-Introduction.html#learning-outcomes",
+    "href": "lectures/Week01/Course-Introduction.html#learning-outcomes",
+    "title": "Course Introduction",
+    "section": "Learning Outcomes",
+    "text": "Learning Outcomes\n\nDistinguish between supervised and unsupervised learning and identify the objectives and types of problems associated with each.\n\n\nExplain how common machine learning methods work, including their mathematical formulations, underlying assumptions, and approaches to learning from data.\nCompare machine learning methods by examining their underlying assumptions, strengths, limitations, and trade-offs.\nExplain the bias–variance trade-off and use it to reason about how model complexity, regularization, and hyperparameter selection influence overfitting and generalization.\nImplement machine learning methods and apply them to datasets using statistical software.\nEvaluate and compare the performance of machine learning models using validation techniques and performance metrics suited to the objectives of the analysis.\nRecommend and justify suitable machine learning methods based on the objectives of the analysis, data characteristics,and the strengths and limitations of competing methods."
   }
 ]
