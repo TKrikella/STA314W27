@@ -330,9 +330,16 @@ $$
 \widehat\beta_0 + \widehat\beta_1 X
 $$
 
+::: {style="width: 55%; margin: 0 auto;"}
+
 ```{webr}
+#| echo: false
 #| fig-width: 5
-#| fig-height: 4
+#| fig-height: 3.5
+
+par(mar = c(3.5, 3.5, 0.5, 0.5),
+    mgp = c(2, 0.7, 0),
+    las = 1)
 
 set.seed(314)
 
@@ -357,6 +364,8 @@ abline(fit_linear,
        lwd = 2)
 ```
 
+:::
+
 ## A Toy Example
 
 [Quadratic model]{style="color: maroon;"}
@@ -371,12 +380,17 @@ $$
 \widehat\beta_2 X^2
 $$
 
-```{webr}
-#| echo: true
-#| fig-width: 5
-#| fig-height: 4
+::: {style="width: 55%; margin: 0 auto;"}
 
-# Fit a quadratic model
+```{webr}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 3.5
+
+par(mar = c(3.5, 3.5, 0.5, 0.5),
+    mgp = c(2, 0.7, 0),
+    las = 1)
+
 fit_quad <- lm(y ~ x + I(x^2))
 
 x_grid <- seq(min(x), max(x), length.out = 200)
@@ -396,6 +410,8 @@ lines(x_grid, y_hat,
       col = "maroon",
       lwd = 2)
 ```
+
+:::
 
 ## Trade off Between Complexity and Interpretability
 
@@ -541,7 +557,17 @@ A highly complex $\hat{f}$ can lead to a phenomenon knows as [overfitting]{style
 
 ## Overfitting Example
 
+::: {style="width: 55%; margin: 0 auto;"}
+
 ```{webr}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 3.5
+
+par(mar = c(3.5, 3.5, 0.5, 0.5),
+    mgp = c(2, 0.7, 0),
+    las = 1)
+
 set.seed(314)
 
 n <- 30
@@ -566,29 +592,41 @@ curve(f(x),
       col = "black")
 ```
 
+:::
+
 The points do not lie exactly on $f$ because of the random noise, $\epsilon$.
 
 ## Overfitting Example
 
+::: {style="width: 60%; margin: 0 auto;"}
+
 ```{webr}
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4
 
-# Fit a simple linear model
+par(mar = c(3.5, 3.5, 2.5, 0.5),
+    mgp = c(2, 0.7, 0),
+    las = 1)
+
+# Fit models
 fit_simple <- lm(y ~ x)
-
-# Fit a much more flexible model
 fit_flexible <- lm(y ~ poly(x, 12))
 
 x_grid <- seq(min(x), max(x), length.out = 500)
 
 plot(x, y,
      pch = 19,
+     cex = 0.8,
+     col = "gray40",
      xlab = "X",
      ylab = "Y")
 
 # True relationship
 lines(x_grid,
       f(x_grid),
-      lwd = 3,
+      lwd = 2,
+      lty = 2,
       col = "black")
 
 # Simple model
@@ -605,14 +643,21 @@ lines(x_grid,
       lwd = 2,
       col = "maroon")
 
-legend("topleft",
+legend("top",
        legend = c("True f(x)",
                   "Linear fit",
                   "Flexible fit"),
        col = c("black", "navy", "maroon"),
-       lwd = c(3, 2, 2),
-       bty = "n")
+       lwd = 2,
+       lty = c(2, 1, 1),
+       horiz = TRUE,
+       inset = c(0, -0.15),
+       xpd = NA,
+       bty = "n",
+       cex = 0.8)
 ```
+
+:::
 
 ## Back to the Test MSE
 
@@ -724,4 +769,4 @@ Of course, there also exist other metrics that can be used for classification pr
 
 **Next Class**: We dive into regression!
 
-**Announcements**: 
+**Announcements**: Tutorials start this upcoming Monday (January 18)
